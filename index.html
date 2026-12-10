@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parinaam Education — Public Home (Test)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #F8FAFC;
+      color: #0F172A;
+      line-height: 1.5;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: #0E131F;
+      color: #FFFFFF;
+      padding: 12px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+    .brand-badge {
+      background: #1B5CE6;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      letter-spacing: 0.5px;
+    }
+    .auth-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-register {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn-login {
+      background: #1B5CE6;
+      color: #FFFFFF;
+    }
+    .btn-login:hover { background: #1549BA; }
+    .btn-register:hover { background: rgba(255, 255, 255, 0.2); }
+
+    /* Main Container */
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    .hero-box {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+    }
+    .hero-box h1 {
+      font-size: 22px;
+      color: #0E131F;
+      margin-bottom: 6px;
+    }
+    .hero-box p {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+    .status-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #EFF5FF;
+      color: #1B5CE6;
+    }
+    .status-ok { background: #DCFCE7; color: #16A34A; }
+    .status-err { background: #FEE2E2; color: #DC2626; }
+
+    .sec-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0E131F;
+      margin: 18px 0 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .tag-free { background: #DCFCE7; color: #16A34A; }
+    .tag-paid { background: #FEF3C7; color: #D97706; }
+    .card h3 { font-size: 15px; color: #0F172A; }
+    .card p { font-size: 13px; color: #64748B; }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid #F1F5F9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar with Login & Register -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="https://www.vishalsurya.com/parinaam-edu" target="_top" class="brand">
+        <span class="brand-badge">PE</span>
+        <span>Parinaam Education</span>
+      </a>
+      <div class="auth-btns">
+        <button class="btn btn-register" onclick="goAuth('register')">Register</button>
+        <button class="btn btn-login" id="loginBtn" onclick="goAuth('login')">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Simple Hero & Backend Connection Check -->
+    <section class="hero-box">
+      <h1>Welcome to Parinaam Education</h1>
+      <p>Structured Batches, Notes &amp; Test Series Portal — Testing Build</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <span class="status-pill" id="apiStatus">Connecting to Backend...</span>
+        <button class="btn btn-login" onclick="goAuth('login')">Open Student Portal</button>
+      </div>
+    </section>
+
+    <!-- Published Batches List -->
+    <h2 class="sec-title">Available Batches</h2>
+    <div class="grid" id="batchesBox">
+      <div class="card"><p>Loading batches...</p></div>
+    </div>
+
+    <!-- Public Preview Notes -->
+    <h2 class="sec-title">Free Preview Content</h2>
+    <div class="grid" id="previewsBox">
+      <div class="card"><p>Loading free notes...</p></div>
+    </div>
+  </main>
+
+  <script>
+    const CONFIG = {
+      API_URL: 'https://script.google.com/macros/s/AKfycbyS5CQL-zaJ7boEEG1lKyWjbdKrkt3Ac9LZANs1qY_EV-Otp5d_az57vz-JWORKuso/exec',
+      PAGES: {
+        home: 'https://www.vishalsurya.com/parinaam-edu',
+        login: 'https://www.vishalsurya.com/parinaam-edu/login',
+        study: 'https://www.vishalsurya.com/parinaam-edu/study',
+        tests: 'https://www.vishalsurya.com/parinaam-edu/tests',
+        doubts: 'https://www.vishalsurya.com/parinaam-edu/doubts',
+        admin: 'https://www.vishalsurya.com/parinaam-edu/admin'
+      }
+    };
+
+    const savedToken = localStorage.getItem('pe_session_token') || '';
+
+    async function apiCall(action, data = {}) {
+      const res = await fetch(CONFIG.API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, data })
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.message || 'API error');
+      return json.data;
+    }
+
+    function openTop(url) {
+      try {
+        if (window.top && window.top !== window) {
+          window.top.location.href = url;
+          return;
+        }
+      } catch (e) {}
+      window.location.href = url;
+    }
+
+    async function goAuth(mode, shareCode = '') {
+      if (savedToken) {
+        const studyUrl = new URL(CONFIG.PAGES.study);
+        if (shareCode) studyUrl.searchParams.set('share', shareCode);
+        try {
+          const h = await apiCall('createHandoffCode', { token: savedToken });
+          studyUrl.searchParams.set('handoff', h.handoff_code);
+        } catch (e) {}
+        openTop(studyUrl.toString());
+        return;
+      }
+      const loginUrl = new URL(CONFIG.PAGES.login);
+      loginUrl.searchParams.set('mode', mode || 'login');
+      if (shareCode) loginUrl.searchParams.set('share', shareCode);
+      openTop(loginUrl.toString());
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    async function loadTestHome() {
+      const statusEl = document.getElementById('apiStatus');
+      if (savedToken) {
+        document.getElementById('loginBtn').textContent = 'My Classroom';
+      }
+
+      try {
+        const data = await apiCall('getPublicHomeData');
+        statusEl.textContent = 'Backend Connected (Live)';
+        statusEl.className = 'status-pill status-ok';
+
+        const courses = {};
+        (data.courses || []).forEach(c => { courses[c.course_id] = c; });
+
+        const batches = data.batches || [];
+        const batchesBox = document.getElementById('batchesBox');
+        if (!batches.length) {
+          batchesBox.innerHTML = '<div class="card"><p>No batches published yet. Add a batch from Admin panel to see it here.</p></div>';
+        } else {
+          batchesBox.innerHTML = batches.map(b => {
+            const isFree = String(b.batch_type).toLowerCase() === 'free';
+            const c = courses[b.course_id] || {};
+            return `
+              <div class="card">
+                <div>
+                  <span class="tag ${isFree ? 'tag-free' : 'tag-paid'}">${isFree ? 'Free' : 'Paid'}</span>
+                  <h3 style="margin-top:8px;">${esc(b.batch_name)}</h3>
+                  <p>${esc(c.course_title || '')}</p>
+                </div>
+                <div class="card-foot">
+                  <strong>${isFree ? 'FREE' : esc((b.currency || 'INR') + ' ' + (b.price || ''))}</strong>
+                  <button class="btn btn-login" onclick="goAuth('login', '${esc(b.batch_id)}')">Open</button>
+                </div>
+              </div>`;
+          }).join('');
+        }
+
+        const previews = data.previews || [];
+        const previewsBox = document.getElementById('previewsBox');
+        if (!previews.length) {
+          previewsBox.innerHTML = '<div class="card"><p>No public preview notes published yet.</p></div>';
+        } else {
+          previewsBox.innerHTML = previews.map(p => `
+            <div class="card">
+              <div>
+                <span class="tag tag-free">${esc(p.content_type || 'Note')}</span>
+                <h3 style="margin-top:8px;">${esc(p.title)}</h3>
+                <p>${esc(p.description || 'Free preview material')}</p>
+              </div>
+              <div class="card-foot">
+                <span style="font-size:12px;color:#64748B;">Public Preview</span>
+                ${p.preview_url
+                  ? `<a class="btn btn-login" href="${esc(p.preview_url)}" target="_blank">View</a>`
+                  : `<button class="btn btn-login" onclick="goAuth('login', '${esc(p.content_id)}')">Open</button>`}
+              </div>
+            </div>`).join('');
+        }
+      } catch (err) {
+        statusEl.textContent = 'Backend Error: ' + err.message;
+        statusEl.className = 'status-pill status-err';
+      }
+    }
+
+    loadTestHome();
+  </script>
+</body>
+</html>
