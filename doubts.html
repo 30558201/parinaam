@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Series &amp; Results — Parinaam Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0E131F;
+      --blue: #1B5CE6;
+      --blue-dark: #1449B8;
+      --blue-tint: #EFF5FF;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E6EAF2;
+      --text: #0F172A;
+      --muted: #64748B;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --danger: #DC2626;
+      --danger-bg: #FEE2E2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    .topbar {
+      background: var(--navy);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; }
+    .timer-badge {
+      background: #DC2626;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(14, 19, 31, 0.03);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--blue-tint);
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+    .badge-pass { background: var(--success-bg); color: var(--success); }
+    .badge-fail { background: var(--danger-bg); color: var(--danger); }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg);
+      padding: 10px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 12px;
+      text-align: center;
+    }
+    .meta-val { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 14px; color: var(--navy); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--blue); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline { background: #FFFFFF; color: var(--navy); border-color: var(--border); }
+    .btn-danger { background: var(--danger); color: #FFFFFF; }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
+
+    /* Live Quiz Exam Arena */
+    .palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .q-dot.answered { background: var(--success-bg); border-color: #86EFAC; color: var(--success); }
+    .q-dot.current { background: var(--blue); color: #FFFFFF; border-color: var(--blue); }
+
+    .opt-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .opt-item:hover { border-color: #BFD5FF; background: #F8FAFF; }
+    .opt-item.selected { border-color: var(--blue); background: var(--blue-tint); }
+    .opt-item.sol-correct { border-color: var(--success); background: var(--success-bg); }
+    .opt-item.sol-wrong { border-color: var(--danger); background: var(--danger-bg); }
+
+    .input, .textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .input:focus, .textarea:focus { border-color: var(--blue); }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 7px 6px 9px;
+      z-index: 45;
+    }
+    .b-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .b-tab.active { color: var(--blue); }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      right: 16px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      z-index: 150;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./study.html" class="brand">
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="16" fill="#1B5CE6"/>
+          <path d="M15 16H27.5C33.3 16 37 19.4 37 24.8C37 30.2 33.3 33.6 27.5 33.6H21.8V48H15V16ZM21.8 28.2H26.9C29.4 28.2 30.8 26.9 30.8 24.8C30.8 22.7 29.4 21.4 26.9 21.4H21.8V28.2Z" fill="#FFFFFF"/>
+          <path d="M36 16H49V21.6H41.5L36 16Z" fill="#93C5FD"/>
+          <path d="M39.5 29H48.5V34.4H37L39.5 29Z" fill="#FFFFFF"/>
+          <path d="M35 42.4H49V48H35V42.4Z" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-font" style="font-weight:800;font-size:16px;">Test Series &amp; Quizzes</span>
+      </a>
+      <span class="timer-badge" id="examTimer">00:00</span>
+      <a href="./study.html" class="btn btn-outline btn-sm" id="backStudyBtn" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);">Classroom</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOBBY VIEW (Available Tests & My Attempts) -->
+    <section id="lobbyView">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabAvailable" onclick="switchTab('available')">Available Tests</button>
+        <button class="tab-btn" id="tabAttempts" onclick="switchTab('attempts')">My Attempts &amp; Solutions</button>
+      </div>
+
+      <div id="availableList">
+        <div class="card" style="text-align:center;color:var(--muted);">Loading published tests...</div>
+      </div>
+
+      <div id="attemptsList" style="display:none;"></div>
+    </section>
+
+    <!-- LIVE EXAM VIEW -->
+    <section id="examView" style="display:none;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+          <div>
+            <h2 id="examTitle" style="font-size:17px;font-weight:800;color:var(--navy);"></h2>
+            <p id="examProgress" style="font-size:12px;color:var(--muted);"></p>
+          </div>
+          <button class="btn btn-danger btn-sm" id="submitExamBtn" onclick="confirmSubmitExam()">Submit Test</button>
+        </div>
+        <div class="palette" id="questionPalette"></div>
+      </div>
+
+      <div class="card" id="questionCard"></div>
+
+      <div style="display:flex;justify-content:space-between;gap:10px;">
+        <button class="btn btn-outline" id="prevQBtn" onclick="moveQuestion(-1)">&larr; Previous</button>
+        <button class="btn btn-outline" onclick="clearCurrentAnswer()">Clear Response</button>
+        <button class="btn btn-primary" id="nextQBtn" onclick="moveQuestion(1)">Save &amp; Next &rarr;</button>
+      </div>
+    </section>
+
+    <!-- RESULT & SOLUTIONS VIEW -->
+    <section id="solutionView" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <button class="btn btn-outline btn-sm" onclick="closeSolutions()">&larr; Back to Tests</button>
+        <span class="badge" id="solScoreBadge">Score</span>
+      </div>
+      <div id="scoreSummaryCard"></div>
+      <div id="solutionsContainer"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <a href="./study.html" class="b-tab">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Study</span>
+    </a>
+    <a href="./study.html" class="b-tab">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      <span>Batches</span>
+    </a>
+    <button class="b-tab active" onclick="closeSolutions()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      <span>Tests</span>
+    </button>
+    <a href="./doubts.html" class="b-tab">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>Doubts</span>
+    </a>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CONFIG = {
+      API_URL: 'https://script.google.com/macros/s/AKfycbyS5CQL-zaJ7boEEG1lKyWjbdKrkt3Ac9LZANs1qY_EV-Otp5d_az57vz-JWORKuso/exec',
+      SITE_ORIGIN: 'https://edu.vishalsurya.com'
+    };
+
+    const state = {
+      token: localStorage.getItem('pe_session_token') || '',
+      quizzes: [],
+      exam: null,
+      qIndex: 0,
+      answers: {},
+      timerInterval: null,
+      secondsLeft: 0
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    async function apiCall(action, data = {}) {
+      const res = await fetch(CONFIG.API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, data: Object.assign({ token: state.token }, data) })
+      });
+      const json = await res.json();
+      if (!json.ok) {
+        if (json.error_code === 'AUTH_REQUIRED' || json.error_code === 'SESSION_INVALID') {
+          localStorage.removeItem('pe_session_token');
+          window.location.replace('./login.html');
+        }
+        throw new Error(json.message || 'Request failed');
+      }
+      return json.data;
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tabAvailable').classList.toggle('active', tab === 'available');
+      document.getElementById('tabAttempts').classList.toggle('active', tab === 'attempts');
+      document.getElementById('availableList').style.display = tab === 'available' ? 'block' : 'none';
+      document.getElementById('attemptsList').style.display = tab === 'attempts' ? 'block' : 'none';
+    }
+
+    function renderLobby() {
+      const availEl = document.getElementById('availableList');
+      const attEl = document.getElementById('attemptsList');
+
+      if (!state.quizzes.length) {
+        availEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No tests published for your batches yet.</div>`;
+        attEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No test attempts yet.</div>`;
+        return;
+      }
+
+      availEl.innerHTML = state.quizzes.map(q => {
+        const mins = Math.round(Number(q.duration_seconds || 0) / 60);
+        const limit = Number(q.attempt_limit || 1);
+        const used = Number(q.attempt_count || 0);
+        const exhausted = limit > 0 && used >= limit;
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+              <div>
+                <span class="badge">${esc(q.quiz_mode || 'Test Series')}</span>
+                <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin-top:6px;">${esc(q.title)}</h3>
+                ${q.description ? `<p style="font-size:13px;color:var(--muted);margin-top:3px;">${esc(q.description)}</p>` : ''}
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="copyShare('${q.quiz_id}')">Share</button>
+            </div>
+            <div class="meta-grid">
+              <div><div class="meta-val">${mins} Min</div><div>Duration</div></div>
+              <div><div class="meta-val">${esc(q.total_marks || 0)}</div><div>Total Marks</div></div>
+              <div><div class="meta-val">${used} / ${limit > 0 ? limit : '∞'}</div><div>Attempts</div></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <span style="font-size:12px;color:var(--muted);">Passing: ${esc(q.passing_marks || 0)} marks${q.best_score !== null ? ' • Best: ' + q.best_score : ''}</span>
+              ${exhausted
+                ? `<button class="btn btn-outline btn-sm" onclick="switchTab('attempts')">View Results</button>`
+                : `<button class="btn btn-primary btn-sm" onclick="beginQuiz('${q.quiz_id}', this)">Start Test</button>`}
+            </div>
+          </div>`;
+      }).join('');
+
+      const allAttempts = [];
+      state.quizzes.forEach(q => {
+        (q.attempts || []).forEach(at => {
+          allAttempts.push({ ...at, quiz_title: q.title, total_marks: q.total_marks, passing_marks: q.passing_marks });
+        });
+      });
+
+      if (!allAttempts.length) {
+        attEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">You have not attempted any test yet.</div>`;
+      } else {
+        attEl.innerHTML = allAttempts.reverse().map(at => {
+          const done = at.status !== 'in_progress';
+          const passed = done && Number(at.score) >= Number(at.passing_marks || 0);
+          return `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                <div>
+                  <span class="badge ${done ? (passed ? 'badge-pass' : 'badge-fail') : ''}">${done ? (passed ? 'Passed' : 'Completed') : 'In Progress'}</span>
+                  <h3 style="font-size:15px;font-weight:800;color:var(--navy);margin-top:6px;">${esc(at.quiz_title)} (Attempt #${at.attempt_number})</h3>
+                  <div style="font-size:12px;color:var(--muted);margin-top:3px;">
+                    ${done ? `Score: <strong>${at.score} /${at.total_marks}</strong>` : 'Attempt started'}
+                  </div>
+                </div>
+                ${done
+                  ? `<button class="btn btn-primary btn-sm" onclick="viewSolutions('${at.attempt_id}', '${esc(at.quiz_title)}', ${at.score},${at.total_marks})">Solutions</button>`
+                  : `<span style="font-size:12px;color:var(--amber);font-weight:700;">Incomplete</span>`}
+              </div>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    function copyShare(quizId) {
+      const link = `${CONFIG.SITE_ORIGIN}/index.html?share=${encodeURIComponent(quizId)}`;
+      navigator.clipboard?.writeText(link);
+      showToast('Quiz share link copied!');
+    }
+
+    async function beginQuiz(quizId, btn) {
+      if (btn) { btn.disabled = true; btn.textContent = 'Starting...'; }
+      try {
+        const res = await apiCall('startQuiz', { quiz_id: quizId });
+        if (!res.questions || !res.questions.length) {
+          showToast('No approved questions in this test yet.');
+          if (btn) { btn.disabled = false; btn.textContent = 'Start Test'; }
+          return;
+        }
+        state.exam = res;
+        state.qIndex = 0;
+        state.answers = {};
+        res.questions.forEach(q => {
+          state.answers[q.question_id] = { question_id: q.question_id, selected_option_ids: [], answer_text: '' };
+        });
+
+        document.getElementById('lobbyView').style.display = 'none';
+        document.getElementById('solutionView').style.display = 'none';
+        document.getElementById('bottomNav').style.display = 'none';
+        document.getElementById('backStudyBtn').style.display = 'none';
+        document.getElementById('examView').style.display = 'block';
+        document.getElementById('examTitle').textContent = res.quiz.title;
+
+        startTimer(Number(res.quiz.duration_seconds || 1800));
+        renderExamQuestion();
+      } catch (e) {
+        showToast(e.message);
+        if (btn) { btn.disabled = false; btn.textContent = 'Start Test'; }
+      }
+    }
+
+    function startTimer(seconds) {
+      clearInterval(state.timerInterval);
+      state.secondsLeft = seconds > 0 ? seconds : 1800;
+      const badge = document.getElementById('examTimer');
+      badge.style.display = 'inline-block';
+
+      const tick = () => {
+        const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, '0');
+        const s = String(state.secondsLeft % 60).padStart(2, '0');
+        badge.textContent = `${m}:${s}`;
+        if (state.secondsLeft <= 0) {
+          clearInterval(state.timerInterval);
+          showToast('Time up! Auto-submitting your test...');
+          submitExamNow();
+          return;
+        }
+        state.secondsLeft--;
+      };
+      tick();
+      state.timerInterval = setInterval(tick, 1000);
+    }
+
+    function renderExamQuestion() {
+      const qs = state.exam.questions;
+      const q = qs[state.qIndex];
+      const ans = state.answers[q.question_id];
+
+      document.getElementById('examProgress').textContent =
+        `Question ${state.qIndex + 1} of ${qs.length} • Marks: +${q.marks} / -${q.negative_marks}`;
+
+      document.getElementById('questionPalette').innerHTML = qs.map((item, i) => {
+        const a = state.answers[item.question_id];
+        const hasAns = (a.selected_option_ids && a.selected_option_ids.length > 0) || (a.answer_text && a.answer_text.trim() !== '');
+        const cls = i === state.qIndex ? 'q-dot current' : (hasAns ? 'q-dot answered' : 'q-dot');
+        return `<button type="button" class="${cls}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+      }).join('');
+
+      let inputHtml = '';
+      if (q.question_type === 'single_choice' || q.question_type === 'true_false') {
+        inputHtml = (q.options || []).map((o, idx) => {
+          const checked = ans.selected_option_ids.includes(String(o.option_id));
+          return `
+            <div class="opt-item ${checked ? 'selected' : ''}" onclick="selectSingleOption('${q.question_id}', '${o.option_id}')">
+              <strong style="color:var(--blue);">${String.fromCharCode(65 + idx)}.</strong>
+              <span>${esc(o.option_text)}</span>
+            </div>`;
+        }).join('');
+      } else if (q.question_type === 'multiple_choice') {
+        inputHtml = `<p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Select all correct options:</p>` +
+          (q.options || []).map((o, idx) => {
+            const checked = ans.selected_option_ids.includes(String(o.option_id));
+            return `
+              <div class="opt-item ${checked ? 'selected' : ''}" onclick="toggleMultiOption('${q.question_id}', '${o.option_id}')">
+                <input type="checkbox" ${checked ? 'checked' : ''} style="margin-top:3px;pointer-events:none;">
+                <span><strong>${String.fromCharCode(65 + idx)}.</strong> ${esc(o.option_text)}</span>
+              </div>`;
+          }).join('');
+      } else if (q.question_type === 'numerical') {
+        inputHtml = `
+          <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">Enter Numerical Value:</label>
+          <input class="input" type="number" step="any" value="${esc(ans.answer_text)}" oninput="setAnswerText('${q.question_id}', this.value)" placeholder="Type numeric answer..." />`;
+      } else {
+        inputHtml = `
+          <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">Write Your Answer:</label>
+          <textarea class="textarea" rows="4" oninput="setAnswerText('${q.question_id}', this.value)" placeholder="Write your response...">${esc(ans.answer_text)}</textarea>`;
+      }
+
+      document.getElementById('questionCard').innerHTML = `
+        <div style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:14px;line-height:1.55;">
+          Q${state.qIndex + 1}. ${esc(q.question_text)}
+        </div>
+        ${inputHtml}
+      `;
+
+      document.getElementById('prevQBtn').disabled = state.qIndex === 0;
+      document.getElementById('nextQBtn').textContent = state.qIndex === qs.length - 1 ? 'Review & Submit' : 'Save & Next →';
+    }
+
+    function selectSingleOption(qId, optId) {
+      state.answers[qId].selected_option_ids = [String(optId)];
+      renderExamQuestion();
+    }
+
+    function toggleMultiOption(qId, optId) {
+      const list = state.answers[qId].selected_option_ids;
+      const idStr = String(optId);
+      const pos = list.indexOf(idStr);
+      if (pos >= 0) list.splice(pos, 1);
+      else list.push(idStr);
+      renderExamQuestion();
+    }
+
+    function setAnswerText(qId, val) {
+      state.answers[qId].answer_text = val;
+    }
+
+    function clearCurrentAnswer() {
+      const q = state.exam.questions[state.qIndex];
+      state.answers[q.question_id] = { question_id: q.question_id, selected_option_ids: [], answer_text: '' };
+      renderExamQuestion();
+    }
+
+    function jumpToQuestion(idx) {
+      state.qIndex = idx;
+      renderExamQuestion();
+    }
+
+    function moveQuestion(step) {
+      const qs = state.exam.questions;
+      if (step > 0 && state.qIndex === qs.length - 1) {
+        confirmSubmitExam();
+        return;
+      }
+      state.qIndex = Math.max(0, Math.min(qs.length - 1, state.qIndex + step));
+      renderExamQuestion();
+    }
+
+    function confirmSubmitExam() {
+      if (confirm('Submit your test now? You cannot change answers after submission.')) {
+        submitExamNow();
+      }
+    }
+
+    async function submitExamNow() {
+      clearInterval(state.timerInterval);
+      document.getElementById('examTimer').style.display = 'none';
+      const btn = document.getElementById('submitExamBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      try {
+        const res = await apiCall('submitQuiz', {
+          attempt_id: state.exam.attempt_id,
+          answers: Object.values(state.answers)
+        });
+        const title = state.exam.quiz.title;
+        state.exam = null;
+        document.getElementById('examView').style.display = 'none';
+        document.getElementById('bottomNav').style.display = 'grid';
+        document.getElementById('backStudyBtn').style.display = 'inline-flex';
+        await loadQuizzes();
+        await viewSolutions(res.attempt_id, title, res.score, res.total_marks);
+      } catch (e) {
+        showToast(e.message);
+        btn.disabled = false;
+        btn.textContent = 'Submit Test';
+      }
+    }
+
+    async function viewSolutions(attemptId, title, score, totalMarks) {
+      document.getElementById('lobbyView').style.display = 'none';
+      document.getElementById('solutionView').style.display = 'block';
+      document.getElementById('solScoreBadge').textContent = `Score: ${score} / ${totalMarks}`;
+      document.getElementById('scoreSummaryCard').innerHTML = `
+        <div class="card" style="background:linear-gradient(135deg,#0E131F,#1E3A8A);color:#fff;">
+          <div style="font-size:12px;color:#93C5FD;font-weight:700;text-transform:uppercase;">Test Result &amp; Answer Key</div>
+          <h2 style="font-size:19px;margin:4px 0 8px;">${esc(title)}</h2>
+          <div style="font-size:24px;font-weight:800;">${score} <span style="font-size:14px;font-weight:500;color:#CBD5E1;">out of ${totalMarks} marks</span></div>
+        </div>`;
+
+      const box = document.getElementById('solutionsContainer');
+      box.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">Loading detailed solutions...</div>`;
+
+      try {
+        const items = await apiCall('getQuizSolutions', { attempt_id: attemptId });
+        box.innerHTML = items.map((item, idx) => {
+          const sa = item.student_answer || {};
+          let chosenIds = [];
+          try { chosenIds = JSON.parse(sa.selected_option_ids || '[]').map(String); } catch (e) {}
+          const isRight = sa.is_correct === true || String(sa.is_correct).toLowerCase() === 'true';
+
+          const optsHtml = (item.options || []).map((o, i) => {
+            const idStr = String(o.option_id);
+            const wasPicked = chosenIds.includes(idStr);
+            let cls = 'opt-item';
+            if (o.is_correct) cls += ' sol-correct';
+            else if (wasPicked) cls += ' sol-wrong';
+            return `
+              <div class="${cls}" style="cursor:default;">
+                <strong>${String.fromCharCode(65 + i)}.</strong>
+                <span style="flex:1;">${esc(o.option_text)}</span>
+                ${o.is_correct ? '<strong style="color:var(--success);font-size:12px;">Correct</strong>' : (wasPicked ? '<strong style="color:var(--danger);font-size:12px;">Your Choice</strong>' : '')}
+              </div>`;
+          }).join('');
+
+          return `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="badge ${isRight ? 'badge-pass' : 'badge-fail'}">${isRight ? 'Correct' : 'Incorrect / Unanswered'}</span>
+                <span style="font-size:12px;font-weight:700;color:var(--muted);">Marks: ${sa.marks_awarded ?? 0}</span>
+              </div>
+              <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:10px;">Q${idx + 1}. ${esc(item.question_text)}</div>
+              ${optsHtml}
+              ${sa.answer_text ? `<div style="font-size:13px;margin-top:6px;"><strong>Your Answer:</strong> ${esc(sa.answer_text)}</div>` : ''}
+              ${item.explanation ? `<div style="background:var(--blue-tint);padding:10px 12px;border-radius:10px;font-size:13px;color:var(--navy);margin-top:10px;"><strong>Explanation:</strong> ${esc(item.explanation)}</div>` : ''}
+            </div>`;
+        }).join('');
+      } catch (e) {
+        box.innerHTML = `<div class="card" style="color:var(--danger);">${esc(e.message)}</div>`;
+      }
+    }
+
+    function closeSolutions() {
+      document.getElementById('solutionView').style.display = 'none';
+      document.getElementById('lobbyView').style.display = 'block';
+    }
+
+    async function loadQuizzes() {
+      state.quizzes = await apiCall('getStudentQuizzes');
+      renderLobby();
+    }
+
+    async function init() {
+      if (!state.token) {
+        window.location.replace('./login.html');
+        return;
+      }
+      try {
+        await apiCall('validateSession');
+        await loadQuizzes();
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('tab') === 'attempts') switchTab('attempts');
+      } catch (e) {
+        localStorage.removeItem('pe_session_token');
+        window.location.replace('./login.html');
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
