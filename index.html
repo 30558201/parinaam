@@ -3,28 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parinaam Education — Public Home (Test)</title>
+  <title>Parinaam Education — Courses, Notes &amp; Test Series</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --navy: #0E131F;
+      --navy-soft: #182034;
+      --blue: #1B5CE6;
+      --blue-dark: #1549BA;
+      --blue-tint: #EFF5FF;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E6EAF2;
+      --text: #0F172A;
+      --muted: #64748B;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #F8FAFC;
-      color: #0F172A;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
+    h1, h2, h3, h4, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
 
-    /* Top Header */
-    .topbar {
-      background: #0E131F;
-      color: #FFFFFF;
-      padding: 12px 18px;
+    .navbar {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      max-width: 960px;
+    .nav-inner {
+      max-width: 1140px;
       margin: 0 auto;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -33,182 +54,433 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 17px;
-      color: #FFFFFF;
+      gap: 11px;
       text-decoration: none;
+      color: var(--navy);
     }
-    .brand-badge {
-      background: #1B5CE6;
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 6px 9px;
-      border-radius: 9px;
-      letter-spacing: 0.5px;
-    }
-    .auth-btns {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--navy); }
+    .brand-sub { font-size: 10px; font-weight: 700; letter-spacing: 0.24em; color: var(--blue); text-transform: uppercase; margin-top: 2px; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
     .btn {
-      padding: 8px 15px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid transparent;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-    .btn-register {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-    .btn-login {
-      background: #1B5CE6;
-      color: #FFFFFF;
-    }
-    .btn-login:hover { background: #1549BA; }
-    .btn-register:hover { background: rgba(255, 255, 255, 0.2); }
-
-    /* Main Container */
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 20px 16px 40px;
-    }
-    .hero-box {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 16px;
-      padding: 22px 20px;
-      margin-bottom: 18px;
-    }
-    .hero-box h1 {
-      font-size: 22px;
-      color: #0E131F;
-      margin-bottom: 6px;
-    }
-    .hero-box p {
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 14px;
-      color: #475569;
-      margin-bottom: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      text-decoration: none;
     }
-    .status-pill {
-      display: inline-block;
+    .btn-primary { background: var(--blue); color: #FFFFFF; box-shadow: 0 4px 12px rgba(27, 92, 230, 0.22); }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .btn-outline { background: #FFFFFF; color: var(--navy); border-color: var(--border); }
+    .btn-outline:hover { background: var(--blue-tint); border-color: #C7DAFF; color: var(--blue); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 9px; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #162038 100%);
+      color: #FFFFFF;
+      padding: 44px 18px 50px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(27, 92, 230, 0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(27, 92, 230, 0.22);
+      border: 1px solid rgba(110, 162, 255, 0.35);
+      color: #93C5FD;
+      padding: 5px 12px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: #EFF5FF;
-      color: #1B5CE6;
+      margin-bottom: 14px;
     }
-    .status-ok { background: #DCFCE7; color: #16A34A; }
-    .status-err { background: #FEE2E2; color: #DC2626; }
-
-    .sec-title {
-      font-size: 16px;
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
       font-weight: 800;
-      color: #0E131F;
-      margin: 18px 0 10px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
     }
-    .grid {
+    .hero p {
+      color: #CBD5E1;
+      font-size: 15px;
+      max-width: 580px;
+      margin-bottom: 24px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-stats {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 12px;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
     }
-    .card {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 14px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+    .stat-box {
+      background: rgba(14, 19, 31, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px;
     }
-    .tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      width: fit-content;
-    }
-    .tag-free { background: #DCFCE7; color: #16A34A; }
-    .tag-paid { background: #FEF3C7; color: #D97706; }
-    .card h3 { font-size: 15px; color: #0F172A; }
-    .card p { font-size: 13px; color: #64748B; }
-    .card-foot {
+    .stat-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; color: #FFFFFF; }
+    .stat-lbl { font-size: 12px; color: #94A3B8; margin-top: 2px; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 28px 18px 60px; }
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 10px;
-      border-top: 1px solid #F1F5F9;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      margin-top: 32px;
+    }
+    .section-head:first-child { margin-top: 0; }
+    .section-title { font-size: 20px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; }
+    .section-sub { font-size: 13px; color: var(--muted); }
+
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+
+    .banner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 26px; }
+    .banner-card {
+      background: linear-gradient(120deg, #EFF5FF 0%, #FFFFFF 100%);
+      border: 1px solid #CFE0FF;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .banner-img { width: 100%; height: 155px; object-fit: cover; background: var(--navy); }
+    .banner-body { padding: 16px; }
+    .banner-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      background: #DBEAFE;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(14, 19, 31, 0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(14, 19, 31, 0.08); }
+    .thumb-wrap { position: relative; height: 164px; background: linear-gradient(135deg, #0E131F, #1E3A8A); overflow: hidden; }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb-fallback {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 20px; padding: 16px; text-align: center;
+    }
+    .badge-float {
+      position: absolute; top: 12px; left: 12px;
+      padding: 4px 10px; border-radius: 8px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+    }
+    .badge-free { background: var(--success-bg); color: var(--success); }
+    .badge-paid { background: var(--amber-bg); color: var(--amber); }
+    .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+    .meta-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .card-title { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .card-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .price-tag { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 800; color: var(--navy); }
+    .price-free { color: var(--success); }
+
+    .list-stack { display: flex; flex-direction: column; gap: 10px; }
+    .row-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .row-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .type-icon {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: var(--blue-tint); color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-weight: 800; font-size: 12px;
+    }
+    .row-title { font-size: 14px; font-weight: 700; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-sub { font-size: 12px; color: var(--muted); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(14, 19, 31, 0.65);
+      display: none; align-items: center; justify-content: center;
+      z-index: 100; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #FFFFFF; border-radius: 18px; width: 100%; max-width: 860px;
+      max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .modal-body { padding: 0; flex: 1; overflow: auto; min-height: 360px; background: #F1F5F9; }
+    .modal-body iframe { width: 100%; height: 70vh; border: none; display: block; background: #FFFFFF; }
+    .close-btn {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      width: 34px; height: 34px; cursor: pointer; font-weight: 700; color: var(--navy);
+    }
+
+    .skeleton {
+      background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite;
+      border-radius: 12px;
+      height: 180px;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #FFFFFF;
+      padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: none; z-index: 200;
+    }
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .nav-actions .btn-outline { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar with Login & Register -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="https://www.vishalsurya.com/parinaam-edu" target="_top" class="brand">
-        <span class="brand-badge">PE</span>
-        <span>Parinaam Education</span>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0E131F"/>
+          <path d="M15 16H27.5C33.3 16 37 19.4 37 24.8C37 30.2 33.3 33.6 27.5 33.6H21.8V48H15V16ZM21.8 28.2H26.9C29.4 28.2 30.8 26.9 30.8 24.8C30.8 22.7 29.4 21.4 26.9 21.4H21.8V28.2Z" fill="#FFFFFF"/>
+          <path d="M36 16H49V21.6H41.5L36 16Z" fill="#1B5CE6"/>
+          <path d="M39.5 29H48.5V34.4H37L39.5 29Z" fill="#FFFFFF"/>
+          <path d="M35 42.4H49V48H35V42.4Z" fill="#FFFFFF"/>
+          <path d="M35 28L39.5 29V42.4H35V28Z" fill="#1B5CE6"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Parinaam</span>
+          <span class="brand-sub">Education</span>
+        </div>
       </a>
-      <div class="auth-btns">
-        <button class="btn btn-register" onclick="goAuth('register')">Register</button>
-        <button class="btn btn-login" id="loginBtn" onclick="goAuth('login')">Login</button>
+      <div class="nav-actions">
+        <a href="./login.html?mode=register" class="btn btn-outline btn-sm" id="navRegBtn">New Registration</a>
+        <a href="./login.html" class="btn btn-primary btn-sm" id="navLoginBtn">Student Login</a>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- Simple Hero & Backend Connection Check -->
-    <section class="hero-box">
-      <h1>Welcome to Parinaam Education</h1>
-      <p>Structured Batches, Notes &amp; Test Series Portal — Testing Build</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <span class="status-pill" id="apiStatus">Connecting to Backend...</span>
-        <button class="btn btn-login" onclick="goAuth('login')">Open Student Portal</button>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          Structured Learning Portal
+        </div>
+        <h1>Master Your Subjects with Clarity, Notes &amp; Real Test Series</h1>
+        <p>Access organized batch courses, high-yield PDF &amp; interactive HTML notes, chapter-wise practice tests, and direct doubt resolution on Parinaam Education.</p>
+        <div class="hero-cta">
+          <a href="./login.html" class="btn btn-primary" id="heroMainBtn">Start Learning / Login</a>
+          <a href="#batchesSection" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">Explore Batches</a>
+        </div>
       </div>
-    </section>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-num" id="statBatches">--</div>
+          <div class="stat-lbl">Active Batches</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statCourses">--</div>
+          <div class="stat-lbl">Structured Courses</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statPreviews">--</div>
+          <div class="stat-lbl">Free Sample Notes</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">24/7</div>
+          <div class="stat-lbl">Test &amp; Doubt Access</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Published Batches List -->
-    <h2 class="sec-title">Available Batches</h2>
-    <div class="grid" id="batchesBox">
-      <div class="card"><p>Loading batches...</p></div>
+  <main class="container">
+    <!-- Public Banners -->
+    <div id="bannerWrap" style="display:none;">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Announcements &amp; Highlights</h2>
+          <p class="section-sub">Latest updates from Parinaam Education</p>
+        </div>
+      </div>
+      <div class="banner-grid" id="bannerGrid"></div>
     </div>
 
-    <!-- Public Preview Notes -->
-    <h2 class="sec-title">Free Preview Content</h2>
-    <div class="grid" id="previewsBox">
-      <div class="card"><p>Loading free notes...</p></div>
+    <!-- Batches Section -->
+    <div id="batchesSection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Available Batches &amp; Courses</h2>
+          <p class="section-sub">Join free batches immediately or log in to access paid batches</p>
+        </div>
+        <div class="pills">
+          <button class="pill active" onclick="filterBatches('all', this)">All Batches</button>
+          <button class="pill" onclick="filterBatches('free', this)">Free Batches</button>
+          <button class="pill" onclick="filterBatches('paid', this)">Paid Batches</button>
+        </div>
+      </div>
+      <div class="grid-3" id="batchesGrid">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+    </div>
+
+    <!-- Free Preview Corner -->
+    <div id="previewSection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Free Study Corner &amp; Sample Notes</h2>
+          <p class="section-sub">Open free preview PDFs, interactive notes, and lectures without logging in</p>
+        </div>
+      </div>
+      <div class="list-stack" id="previewList">
+        <div class="skeleton" style="height:72px;"></div>
+      </div>
+    </div>
+
+    <!-- Public Syllabus -->
+    <div id="syllabusSection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Course Syllabus Overview</h2>
+          <p class="section-sub">Published curriculum weightage &amp; chapter breakdown</p>
+        </div>
+      </div>
+      <div class="list-stack" id="syllabusList"></div>
     </div>
   </main>
+
+  <!-- Free Preview / Shared Content Modal -->
+  <div class="modal-backdrop" id="viewerModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle" style="font-size:16px;font-weight:800;color:var(--navy);">Preview</h3>
+          <p id="modalSub" style="font-size:12px;color:var(--muted);">Parinaam Education</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-outline btn-sm" id="modalShareBtn" style="display:none;">Copy Share Link</button>
+          <button class="close-btn" onclick="closeModal()">X</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
     const CONFIG = {
       API_URL: 'https://script.google.com/macros/s/AKfycbyS5CQL-zaJ7boEEG1lKyWjbdKrkt3Ac9LZANs1qY_EV-Otp5d_az57vz-JWORKuso/exec',
+      SITE_ORIGIN: 'https://edu.vishalsurya.com',
       PAGES: {
-        home: 'https://www.vishalsurya.com/parinaam-edu',
-        login: 'https://www.vishalsurya.com/parinaam-edu/login',
-        study: 'https://www.vishalsurya.com/parinaam-edu/study',
-        tests: 'https://www.vishalsurya.com/parinaam-edu/tests',
-        doubts: 'https://www.vishalsurya.com/parinaam-edu/doubts',
-        admin: 'https://www.vishalsurya.com/parinaam-edu/admin'
+        home: './index.html',
+        login: './login.html',
+        study: './study.html',
+        tests: './tests.html',
+        doubts: './doubts.html',
+        admin: './admin.html'
       }
     };
 
-    const savedToken = localStorage.getItem('pe_session_token') || '';
+    const state = {
+      courses: [],
+      batches: [],
+      previews: [],
+      syllabus: [],
+      banners: [],
+      token: localStorage.getItem('pe_session_token') || ''
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
 
     async function apiCall(action, data = {}) {
       const res = await fetch(CONFIG.API_URL, {
@@ -217,107 +489,254 @@
         body: JSON.stringify({ action, data })
       });
       const json = await res.json();
-      if (!json.ok) throw new Error(json.message || 'API error');
+      if (!json.ok) throw new Error(json.message || 'Request failed');
       return json.data;
     }
 
-    function openTop(url) {
-      try {
-        if (window.top && window.top !== window) {
-          window.top.location.href = url;
-          return;
-        }
-      } catch (e) {}
-      window.location.href = url;
+    function parseBanner(row) {
+      const raw = String(row.message_text || '');
+      const clean = raw.replace(/^[BANNER]\[[^\]]+\]\s*/, '');
+      const imgMatch = clean.match(/\[IMG:([^\]]+)\]/);
+      const textOnly = clean.replace(/\[IMG:[^\]]+\]/g, '').replace(/\[LINK:[^\]]+\]/g, '').trim();
+      const lines = textOnly.split('\n');
+      return {
+        title: lines[0] || 'Announcement',
+        message: lines.slice(1).join(' '),
+        imageId: imgMatch ? imgMatch[1] : ''
+      };
     }
 
-    async function goAuth(mode, shareCode = '') {
-      if (savedToken) {
-        const studyUrl = new URL(CONFIG.PAGES.study);
-        if (shareCode) studyUrl.searchParams.set('share', shareCode);
-        try {
-          const h = await apiCall('createHandoffCode', { token: savedToken });
-          studyUrl.searchParams.set('handoff', h.handoff_code);
-        } catch (e) {}
-        openTop(studyUrl.toString());
+    function renderBanners() {
+      const wrap = document.getElementById('bannerWrap');
+      const grid = document.getElementById('bannerGrid');
+      if (!state.banners.length) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'block';
+      grid.innerHTML = state.banners.map(b => {
+        const parsed = parseBanner(b);
+        const imgHtml = parsed.imageId
+          ? `<img class="banner-img" src="https://lh3.googleusercontent.com/d/${escapeAttr(parsed.imageId)}" alt="${escapeAttr(parsed.title)}">`
+          : '';
+        return `
+          <div class="banner-card">
+            ${imgHtml}
+            <div class="banner-body">
+              <span class="banner-badge">Notice</span>
+              <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:4px;">${escapeHtml(parsed.title)}</h3>
+              <p style="font-size:13px;color:var(--muted);">${escapeHtml(parsed.message)}</p>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function filterBatches(type, btn) {
+      if (btn) {
+        document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const grid = document.getElementById('batchesGrid');
+      const courseMap = {};
+      state.courses.forEach(c => { courseMap[c.course_id] = c; });
+
+      const list = state.batches.filter(b => type === 'all' || String(b.batch_type).toLowerCase() === type);
+      if (!list.length) {
+        grid.innerHTML = `<div class="row-card" style="grid-column:1/-1;justify-content:center;color:var(--muted);">No batches available in this category yet.</div>`;
         return;
       }
-      const loginUrl = new URL(CONFIG.PAGES.login);
-      loginUrl.searchParams.set('mode', mode || 'login');
-      if (shareCode) loginUrl.searchParams.set('share', shareCode);
-      openTop(loginUrl.toString());
+      grid.innerHTML = list.map(b => {
+        const c = courseMap[b.course_id] || {};
+        const isFree = String(b.batch_type).toLowerCase() === 'free';
+        const thumb = c.thumbnail_drive_file_id
+          ? `<img src="https://lh3.googleusercontent.com/d/${escapeAttr(c.thumbnail_drive_file_id)}" alt="${escapeAttr(b.batch_name)}">`
+          : `<div class="thumb-fallback">${escapeHtml(b.batch_name)}</div>`;
+        const priceHtml = isFree
+          ? `<span class="price-tag price-free">FREE</span>`
+          : `<span class="price-tag">${escapeHtml(b.currency || 'INR')} ${escapeHtml(b.price || 'Paid')}</span>`;
+        return `
+          <div class="card">
+            <div class="thumb-wrap">
+              ${thumb}
+              <span class="badge-float ${isFree ? 'badge-free' : 'badge-paid'}">${isFree ? 'Free Batch' : 'Paid Batch'}</span>
+            </div>
+            <div class="card-body">
+              <div class="meta-row">
+                <span>${escapeHtml(c.course_title || 'Course')}</span>
+                <span>•</span>
+                <span style="text-transform:capitalize;">${escapeHtml(b.delivery_mode || 'Online')}</span>
+              </div>
+              <h3 class="card-title">${escapeHtml(b.batch_name)}</h3>
+              <p class="card-desc">${escapeHtml(c.description || 'Complete structured syllabus, notes, and practice tests.')}</p>
+              <div class="card-footer">
+                ${priceHtml}
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-outline btn-sm" onclick="copyShare('${escapeAttr(b.batch_id)}')">Share</button>
+                  <button class="btn btn-primary btn-sm" onclick="openBatch('${escapeAttr(b.batch_id)}')">${isFree ? 'Open Free' : 'Enroll / Login'}</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
     }
 
-    function esc(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    async function loadTestHome() {
-      const statusEl = document.getElementById('apiStatus');
-      if (savedToken) {
-        document.getElementById('loginBtn').textContent = 'My Classroom';
+    function renderPreviews() {
+      const wrap = document.getElementById('previewList');
+      if (!state.previews.length) {
+        wrap.innerHTML = `<div class="row-card" style="justify-content:center;color:var(--muted);">Free preview notes will appear here once published.</div>`;
+        return;
       }
+      wrap.innerHTML = state.previews.map((item, idx) => {
+        const label = String(item.content_type || 'note').toUpperCase();
+        return `
+          <div class="row-card">
+            <div class="row-left">
+              <div class="type-icon">${escapeHtml(label)}</div>
+              <div style="min-width:0;">
+                <div class="row-title">${escapeHtml(item.title)}</div>
+                <div class="row-sub">${escapeHtml(item.description || 'Free Public Preview Material')}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-shrink:0;">
+              <button class="btn btn-outline btn-sm" onclick="copyShare('${escapeAttr(item.content_id)}')">Share</button>
+              <button class="btn btn-primary btn-sm" onclick="openPreviewItem(${idx})">View Free</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
 
+    function renderSyllabus() {
+      const wrap = document.getElementById('syllabusList');
+      const courseMap = {};
+      state.courses.forEach(c => { courseMap[c.course_id] = c.course_title; });
+      const activeSyl = state.syllabus.filter(s => s.included !== false && String(s.included).toLowerCase() !== 'false');
+      if (!activeSyl.length) {
+        wrap.innerHTML = `<div class="row-card" style="justify-content:center;color:var(--muted);">Syllabus details will be updated soon.</div>`;
+        return;
+      }
+      wrap.innerHTML = activeSyl.slice(0, 20).map(s => `
+        <div class="row-card">
+          <div class="row-left">
+            <div class="type-icon">SYL</div>
+            <div>
+              <div class="row-title">${escapeHtml(courseMap[s.course_id] || s.course_id)} — ${escapeHtml(s.notes || s.chapter_id || 'Module')}</div>
+              <div class="row-sub">Weightage: ${escapeHtml(s.weightage_percent || 'As per board/exam')}</div>
+            </div>
+          </div>
+          <a href="${state.token ? './study.html' : './login.html'}" class="btn btn-outline btn-sm">Study</a>
+        </div>`).join('');
+    }
+
+    function openBatch(batchId) {
+      if (state.token) {
+        window.location.href = `./study.html?batch=${encodeURIComponent(batchId)}`;
+      } else {
+        window.location.href = `./login.html?mode=login&share=${encodeURIComponent(batchId)}`;
+      }
+    }
+
+    function openPreviewItem(idx) {
+      const item = state.previews[idx];
+      if (!item) return;
+      launchContentInModal(item);
+    }
+
+    function launchContentInModal(item) {
+      document.getElementById('modalTitle').textContent = item.title || 'Preview';
+      document.getElementById('modalSub').textContent = 'Parinaam Education • ' + String(item.content_type || '').toUpperCase();
+      const shareBtn = document.getElementById('modalShareBtn');
+      shareBtn.style.display = 'inline-flex';
+      shareBtn.onclick = () => copyShare(item.content_id);
+
+      const body = document.getElementById('modalBody');
+      body.innerHTML = '';
+      if (item.content_type === 'html' && item.html) {
+        const srcDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${item.html.css_source || ''}</style></head><body>${item.html.html_source || ''}<script>${item.html.js_source || ''}<\/script></body></html>`;
+        const ifr = document.createElement('iframe');
+        ifr.sandbox = 'allow-scripts';
+        ifr.srcdoc = srcDoc;
+        body.appendChild(ifr);
+      } else if (item.preview_url) {
+        const ifr = document.createElement('iframe');
+        ifr.src = item.preview_url;
+        ifr.allow = 'autoplay';
+        body.appendChild(ifr);
+      } else {
+        body.innerHTML = `<div style="padding:32px;text-align:center;color:var(--muted);">Preview file is being processed.</div>`;
+      }
+      document.getElementById('viewerModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('viewerModal').classList.remove('open');
+      document.getElementById('modalBody').innerHTML = '';
+    }
+
+    function copyShare(code) {
+      const shareUrl = `${CONFIG.SITE_ORIGIN}/index.html?share=${encodeURIComponent(code)}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareUrl);
+        showToast('Share link copied: ' + code);
+      } else {
+        prompt('Copy this share link:', shareUrl);
+      }
+    }
+
+    async function handleIncomingShare() {
+      const shareCode = new URLSearchParams(window.location.search).get('share');
+      if (!shareCode) return;
+      try {
+        const res = await apiCall('resolveShareLink', { share: shareCode, token: state.token || '' });
+        if (res.access && res.launch) {
+          launchContentInModal(res.launch);
+        } else if (res.access && state.token) {
+          window.location.href = `./study.html?share=${encodeURIComponent(shareCode)}`;
+        } else {
+          showToast('Please log in to open: ' + (res.title || shareCode));
+          setTimeout(() => {
+            window.location.href = `./login.html?mode=login&share=${encodeURIComponent(shareCode)}`;
+          }, 700);
+        }
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function escapeAttr(s) {
+      return String(s == null ? '' : s).replace(/"/g, '&quot;');
+    }
+
+    async function init() {
+      if (state.token) {
+        document.getElementById('navLoginBtn').textContent = 'My Classroom';
+        document.getElementById('navLoginBtn').href = './study.html';
+        document.getElementById('navRegBtn').style.display = 'none';
+        document.getElementById('heroMainBtn').textContent = 'Continue Studying';
+        document.getElementById('heroMainBtn').href = './study.html';
+      }
       try {
         const data = await apiCall('getPublicHomeData');
-        statusEl.textContent = 'Backend Connected (Live)';
-        statusEl.className = 'status-pill status-ok';
+        state.courses = data.courses || [];
+        state.batches = data.batches || [];
+        state.previews = data.previews || [];
+        state.syllabus = data.syllabus || [];
+        state.banners = data.banners || [];
 
-        const courses = {};
-        (data.courses || []).forEach(c => { courses[c.course_id] = c; });
+        document.getElementById('statBatches').textContent = state.batches.length;
+        document.getElementById('statCourses').textContent = state.courses.length;
+        document.getElementById('statPreviews').textContent = state.previews.length;
 
-        const batches = data.batches || [];
-        const batchesBox = document.getElementById('batchesBox');
-        if (!batches.length) {
-          batchesBox.innerHTML = '<div class="card"><p>No batches published yet. Add a batch from Admin panel to see it here.</p></div>';
-        } else {
-          batchesBox.innerHTML = batches.map(b => {
-            const isFree = String(b.batch_type).toLowerCase() === 'free';
-            const c = courses[b.course_id] || {};
-            return `
-              <div class="card">
-                <div>
-                  <span class="tag ${isFree ? 'tag-free' : 'tag-paid'}">${isFree ? 'Free' : 'Paid'}</span>
-                  <h3 style="margin-top:8px;">${esc(b.batch_name)}</h3>
-                  <p>${esc(c.course_title || '')}</p>
-                </div>
-                <div class="card-foot">
-                  <strong>${isFree ? 'FREE' : esc((b.currency || 'INR') + ' ' + (b.price || ''))}</strong>
-                  <button class="btn btn-login" onclick="goAuth('login', '${esc(b.batch_id)}')">Open</button>
-                </div>
-              </div>`;
-          }).join('');
-        }
-
-        const previews = data.previews || [];
-        const previewsBox = document.getElementById('previewsBox');
-        if (!previews.length) {
-          previewsBox.innerHTML = '<div class="card"><p>No public preview notes published yet.</p></div>';
-        } else {
-          previewsBox.innerHTML = previews.map(p => `
-            <div class="card">
-              <div>
-                <span class="tag tag-free">${esc(p.content_type || 'Note')}</span>
-                <h3 style="margin-top:8px;">${esc(p.title)}</h3>
-                <p>${esc(p.description || 'Free preview material')}</p>
-              </div>
-              <div class="card-foot">
-                <span style="font-size:12px;color:#64748B;">Public Preview</span>
-                ${p.preview_url
-                  ? `<a class="btn btn-login" href="${esc(p.preview_url)}" target="_blank">View</a>`
-                  : `<button class="btn btn-login" onclick="goAuth('login', '${esc(p.content_id)}')">Open</button>`}
-              </div>
-            </div>`).join('');
-        }
-      } catch (err) {
-        statusEl.textContent = 'Backend Error: ' + err.message;
-        statusEl.className = 'status-pill status-err';
+        renderBanners();
+        filterBatches('all');
+        renderPreviews();
+        renderSyllabus();
+        await handleIncomingShare();
+      } catch (e) {
+        document.getElementById('batchesGrid').innerHTML = `<div class="row-card" style="grid-column:1/-1;color:#DC2626;">Unable to load courses: ${escapeHtml(e.message)}</div>`;
       }
     }
 
-    loadTestHome();
+    init();
   </script>
 </body>
 </html>
