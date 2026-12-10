@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Login & Registration — Parinaam Education</title>
+  <title>Student Login &amp; Registration — Parinaam Education</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -80,7 +80,6 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 6px 12px;
       border-radius: 8px;
-      cursor: pointer;
     }
     .home-link:hover { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
 
@@ -203,7 +202,7 @@
   <div class="auth-shell">
     <!-- Top Brand Header -->
     <div class="auth-top">
-      <a href="https://www.vishalsurya.com/parinaam-edu" target="_top" class="brand">
+      <a href="./index.html" class="brand">
         <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <rect width="64" height="64" rx="16" fill="#182034"/>
           <path d="M15 16H27.5C33.3 16 37 19.4 37 24.8C37 30.2 33.3 33.6 27.5 33.6H21.8V48H15V16ZM21.8 28.2H26.9C29.4 28.2 30.8 26.9 30.8 24.8C30.8 22.7 29.4 21.4 26.9 21.4H21.8V28.2Z" fill="#FFFFFF"/>
@@ -217,14 +216,14 @@
           <div class="brand-sub">Education</div>
         </div>
       </a>
-      <button type="button" class="home-link" onclick="goHome()">Home</button>
+      <a href="./index.html" class="home-link">Public Home</a>
     </div>
 
     <!-- 30-Day Auto-Login Checking View -->
     <div id="checkingView" class="loader-overlay">
       <div class="spinner"></div>
       <div class="brand-font" style="font-weight:700;color:var(--navy);font-size:15px;">Checking Saved Session...</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:4px;">30-day auto-login enabled</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">30-day auto-login active</div>
     </div>
 
     <!-- Student Login View -->
@@ -248,7 +247,7 @@
       <div class="switch-box">
         New Student? <a class="switch-link" onclick="toggleMode('register')">Register Here First</a>
         <div style="margin-top:10px;">
-          <a class="switch-link" style="font-size:12px;color:var(--muted);font-weight:600;" onclick="goAdmin()">Admin Portal Login</a>
+          <a href="./admin.html" class="switch-link" style="font-size:12px;color:var(--muted);font-weight:600;">Admin Portal Login</a>
         </div>
       </div>
     </div>
@@ -337,31 +336,18 @@
     const CONFIG = {
       API_URL: 'https://script.google.com/macros/s/AKfycbyS5CQL-zaJ7boEEG1lKyWjbdKrkt3Ac9LZANs1qY_EV-Otp5d_az57vz-JWORKuso/exec',
       PAGES: {
-        home: 'https://www.vishalsurya.com/parinaam-edu',
-        login: 'https://www.vishalsurya.com/parinaam-edu/login',
-        study: 'https://www.vishalsurya.com/parinaam-edu/study',
-        tests: 'https://www.vishalsurya.com/parinaam-edu/tests',
-        doubts: 'https://www.vishalsurya.com/parinaam-edu/doubts',
-        admin: 'https://www.vishalsurya.com/parinaam-edu/admin'
+        home: './index.html',
+        login: './login.html',
+        study: './study.html',
+        tests: './tests.html',
+        doubts: './doubts.html',
+        admin: './admin.html'
       }
     };
 
-    let memToken = '';
     let emailVerified = false;
     let verifiedEmailValue = '';
     let deviceInfo = {};
-
-    function getToken() {
-      try { return localStorage.getItem('pe_session_token') || memToken; } catch (e) { return memToken; }
-    }
-    function saveToken(t) {
-      memToken = t;
-      try { localStorage.setItem('pe_session_token', t); } catch (e) {}
-    }
-    function clearToken() {
-      memToken = '';
-      try { localStorage.removeItem('pe_session_token'); } catch (e) {}
-    }
 
     async function apiCall(action, data = {}) {
       const res = await fetch(CONFIG.API_URL, {
@@ -374,30 +360,13 @@
       return json.data;
     }
 
-    function openTop(url) {
-      try {
-        if (window.top && window.top !== window) {
-          window.top.location.href = url;
-          return;
-        }
-      } catch (e) {}
-      window.location.href = url;
-    }
-
-    function goHome() { openTop(CONFIG.PAGES.home); }
-    function goAdmin() { openTop(CONFIG.PAGES.admin); }
-
-    async function redirectAfterAuth(token) {
-      saveToken(token);
-      const params = new URLSearchParams(window.location.search);
-      const shareCode = params.get('share');
-      const url = new URL(CONFIG.PAGES.study);
-      if (shareCode) url.searchParams.set('share', shareCode);
-      try {
-        const h = await apiCall('createHandoffCode', { token });
-        url.searchParams.set('handoff', h.handoff_code);
-      } catch (e) {}
-      openTop(url.toString());
+    function redirectAfterAuth(token) {
+      localStorage.setItem('pe_session_token', token);
+      const shareCode = new URLSearchParams(window.location.search).get('share');
+      const target = shareCode
+        ? `./study.html?share=${encodeURIComponent(shareCode)}`
+        : './study.html';
+      window.location.replace(target);
     }
 
     async function collectDeviceTelemetry() {
@@ -527,7 +496,7 @@
           pin: pin,
           device_telemetry: JSON.stringify(deviceInfo)
         });
-        await redirectAfterAuth(res.token);
+        redirectAfterAuth(res.token);
       } catch (err) {
         showAlert('loginAlert', err.message, 'error');
         btn.disabled = false;
@@ -570,7 +539,7 @@
           device_telemetry: JSON.stringify(deviceInfo)
         });
         showAlert('regAlert', 'Account created! Redirecting to classroom...', 'success');
-        await redirectAfterAuth(res.token);
+        redirectAfterAuth(res.token);
       } catch (err) {
         showAlert('regAlert', err.message, 'error');
         btn.disabled = false;
@@ -582,24 +551,18 @@
       collectDeviceTelemetry();
       const params = new URLSearchParams(window.location.search);
       const requestedMode = params.get('mode') || 'login';
-      const handoff = params.get('handoff');
-      let token = getToken();
+      const token = localStorage.getItem('pe_session_token') || '';
 
-      try {
-        if (handoff) {
-          const ex = await apiCall('exchangeHandoffCode', { handoff_code: handoff });
-          token = ex.token;
-          saveToken(token);
-        }
-        if (token) {
+      if (token) {
+        try {
           const val = await apiCall('validateSession', { token });
           if (val && val.valid) {
-            await redirectAfterAuth(token);
+            redirectAfterAuth(token);
             return;
           }
+        } catch (e) {
+          localStorage.removeItem('pe_session_token');
         }
-      } catch (e) {
-        clearToken();
       }
       toggleMode(requestedMode);
     }
