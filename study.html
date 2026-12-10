@@ -35,7 +35,6 @@
     }
     h1, h2, h3, h4, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
 
-    /* Top App Header */
     .app-header {
       background: var(--navy);
       color: #FFFFFF;
@@ -81,7 +80,6 @@
       justify-content: center;
     }
 
-    /* Batch Switcher Sub-Bar */
     .batch-bar {
       max-width: 960px;
       margin: 0 auto;
@@ -128,7 +126,6 @@
 
     .container { max-width: 960px; margin: 0 auto; padding: 16px; }
 
-    /* Quick Shortcuts Grid */
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -151,6 +148,7 @@
       background: none;
       border: none;
       color: var(--text);
+      text-decoration: none;
     }
     .q-icon {
       width: 46px;
@@ -166,7 +164,6 @@
     .q-item:hover .q-icon { transform: translateY(-2px); background: #DBEAFE; }
     .q-text { font-size: 12px; font-weight: 600; color: #1E293B; line-height: 1.2; }
 
-    /* Section Headers */
     .sec-head {
       display: flex;
       align-items: center;
@@ -184,7 +181,6 @@
       cursor: pointer;
     }
 
-    /* Banners & Notices */
     .notice-strip {
       background: linear-gradient(135deg, #EFF5FF 0%, #FFFFFF 100%);
       border: 1px solid #CFE0FF;
@@ -213,7 +209,6 @@
       width: fit-content;
     }
 
-    /* Today's Uploads Cards */
     .feed-list { display: flex; flex-direction: column; gap: 10px; }
     .feed-card {
       background: #FFFFFF;
@@ -264,7 +259,6 @@
       text-overflow: ellipsis;
     }
 
-    /* My Study Zone 3x2 Grid */
     .zone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .zone-card {
       background: #FFFFFF;
@@ -277,6 +271,7 @@
       text-align: center;
       gap: 8px;
       cursor: pointer;
+      text-decoration: none;
       transition: transform 0.15s, border-color 0.15s;
     }
     .zone-card:hover { transform: translateY(-2px); border-color: #BFD5FF; }
@@ -292,7 +287,6 @@
     }
     .zone-name { font-size: 12px; font-weight: 700; color: var(--navy); }
 
-    /* Subjects & Chapters Cards */
     .sub-card {
       background: #FFFFFF;
       border: 1px solid var(--border);
@@ -332,7 +326,6 @@
       margin-bottom: 5px;
     }
 
-    /* Pills, Buttons & Inputs */
     .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
     .pill {
       padding: 7px 14px;
@@ -379,7 +372,6 @@
     }
     .input:focus, .textarea:focus { border-color: var(--blue); }
 
-    /* Content Viewer & Comments */
     .viewer-box {
       background: #FFFFFF;
       border: 1px solid var(--border);
@@ -396,7 +388,6 @@
       margin-bottom: 8px;
     }
 
-    /* Slide-out Drawer */
     .drawer-mask {
       position: fixed;
       inset: 0;
@@ -450,10 +441,10 @@
       text-align: left;
       cursor: pointer;
       width: 100%;
+      text-decoration: none;
     }
     .drawer-item:hover { background: var(--blue-tint); color: var(--blue); }
 
-    /* Fixed Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -477,10 +468,10 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
     }
     .b-tab.active { color: var(--blue); }
 
-    /* Modal */
     .modal-mask {
       position: fixed;
       inset: 0;
@@ -502,7 +493,6 @@
       padding: 20px;
     }
 
-    /* Blocked Screen */
     .blocked-screen {
       position: fixed;
       inset: 0;
@@ -584,18 +574,18 @@
           </div>
           <span class="q-text">All Subjects</span>
         </button>
-        <button class="q-item" onclick="goPage('tests')">
+        <a href="./tests.html" class="q-item">
           <div class="q-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           </div>
           <span class="q-text">All Tests</span>
-        </button>
-        <button class="q-item" onclick="goPage('doubts')">
+        </a>
+        <a href="./doubts.html" class="q-item">
           <div class="q-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
           <span class="q-text">My Doubts</span>
-        </button>
+        </a>
         <button class="q-item" onclick="openBatchChat()">
           <div class="q-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -608,12 +598,12 @@
           </div>
           <span class="q-text">Syllabus</span>
         </button>
-        <button class="q-item" onclick="goPage('doubts', { tab: 'tickets' })">
+        <a href="./doubts.html?tab=tickets" class="q-item">
           <div class="q-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </div>
           <span class="q-text">Support</span>
-        </button>
+        </a>
       </div>
 
       <!-- Today's Uploads & Latest Content -->
@@ -654,12 +644,12 @@
           </div>
           <span class="zone-name">Lectures</span>
         </div>
-        <div class="zone-card" onclick="goPage('tests', { tab: 'attempts' })">
+        <a href="./tests.html?tab=attempts" class="zone-card">
           <div class="zone-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           </div>
           <span class="zone-name">Test Results</span>
-        </div>
+        </a>
         <div class="zone-card" onclick="openProfileModal()">
           <div class="zone-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -688,7 +678,7 @@
       <div id="chaptersList"></div>
     </section>
 
-    <!-- VIEW 3: CONTENT INSIDE A CHAPTER (OR FILTERED LIBRARY) -->
+    <!-- VIEW 3: CONTENT INSIDE A CHAPTER -->
     <section id="viewChapterContent" style="display:none;">
       <div class="sec-head">
         <button class="btn btn-outline btn-sm" onclick="backFromContent()">&larr; Back</button>
@@ -748,7 +738,7 @@
         <h2 class="sec-title">Batch Discussion Chat</h2>
       </div>
       <div style="display:flex;gap:8px;margin-bottom:14px;">
-        <input class="input" id="batchChatInput" placeholder="Message your batch mates & teachers..." />
+        <input class="input" id="batchChatInput" placeholder="Message your batch mates &amp; teachers..." />
         <button class="btn btn-primary btn-sm" id="sendChatBtn" onclick="sendBatchChat()">Send</button>
       </div>
       <div id="batchChatList"></div>
@@ -777,20 +767,20 @@
     <div class="drawer-list">
       <button class="drawer-item" onclick="toggleDrawer(false); showView('home');">Study Classroom</button>
       <button class="drawer-item" onclick="toggleDrawer(false); openBatchesModal();">My &amp; Paid Batches</button>
-      <button class="drawer-item" onclick="toggleDrawer(false); goPage('tests');">Test Series &amp; Quizzes</button>
-      <button class="drawer-item" onclick="toggleDrawer(false); goPage('tests', { tab: 'attempts' });">My Test Results</button>
-      <button class="drawer-item" onclick="toggleDrawer(false); goPage('doubts');">My Academic Doubts</button>
+      <a href="./tests.html" class="drawer-item">Test Series &amp; Quizzes</a>
+      <a href="./tests.html?tab=attempts" class="drawer-item">My Test Results</a>
+      <a href="./doubts.html" class="drawer-item">My Academic Doubts</a>
       <button class="drawer-item" onclick="toggleDrawer(false); showView('syllabus');">Course Syllabus</button>
-      <button class="drawer-item" onclick="toggleDrawer(false); goPage('doubts', { tab: 'tickets' });">Help &amp; Support</button>
+      <a href="./doubts.html?tab=tickets" class="drawer-item">Help &amp; Support</a>
       <button class="drawer-item" onclick="toggleDrawer(false); openProfileModal();">My Profile</button>
-      <button class="drawer-item" onclick="toggleDrawer(false); goPage('home');">Public Home Page</button>
-      <button class="drawer-item" id="drawerAdminBtn" style="display:none;color:var(--blue);" onclick="toggleDrawer(false); goPage('admin');">Admin Control Panel</button>
+      <a href="./index.html" class="drawer-item">Public Home Page</a>
+      <a href="./admin.html" class="drawer-item" id="drawerAdminBtn" style="display:none;color:var(--blue);">Admin Control Panel</a>
       <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;">
       <button class="drawer-item" style="color:var(--danger);" onclick="doLogout()">Logout</button>
     </div>
   </aside>
 
-  <!-- All Batches Modal (My Batches + Locked Paid Batches) -->
+  <!-- All Batches Modal -->
   <div class="modal-mask" id="batchesModal">
     <div class="modal-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
@@ -835,22 +825,22 @@
 
   <!-- Fixed Bottom Navigation -->
   <nav class="bottom-nav">
-    <button class="b-tab active" id="navStudy" onclick="showView('home')">
+    <button class="b-tab active" onclick="showView('home')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
       <span>Study</span>
     </button>
-    <button class="b-tab" id="navBatches" onclick="openBatchesModal()">
+    <button class="b-tab" onclick="openBatchesModal()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
       <span>Batches</span>
     </button>
-    <button class="b-tab" id="navTests" onclick="goPage('tests')">
+    <a href="./tests.html" class="b-tab">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
       <span>Tests</span>
-    </button>
-    <button class="b-tab" id="navDoubts" onclick="goPage('doubts')">
+    </a>
+    <a href="./doubts.html" class="b-tab">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       <span>Doubts</span>
-    </button>
+    </a>
   </nav>
 
   <div class="toast" id="toast"></div>
@@ -858,19 +848,11 @@
   <script>
     const CONFIG = {
       API_URL: 'https://script.google.com/macros/s/AKfycbyS5CQL-zaJ7boEEG1lKyWjbdKrkt3Ac9LZANs1qY_EV-Otp5d_az57vz-JWORKuso/exec',
-      PAGES: {
-        home: 'https://www.vishalsurya.com/parinaam-edu',
-        login: 'https://www.vishalsurya.com/parinaam-edu/login',
-        study: 'https://www.vishalsurya.com/parinaam-edu/study',
-        tests: 'https://www.vishalsurya.com/parinaam-edu/tests',
-        doubts: 'https://www.vishalsurya.com/parinaam-edu/doubts',
-        admin: 'https://www.vishalsurya.com/parinaam-edu/admin'
-      }
+      SITE_ORIGIN: 'https://edu.vishalsurya.com'
     };
 
-    let memToken = '';
     const app = {
-      token: '',
+      token: localStorage.getItem('pe_session_token') || '',
       user: null,
       profile: null,
       academic: null,
@@ -886,36 +868,12 @@
       previousView: 'viewHome'
     };
 
-    function getToken() {
-      try { return localStorage.getItem('pe_session_token') || memToken; } catch (e) { return memToken; }
-    }
-    function saveToken(t) {
-      memToken = t;
-      app.token = t;
-      try { localStorage.setItem('pe_session_token', t); } catch (e) {}
-    }
-    function clearToken() {
-      memToken = '';
-      app.token = '';
-      try { localStorage.removeItem('pe_session_token'); } catch (e) {}
-    }
-
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
       clearTimeout(window._tt);
       window._tt = setTimeout(() => { t.style.display = 'none'; }, 3000);
-    }
-
-    function openTop(url) {
-      try {
-        if (window.top && window.top !== window) {
-          window.top.location.href = url;
-          return;
-        }
-      } catch (e) {}
-      window.location.href = url;
     }
 
     async function apiCall(action, data = {}) {
@@ -931,30 +889,18 @@
           document.getElementById('blockedScreen').style.display = 'flex';
         }
         if (json.error_code === 'AUTH_REQUIRED' || json.error_code === 'SESSION_INVALID') {
-          clearToken();
-          openTop(CONFIG.PAGES.login);
+          localStorage.removeItem('pe_session_token');
+          window.location.replace('./login.html');
         }
         throw new Error(json.message || 'Request failed');
       }
       return json.data;
     }
 
-    async function goPage(pageKey, params = {}) {
-      const url = new URL(CONFIG.PAGES[pageKey]);
-      Object.keys(params).forEach(k => { if (params[k]) url.searchParams.set(k, params[k]); });
-      if (app.token && pageKey !== 'home') {
-        try {
-          const h = await apiCall('createHandoffCode', { token: app.token });
-          url.searchParams.set('handoff', h.handoff_code);
-        } catch (e) {}
-      }
-      openTop(url.toString());
-    }
-
     async function doLogout() {
       try { if (app.token) await apiCall('logoutUser'); } catch (e) {}
-      clearToken();
-      openTop(CONFIG.PAGES.login);
+      localStorage.removeItem('pe_session_token');
+      window.location.replace('./login.html');
     }
 
     function toggleDrawer(open) {
@@ -978,8 +924,7 @@
       Object.values(map).forEach(id => {
         document.getElementById(id).style.display = 'none';
       });
-      const target = map[name] || 'viewHome';
-      document.getElementById(target).style.display = 'block';
+      document.getElementById(map[name] || 'viewHome').style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1054,7 +999,7 @@
       const item = (window._latestItems || [])[idx];
       if (!item) return;
       if (item.kind === 'quiz') {
-        goPage('tests', { quiz: item.id });
+        window.location.href = `./tests.html?quiz=${encodeURIComponent(item.id)}`;
         return;
       }
       try {
@@ -1100,7 +1045,7 @@
         listEl.innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">No subjects assigned to this batch yet.</div>`;
         return;
       }
-      listEl.innerHTML = subjects.map((s, idx) => {
+      listEl.innerHTML = subjects.map(s => {
         const sub = s.subject || {};
         const mono = (sub.subject_code || sub.subject_name || 'SB').slice(0, 2);
         return `
@@ -1149,7 +1094,7 @@
       document.getElementById('selectedChapterTitle').textContent = ch ? ch.chapter_title : 'Chapter Content';
       document.getElementById('contentFilterPills').style.display = 'flex';
       document.querySelectorAll('#contentFilterPills .pill').forEach((p, i) => p.classList.toggle('active', i === 0));
-      document.getElementById('chapterContentList').innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">Loading notes & lectures...</div>`;
+      document.getElementById('chapterContentList').innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">Loading notes &amp; lectures...</div>`;
       showView('content');
 
       try {
@@ -1181,7 +1126,7 @@
         list.innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">No items found in this category.</div>`;
         return;
       }
-      list.innerHTML = items.map((item, idx) => `
+      list.innerHTML = items.map(item => `
         <div class="sub-card" style="cursor:default;flex-direction:column;align-items:stretch;">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
             <div style="min-width:0;">
@@ -1243,11 +1188,20 @@
       }
 
       const box = document.getElementById('viewerContainer');
+      box.innerHTML = '';
       if (item.content_type === 'html' && item.html) {
         const srcDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${item.html.css_source || ''}</style></head><body>${item.html.html_source || ''}<script>${item.html.js_source || ''}<\/script></body></html>`;
-        box.innerHTML = `<iframe class="viewer-frame" sandbox="allow-scripts" srcdoc="${escAttr(srcDoc)}"></iframe>`;
+        const ifr = document.createElement('iframe');
+        ifr.className = 'viewer-frame';
+        ifr.sandbox = 'allow-scripts';
+        ifr.srcdoc = srcDoc;
+        box.appendChild(ifr);
       } else if (item.preview_url) {
-        box.innerHTML = `<iframe class="viewer-frame" src="${escAttr(item.preview_url)}" allow="autoplay"></iframe>`;
+        const ifr = document.createElement('iframe');
+        ifr.className = 'viewer-frame';
+        ifr.src = item.preview_url;
+        ifr.allow = 'autoplay';
+        box.appendChild(ifr);
       } else {
         box.innerHTML = `<div style="padding:36px;text-align:center;color:var(--muted);">Content file is not available yet.</div>`;
       }
@@ -1473,10 +1427,13 @@
     }
 
     function copyShareLink(code) {
-      const u = new URL(CONFIG.PAGES.home);
-      u.searchParams.set('share', code);
-      navigator.clipboard?.writeText(u.toString());
-      showToast('Share link copied: ' + code);
+      const shareUrl = `${CONFIG.SITE_ORIGIN}/index.html?share=${encodeURIComponent(code)}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareUrl);
+        showToast('Share link copied: ' + code);
+      } else {
+        prompt('Copy this share link:', shareUrl);
+      }
     }
 
     async function loadDashboard() {
@@ -1516,21 +1473,16 @@
 
     async function init() {
       const params = new URLSearchParams(window.location.search);
-      const handoff = params.get('handoff');
       const shareCode = params.get('share');
-      let token = getToken();
+      const token = localStorage.getItem('pe_session_token') || '';
+
+      if (!token) {
+        window.location.replace('./login.html');
+        return;
+      }
+      app.token = token;
 
       try {
-        if (handoff) {
-          const ex = await apiCall('exchangeHandoffCode', { handoff_code: handoff });
-          token = ex.token;
-          saveToken(token);
-        }
-        if (!token) {
-          openTop(CONFIG.PAGES.login);
-          return;
-        }
-        app.token = token;
         const val = await apiCall('validateSession');
         app.user = val.user;
         app.isAdmin = !!val.is_admin;
@@ -1547,15 +1499,15 @@
           } else if (resolved.type === 'batch' && resolved.access && resolved.batch) {
             selectBatchFromModal(resolved.batch.batch_id);
           } else if (resolved.type === 'quiz' && resolved.access) {
-            goPage('tests', { quiz: resolved.quiz_id });
+            window.location.href = `./tests.html?quiz=${encodeURIComponent(resolved.quiz_id)}`;
           } else {
             openBatchesModal();
           }
         }
       } catch (e) {
         if (String(e.message).toLowerCase().includes('blocked')) return;
-        clearToken();
-        openTop(CONFIG.PAGES.login);
+        localStorage.removeItem('pe_session_token');
+        window.location.replace('./login.html');
       }
     }
 
