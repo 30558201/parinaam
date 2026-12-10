@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Login & Registration — Parinaam Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0E131F;
+      --navy-soft: #182034;
+      --blue: #1B5CE6;
+      --blue-dark: #1549BA;
+      --blue-tint: #EFF5FF;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+      --success: #16A34A;
+      --danger: #DC2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    .auth-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(14, 19, 31, 0.07);
+      overflow: hidden;
+    }
+    .auth-top {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+    .brand-title { font-size: 18px; font-weight: 800; line-height: 1.1; }
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: #60A5FA;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .home-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #CBD5E1;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .home-link:hover { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+    .auth-body { padding: 24px 22px; }
+    .title { font-size: 21px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .subtitle { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+
+    .field { margin-bottom: 13px; }
+    .label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    .input, .select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #FFFFFF;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(27, 92, 230, 0.12);
+    }
+    .input[readonly] { background: #F1F5F9; color: #475569; }
+    .inline-group { display: flex; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 11px;
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.16s;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(27, 92, 230, 0.22);
+      margin-top: 4px;
+    }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary {
+      width: auto;
+      white-space: nowrap;
+      padding: 0 14px;
+      background: var(--blue-tint);
+      color: var(--blue);
+      border: 1px solid #CFE0FF;
+      font-size: 13px;
+    }
+    .btn-secondary:hover { background: #DBEAFE; }
+    .btn-secondary.verified { background: #DCFCE7; color: var(--success); border-color: #BBF7D0; }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .alert.error { background: #FEF2F2; color: var(--danger); border: 1px solid #FECACA; display: block; }
+    .alert.success { background: #F0FDF4; color: var(--success); border: 1px solid #BBF7D0; display: block; }
+
+    .switch-box {
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .switch-link { color: var(--blue); font-weight: 700; cursor: pointer; text-decoration: none; }
+    .switch-link:hover { text-decoration: underline; }
+
+    .device-chip {
+      margin-top: 14px;
+      background: #F1F5F9;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .loader-overlay { padding: 52px 24px; text-align: center; }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid #E2E8F0;
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 420px) {
+      .grid-2 { grid-template-columns: 1fr; gap: 0; }
+      .auth-body { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-shell">
+    <!-- Top Brand Header -->
+    <div class="auth-top">
+      <a href="https://www.vishalsurya.com/parinaam-edu" target="_top" class="brand">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#182034"/>
+          <path d="M15 16H27.5C33.3 16 37 19.4 37 24.8C37 30.2 33.3 33.6 27.5 33.6H21.8V48H15V16ZM21.8 28.2H26.9C29.4 28.2 30.8 26.9 30.8 24.8C30.8 22.7 29.4 21.4 26.9 21.4H21.8V28.2Z" fill="#FFFFFF"/>
+          <path d="M36 16H49V21.6H41.5L36 16Z" fill="#1B5CE6"/>
+          <path d="M39.5 29H48.5V34.4H37L39.5 29Z" fill="#FFFFFF"/>
+          <path d="M35 42.4H49V48H35V42.4Z" fill="#FFFFFF"/>
+          <path d="M35 28L39.5 29V42.4H35V28Z" fill="#1B5CE6"/>
+        </svg>
+        <div>
+          <div class="brand-title brand-font">Parinaam</div>
+          <div class="brand-sub">Education</div>
+        </div>
+      </a>
+      <button type="button" class="home-link" onclick="goHome()">Home</button>
+    </div>
+
+    <!-- 30-Day Auto-Login Checking View -->
+    <div id="checkingView" class="loader-overlay">
+      <div class="spinner"></div>
+      <div class="brand-font" style="font-weight:700;color:var(--navy);font-size:15px;">Checking Saved Session...</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">30-day auto-login enabled</div>
+    </div>
+
+    <!-- Student Login View -->
+    <div id="loginView" class="auth-body" style="display:none;">
+      <h1 class="title">Student Login</h1>
+      <p class="subtitle">Enter your mobile number and 6-digit numeric PIN</p>
+      <div id="loginAlert" class="alert"></div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="field">
+          <label class="label" for="loginMobile">Mobile Number</label>
+          <input class="input" id="loginMobile" type="tel" autocomplete="tel" inputmode="numeric" maxlength="15" placeholder="Enter 10-digit mobile number" required />
+        </div>
+        <div class="field">
+          <label class="label" for="loginPin">6-Digit Numeric PIN</label>
+          <input class="input" id="loginPin" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="••••••" required />
+        </div>
+        <button class="btn btn-primary" id="loginBtn" type="submit">Login to Classroom</button>
+      </form>
+
+      <div class="switch-box">
+        New Student? <a class="switch-link" onclick="toggleMode('register')">Register Here First</a>
+        <div style="margin-top:10px;">
+          <a class="switch-link" style="font-size:12px;color:var(--muted);font-weight:600;" onclick="goAdmin()">Admin Portal Login</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- New Student Registration View -->
+    <div id="registerView" class="auth-body" style="display:none;">
+      <h1 class="title">New Student Registration</h1>
+      <p class="subtitle">Create your Parinaam Education student account</p>
+      <div id="regAlert" class="alert"></div>
+
+      <form onsubmit="handleRegister(event)">
+        <div class="field">
+          <label class="label" for="regMobile">Mobile Number *</label>
+          <input class="input" id="regMobile" type="tel" autocomplete="tel" inputmode="numeric" maxlength="15" placeholder="10-digit mobile number" required />
+        </div>
+
+        <div class="field">
+          <label class="label" for="regName">Full Name *</label>
+          <input class="input" id="regName" type="text" autocomplete="name" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="field">
+          <label class="label" for="regEmail">Email ID (Verify via OTP) *</label>
+          <div class="inline-group">
+            <input class="input" id="regEmail" type="email" autocomplete="email" placeholder="yourname@gmail.com" required />
+            <button type="button" class="btn btn-secondary" id="sendOtpBtn" onclick="sendOtp()">Send OTP</button>
+          </div>
+        </div>
+
+        <div class="field" id="otpRow" style="display:none;">
+          <label class="label" for="regOtp">Enter 6-Digit Email OTP *</label>
+          <div class="inline-group">
+            <input class="input" id="regOtp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP from Gmail" />
+            <button type="button" class="btn btn-secondary" id="verifyOtpBtn" onclick="verifyOtp()">Verify</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="label" for="regBoard">Board *</label>
+            <select class="select" id="regBoard" required><option value="">Loading...</option></select>
+          </div>
+          <div class="field">
+            <label class="label" for="regClass">Class / Level *</label>
+            <select class="select" id="regClass" required><option value="">Loading...</option></select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="label" for="regStream">Stream *</label>
+            <select class="select" id="regStream" required><option value="">Loading...</option></select>
+          </div>
+          <div class="field">
+            <label class="label" for="regSchool">School / Institute *</label>
+            <input class="input" id="regSchool" type="text" placeholder="School name" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="label" for="regPin">Set 6-Digit PIN *</label>
+            <input class="input" id="regPin" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="6 digits" required />
+          </div>
+          <div class="field">
+            <label class="label" for="regPinConfirm">Confirm PIN *</label>
+            <input class="input" id="regPinConfirm" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="Re-enter PIN" required />
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="regBtn" type="submit">Complete Registration</button>
+      </form>
+
+      <div class="device-chip">
+        <span>Device &amp; Network</span>
+        <span id="deviceSummary" style="font-weight:600;color:var(--navy);">Detecting...</span>
+      </div>
+
+      <div class="switch-box">
+        Already registered? <a class="switch-link" onclick="toggleMode('login')">Back to Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      API_URL: 'https://script.google.com/macros/s/AKfycbyS5CQL-zaJ7boEEG1lKyWjbdKrkt3Ac9LZANs1qY_EV-Otp5d_az57vz-JWORKuso/exec',
+      PAGES: {
+        home: 'https://www.vishalsurya.com/parinaam-edu',
+        login: 'https://www.vishalsurya.com/parinaam-edu/login',
+        study: 'https://www.vishalsurya.com/parinaam-edu/study',
+        tests: 'https://www.vishalsurya.com/parinaam-edu/tests',
+        doubts: 'https://www.vishalsurya.com/parinaam-edu/doubts',
+        admin: 'https://www.vishalsurya.com/parinaam-edu/admin'
+      }
+    };
+
+    let memToken = '';
+    let emailVerified = false;
+    let verifiedEmailValue = '';
+    let deviceInfo = {};
+
+    function getToken() {
+      try { return localStorage.getItem('pe_session_token') || memToken; } catch (e) { return memToken; }
+    }
+    function saveToken(t) {
+      memToken = t;
+      try { localStorage.setItem('pe_session_token', t); } catch (e) {}
+    }
+    function clearToken() {
+      memToken = '';
+      try { localStorage.removeItem('pe_session_token'); } catch (e) {}
+    }
+
+    async function apiCall(action, data = {}) {
+      const res = await fetch(CONFIG.API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, data })
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.message || 'Request failed');
+      return json.data;
+    }
+
+    function openTop(url) {
+      try {
+        if (window.top && window.top !== window) {
+          window.top.location.href = url;
+          return;
+        }
+      } catch (e) {}
+      window.location.href = url;
+    }
+
+    function goHome() { openTop(CONFIG.PAGES.home); }
+    function goAdmin() { openTop(CONFIG.PAGES.admin); }
+
+    async function redirectAfterAuth(token) {
+      saveToken(token);
+      const params = new URLSearchParams(window.location.search);
+      const shareCode = params.get('share');
+      const url = new URL(CONFIG.PAGES.study);
+      if (shareCode) url.searchParams.set('share', shareCode);
+      try {
+        const h = await apiCall('createHandoffCode', { token });
+        url.searchParams.set('handoff', h.handoff_code);
+      } catch (e) {}
+      openTop(url.toString());
+    }
+
+    async function collectDeviceTelemetry() {
+      const info = {
+        platform: navigator.platform || 'Web',
+        screen: window.screen ? `${window.screen.width}x${window.screen.height}` : '',
+        network: 'Online',
+        battery: 'N/A',
+        model: ''
+      };
+      try {
+        if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+          const hd = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion']);
+          info.model = hd.model || '';
+          info.platform = `${hd.platform || info.platform} ${hd.platformVersion || ''}`.trim();
+        }
+      } catch (e) {}
+      try {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn) info.network = (conn.type || conn.effectiveType || 'online').toUpperCase();
+      } catch (e) {}
+      try {
+        if (navigator.getBattery) {
+          const bat = await navigator.getBattery();
+          info.battery = Math.round(bat.level * 100) + '%' + (bat.charging ? ' (Charging)' : '');
+        }
+      } catch (e) {}
+      deviceInfo = info;
+      const summary = [
+        info.model || info.platform,
+        info.network,
+        info.battery !== 'N/A' ? 'Bat ' + info.battery : ''
+      ].filter(Boolean).join(' • ');
+      document.getElementById('deviceSummary').textContent = summary || 'Ready';
+    }
+
+    function showAlert(id, msg, type) {
+      const el = document.getElementById(id);
+      el.className = 'alert ' + type;
+      el.textContent = msg;
+    }
+
+    function toggleMode(mode) {
+      document.getElementById('checkingView').style.display = 'none';
+      document.getElementById('loginView').style.display = mode === 'register' ? 'none' : 'block';
+      document.getElementById('registerView').style.display = mode === 'register' ? 'block' : 'none';
+      if (mode === 'register') loadCatalogs();
+    }
+
+    async function loadCatalogs() {
+      const boardEl = document.getElementById('regBoard');
+      if (boardEl.options.length > 1) return;
+      try {
+        const cat = await apiCall('getRegistrationCatalogs');
+        boardEl.innerHTML = '<option value="">Select Board</option>' +
+          (cat.boards || []).map(b => `<option value="${b.board_id}">${b.board_name}</option>`).join('');
+        document.getElementById('regClass').innerHTML = '<option value="">Select Class</option>' +
+          (cat.classes || []).map(c => `<option value="${c.class_level_id}">${c.level_name}</option>`).join('');
+        document.getElementById('regStream').innerHTML = '<option value="">Select Stream</option>' +
+          (cat.streams || []).map(s => `<option value="${s.stream_id}">${s.stream_name}</option>`).join('');
+      } catch (e) {
+        showAlert('regAlert', 'Could not load dropdowns: ' + e.message, 'error');
+      }
+    }
+
+    async function sendOtp() {
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      if (!email || !email.includes('@')) {
+        showAlert('regAlert', 'Please enter a valid Email ID first.', 'error');
+        return;
+      }
+      const btn = document.getElementById('sendOtpBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        await apiCall('sendEmailOtp', { email });
+        document.getElementById('otpRow').style.display = 'block';
+        showAlert('regAlert', '6-digit OTP sent to ' + email + '. Check your Gmail inbox.', 'success');
+        btn.textContent = 'Resend OTP';
+      } catch (e) {
+        showAlert('regAlert', e.message, 'error');
+        btn.textContent = 'Send OTP';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function verifyOtp() {
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const otp = document.getElementById('regOtp').value.trim();
+      if (!/^\d{6}$/.test(otp)) {
+        showAlert('regAlert', 'Enter the 6-digit OTP sent to your email.', 'error');
+        return;
+      }
+      const btn = document.getElementById('verifyOtpBtn');
+      btn.disabled = true;
+      btn.textContent = 'Checking...';
+      try {
+        await apiCall('verifyEmailOtp', { email, otp });
+        emailVerified = true;
+        verifiedEmailValue = email;
+        btn.textContent = 'Verified';
+        btn.classList.add('verified');
+        document.getElementById('regEmail').readOnly = true;
+        showAlert('regAlert', 'Email verified successfully!', 'success');
+      } catch (e) {
+        showAlert('regAlert', e.message, 'error');
+        btn.disabled = false;
+        btn.textContent = 'Verify';
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const mobile = document.getElementById('loginMobile').value.trim();
+      const pin = document.getElementById('loginPin').value.trim();
+      if (!/^\d{6}$/.test(pin)) {
+        showAlert('loginAlert', 'PIN must be 6 numeric digits.', 'error');
+        return;
+      }
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      try {
+        const res = await apiCall('loginStudent', {
+          mobile_number: mobile,
+          pin: pin,
+          device_telemetry: JSON.stringify(deviceInfo)
+        });
+        await redirectAfterAuth(res.token);
+      } catch (err) {
+        showAlert('loginAlert', err.message, 'error');
+        btn.disabled = false;
+        btn.textContent = 'Login to Classroom';
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const pin = document.getElementById('regPin').value.trim();
+      const confirmPin = document.getElementById('regPinConfirm').value.trim();
+
+      if (!emailVerified || email !== verifiedEmailValue) {
+        showAlert('regAlert', 'Please verify your Email ID with OTP before registering.', 'error');
+        return;
+      }
+      if (!/^\d{6}$/.test(pin)) {
+        showAlert('regAlert', 'PIN must be exactly 6 numeric digits.', 'error');
+        return;
+      }
+      if (pin !== confirmPin) {
+        showAlert('regAlert', 'PIN and Confirm PIN do not match.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('regBtn');
+      btn.disabled = true;
+      btn.textContent = 'Creating Account...';
+      try {
+        const res = await apiCall('registerStudent', {
+          mobile_number: document.getElementById('regMobile').value.trim(),
+          full_name: document.getElementById('regName').value.trim(),
+          email: email,
+          board_id: document.getElementById('regBoard').value,
+          class_level_id: document.getElementById('regClass').value,
+          stream_id: document.getElementById('regStream').value,
+          school_name: document.getElementById('regSchool').value.trim(),
+          pin: pin,
+          device_telemetry: JSON.stringify(deviceInfo)
+        });
+        showAlert('regAlert', 'Account created! Redirecting to classroom...', 'success');
+        await redirectAfterAuth(res.token);
+      } catch (err) {
+        showAlert('regAlert', err.message, 'error');
+        btn.disabled = false;
+        btn.textContent = 'Complete Registration';
+      }
+    }
+
+    async function init() {
+      collectDeviceTelemetry();
+      const params = new URLSearchParams(window.location.search);
+      const requestedMode = params.get('mode') || 'login';
+      const handoff = params.get('handoff');
+      let token = getToken();
+
+      try {
+        if (handoff) {
+          const ex = await apiCall('exchangeHandoffCode', { handoff_code: handoff });
+          token = ex.token;
+          saveToken(token);
+        }
+        if (token) {
+          const val = await apiCall('validateSession', { token });
+          if (val && val.valid) {
+            await redirectAfterAuth(token);
+            return;
+          }
+        }
+      } catch (e) {
+        clearToken();
+      }
+      toggleMode(requestedMode);
+    }
+
+    init();
+  </script>
+</body>
+</html>
