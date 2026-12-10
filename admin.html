@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Control Panel — Parinaam Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0E131F;
+      --blue: #1B5CE6;
+      --blue-dark: #1449B8;
+      --blue-tint: #EFF5FF;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --danger: #DC2626;
+      --danger-bg: #FEE2E2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    .topbar { background: var(--navy); color: #FFFFFF; position: sticky; top: 0; z-index: 40; }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
+
+    /* Login Card */
+    .login-box {
+      max-width: 440px; margin: 36px auto; background: #FFFFFF;
+      border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+      box-shadow: 0 12px 30px rgba(14, 19, 31, 0.07);
+    }
+
+    /* Admin Tabs */
+    .nav-tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px;
+    }
+    .nav-tab {
+      padding: 9px 15px; border-radius: 10px; border: 1px solid var(--border);
+      background: #FFFFFF; color: var(--muted); font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .nav-tab.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .card {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(14, 19, 31, 0.03);
+    }
+    .card-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+
+    .field { margin-bottom: 11px; }
+    .label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+    .input, .select, .textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px;
+      font-family: inherit; font-size: 13px; outline: none; background: #FFFFFF;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--blue); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 9px; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid transparent; text-decoration: none;
+    }
+    .btn-primary { background: var(--blue); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline { background: #FFFFFF; color: var(--navy); border-color: var(--border); }
+    .btn-danger { background: var(--danger); color: #FFFFFF; }
+    .btn-success { background: var(--success); color: #FFFFFF; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
+
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      padding: 2px 8px; border-radius: 6px; text-transform: uppercase;
+    }
+    .b-green { background: var(--success-bg); color: var(--success); }
+    .b-red { background: var(--danger-bg); color: var(--danger); }
+    .b-blue { background: var(--blue-tint); color: var(--blue); }
+    .b-amber { background: var(--amber-bg); color: var(--amber); }
+
+    .row-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      margin-bottom: 9px; background: #FAFBFD;
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #FFFFFF;
+      padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      display: none; z-index: 200;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="16" fill="#1B5CE6"/>
+          <path d="M15 16H27.5C33.3 16 37 19.4 37 24.8C37 30.2 33.3 33.6 27.5 33.6H21.8V48H15V16ZM21.8 28.2H26.9C29.4 28.2 30.8 26.9 30.8 24.8C30.8 22.7 29.4 21.4 26.9 21.4H21.8V28.2Z" fill="#FFFFFF"/>
+          <path d="M36 16H49V21.6H41.5L36 16Z" fill="#93C5FD"/>
+          <path d="M39.5 29H48.5V34.4H37L39.5 29Z" fill="#FFFFFF"/>
+          <path d="M35 42.4H49V48H35V42.4Z" fill="#FFFFFF"/>
+        </svg>
+        <div>
+          <div class="brand-font" style="font-weight:800;font-size:16px;">Parinaam Admin</div>
+          <div style="font-size:10px;color:#93C5FD;letter-spacing:0.15em;text-transform:uppercase;">Control Panel</div>
+        </div>
+      </a>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a href="./index.html" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);">Public Site</a>
+        <button class="btn btn-danger btn-sm" id="adminLogoutBtn" style="display:none;" onclick="adminLogout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ADMIN LOGIN VIEW -->
+    <section id="adminLoginSection" class="login-box" style="display:none;">
+      <h2 style="font-size:21px;font-weight:800;color:var(--navy);margin-bottom:4px;">Admin Login</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Sign in with your Admin Email / Mobile and Security PIN</p>
+      <div id="loginErr" style="display:none;background:var(--danger-bg);color:var(--danger);padding:10px;border-radius:9px;font-size:13px;margin-bottom:12px;"></div>
+
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="field">
+          <label class="label">Admin Email or Mobile *</label>
+          <input class="input" id="admLoginId" placeholder="contact.vishalsurya@gmail.com" required />
+        </div>
+        <div class="field">
+          <label class="label">Admin PIN / Password *</label>
+          <input class="input" id="admPassword" type="password" placeholder="••••••" required />
+        </div>
+        <div class="field">
+          <label class="label" id="challengeLabel">Security Challenge *</label>
+          <div style="display:flex;gap:8px;">
+            <input class="input" id="admChallengeAns" inputmode="numeric" placeholder="Answer" required />
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadChallenge()">Refresh</button>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" id="admLoginBtn" type="submit">Access Admin Panel</button>
+      </form>
+    </section>
+
+    <!-- ADMIN WORKSPACE VIEW -->
+    <section id="adminPanelSection" style="display:none;">
+      <div class="nav-tabs">
+        <button class="nav-tab active" onclick="openAdminTab('students', this)">1. Students &amp; Batch Access</button>
+        <button class="nav-tab" onclick="openAdminTab('catalog', this)">2. Courses, Batches &amp; Subjects</button>
+        <button class="nav-tab" onclick="openAdminTab('content', this)">3. Chapters &amp; Upload Notes</button>
+        <button class="nav-tab" onclick="openAdminTab('quizzes', this)">4. Tests &amp; Questions</button>
+        <button class="nav-tab" onclick="openAdminTab('support', this)">5. Doubts, Tickets &amp; Banners</button>
+        <button class="nav-tab" onclick="openAdminTab('security', this)">6. Audit &amp; Password</button>
+      </div>
+
+      <!-- TAB 1: STUDENTS & BATCH ACCESS -->
+      <div id="tab-students" class="admin-tab">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <h3 class="card-title" style="margin:0;">Registered Students &amp; Paid Batch Approvals</h3>
+            <button class="btn btn-outline btn-sm" onclick="loadStudents()">Refresh List</button>
+          </div>
+          <input class="input" id="studentFilter" placeholder="Search by name, mobile, email, or student ID..." oninput="renderStudents()" style="margin-bottom:12px;" />
+          <div id="studentsContainer">Loading students...</div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COURSES, BATCHES & SUBJECTS -->
+      <div id="tab-catalog" class="admin-tab" style="display:none;">
+        <div class="grid-2">
+          <!-- Create Course -->
+          <div class="card">
+            <h3 class="card-title">Create New Course</h3>
+            <form onsubmit="saveCourse(event)">
+              <div class="field">
+                <label class="label">Course Title *</label>
+                <input class="input" id="crsTitle" placeholder="e.g., Class 12 Physics Complete" required />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="field">
+                  <label class="label">Course Code</label>
+                  <input class="input" id="crsCode" placeholder="PHY-12" />
+                </div>
+                <div class="field">
+                  <label class="label">Type</label>
+                  <select class="select" id="crsFree">
+                    <option value="true">Free Course</option>
+                    <option value="false">Paid Course</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label">Description</label>
+                <textarea class="textarea" id="crsDesc" rows="2" placeholder="Course details..."></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Save Course</button>
+            </form>
+          </div>
+
+          <!-- Create Batch -->
+          <div class="card">
+            <h3 class="card-title">Create New Batch</h3>
+            <form onsubmit="saveBatch(event)">
+              <div class="field">
+                <label class="label">Select Course *</label>
+                <select class="select" id="batCourseId" required></select>
+              </div>
+              <div class="field">
+                <label class="label">Batch Name *</label>
+                <input class="input" id="batName" placeholder="e.g., Lakshya 2027 Batch" required />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="field">
+                  <label class="label">Batch Access Type *</label>
+                  <select class="select" id="batType">
+                    <option value="free">Free (Open to all students)</option>
+                    <option value="paid">Paid (Admin unlocks per student)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="label">Price (INR)</label>
+                  <input class="input" id="batPrice" type="number" value="0" />
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Create &amp; Publish Batch</button>
+            </form>
+          </div>
+
+          <!-- Link Subject to Course & Batch -->
+          <div class="card">
+            <h3 class="card-title">Assign Subject to Course &amp; Batch</h3>
+            <form onsubmit="linkSubjectFlow(event)">
+              <div class="field">
+                <label class="label">Course *</label>
+                <select class="select" id="subCourseId" required></select>
+              </div>
+              <div class="field">
+                <label class="label">Batch (Optional auto-link)</label>
+                <select class="select" id="subBatchId"></select>
+              </div>
+              <div class="field">
+                <label class="label">Subject *</label>
+                <select class="select" id="subMasterId" required></select>
+              </div>
+              <button class="btn btn-primary" type="submit">Link Subject</button>
+            </form>
+          </div>
+
+          <!-- Active Batches List -->
+          <div class="card">
+            <h3 class="card-title">Published Batches &amp; Share Links</h3>
+            <div id="adminBatchesList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: CHAPTERS & UPLOAD NOTES -->
+      <div id="tab-content" class="admin-tab" style="display:none;">
+        <div class="grid-2">
+          <!-- Add Chapter -->
+          <div class="card">
+            <h3 class="card-title">Add Chapter to Subject</h3>
+            <form onsubmit="saveChapter(event)">
+              <div class="field">
+                <label class="label">Course Subject *</label>
+                <select class="select" id="chCourseSubId" required></select>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;">
+                <div class="field">
+                  <label class="label">Code</label>
+                  <input class="input" id="chCode" placeholder="CH - 01" />
+                </div>
+                <div class="field">
+                  <label class="label">Chapter Title *</label>
+                  <input class="input" id="chTitle" placeholder="Electric Charges and Fields" required />
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Save &amp; Publish Chapter</button>
+            </form>
+          </div>
+
+          <!-- Upload PDF / HTML / Video -->
+          <div class="card">
+            <h3 class="card-title">Upload Study Material (PDF / HTML / Video)</h3>
+            <form onsubmit="publishContent(event)">
+              <div class="field">
+                <label class="label">Select Chapter *</label>
+                <select class="select" id="cntChapterId" required></select>
+              </div>
+              <div class="field">
+                <label class="label">Target Batch (Leave blank for all course batches)</label>
+                <select class="select" id="cntBatchId"></select>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="field">
+                  <label class="label">Content Type *</label>
+                  <select class="select" id="cntType" onchange="toggleContentInputs()">
+                    <option value="pdf">PDF Notes</option>
+                    <option value="html">Interactive HTML Note</option>
+                    <option value="video">Video Lecture</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="label">Visibility *</label>
+                  <select class="select" id="cntVisibility">
+                    <option value="batch_enrolled">Batch Students Only</option>
+                    <option value="public_preview">Public Free Preview (Home)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label">Title *</label>
+                <input class="input" id="cntTitle" placeholder="e.g., Chapter 1 Formula Sheet" required />
+              </div>
+
+              <!-- File input for PDF / Video -->
+              <div class="field" id="cntFileWrap">
+                <label class="label">Select PDF or Video File (max 8.5 MB) OR paste Drive File ID below</label>
+                <input class="input" id="cntFile" type="file" accept=".pdf,video/*" style="margin-bottom:6px;" />
+                <input class="input" id="cntDriveId" placeholder="Optional: Existing Google Drive File ID" />
+              </div>
+
+              <!-- HTML code input -->
+              <div class="field" id="cntHtmlWrap" style="display:none;">
+                <label class="label">HTML Source Code *</label>
+                <textarea class="textarea" id="cntHtmlCode" rows="5" placeholder="<div>Paste full HTML notes code here...</div>"></textarea>
+              </div>
+
+              <button class="btn btn-primary" id="publishCntBtn" type="submit">Upload &amp; Publish Now</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: QUIZZES & QUESTIONS -->
+      <div id="tab-quizzes" class="admin-tab" style="display:none;">
+        <div class="grid-2">
+          <!-- Create Quiz -->
+          <div class="card">
+            <h3 class="card-title">Create &amp; Publish Quiz / Test</h3>
+            <form onsubmit="saveQuiz(event)">
+              <div class="field">
+                <label class="label">Quiz Title *</label>
+                <input class="input" id="qzTitle" placeholder="e.g., Physics Chapter 1 Mock Test" required />
+              </div>
+              <div class="field">
+                <label class="label">Assign to Batch (Optional)</label>
+                <select class="select" id="qzBatchId"></select>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                <div class="field">
+                  <label class="label">Minutes</label>
+                  <input class="input" id="qzMins" type="number" value="30" required />
+                </div>
+                <div class="field">
+                  <label class="label">Total Marks</label>
+                  <input class="input" id="qzTotal" type="number" value="20" required />
+                </div>
+                <div class="field">
+                  <label class="label">Pass Marks</label>
+                  <input class="input" id="qzPass" type="number" value="8" required />
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Publish Quiz</button>
+            </form>
+          </div>
+
+          <!-- Add MCQ Question to Quiz -->
+          <div class="card">
+            <h3 class="card-title">Add Question to Quiz</h3>
+            <form onsubmit="addQuestionToQuiz(event)">
+              <div class="field">
+                <label class="label">Select Quiz *</label>
+                <select class="select" id="qQuizId" required></select>
+              </div>
+              <div class="field">
+                <label class="label">Question Text *</label>
+                <textarea class="textarea" id="qText" rows="2" placeholder="Enter question..." required></textarea>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="field"><input class="input" id="opt1" placeholder="Option A *" required /></div>
+                <div class="field"><input class="input" id="opt2" placeholder="Option B *" required /></div>
+                <div class="field"><input class="input" id="opt3" placeholder="Option C *" required /></div>
+                <div class="field"><input class="input" id="opt4" placeholder="Option D *" required /></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                <div class="field">
+                  <label class="label">Correct Option</label>
+                  <select class="select" id="qCorrect">
+                    <option value="0">Option A</option>
+                    <option value="1">Option B</option>
+                    <option value="2">Option C</option>
+                    <option value="3">Option D</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="label">+ Marks</label>
+                  <input class="input" id="qMarks" type="number" value="4" />
+                </div>
+                <div class="field">
+                  <label class="label">- Negative</label>
+                  <input class="input" id="qNeg" type="number" step="0.25" value="1" />
+                </div>
+              </div>
+              <div class="field">
+                <label class="label">Solution Explanation</label>
+                <input class="input" id="qExplain" placeholder="Step-by-step answer explanation..." />
+              </div>
+              <button class="btn btn-primary" type="submit">Add &amp; Link Question</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: DOUBTS, TICKETS & BANNERS -->
+      <div id="tab-support" class="admin-tab" style="display:none;">
+        <div class="grid-2">
+          <!-- Publish Notice / Banner -->
+          <div class="card">
+            <h3 class="card-title">Publish Notice or Banner</h3>
+            <form onsubmit="publishAnnouncement(event)">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="field">
+                  <label class="label">Type</label>
+                  <select class="select" id="annType">
+                    <option value="banner">Home / App Banner</option>
+                    <option value="notice">Text Notice</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="label">Audience</label>
+                  <select class="select" id="annTarget">
+                    <option value="PUBLIC">Public Home + All Students</option>
+                    <option value="ALL">All Logged-in Students</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label">Headline *</label>
+                <input class="input" id="annTitle" placeholder="e.g., New Batch Admissions Open" required />
+              </div>
+              <div class="field">
+                <label class="label">Message *</label>
+                <textarea class="textarea" id="annMsg" rows="2" required></textarea>
+              </div>
+              <div class="field">
+                <label class="label">Banner Image (Optional)</label>
+                <input class="input" id="annFile" type="file" accept="image/*" />
+              </div>
+              <button class="btn btn-primary" id="annBtn" type="submit">Publish Now</button>
+            </form>
+          </div>
+
+          <!-- Active Banners -->
+          <div class="card">
+            <h3 class="card-title">Active Notices &amp; Banners</h3>
+            <div id="adminBannersList">Loading...</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Student Academic Doubts</h3>
+            <div id="adminDoubtsList">Loading doubts...</div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Support Tickets</h3>
+            <div id="adminTicketsList">Loading tickets...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: AUDIT LOGS & CHANGE PASSWORD -->
+      <div id="tab-security" class="admin-tab" style="display:none;">
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Change Admin Password / PIN</h3>
+            <form onsubmit="updateAdminPwd(event)">
+              <div class="field">
+                <label class="label">Current Password / PIN *</label>
+                <input class="input" id="oldAdmPwd" type="password" required />
+              </div>
+              <div class="field">
+                <label class="label">New Password / PIN (min 6 chars) *</label>
+                <input class="input" id="newAdmPwd" type="password" minlength="6" required />
+              </div>
+              <button class="btn btn-primary" type="submit">Update Admin Password</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3 class="card-title" style="margin:0;">Recent Audit Logs</h3>
+              <button class="btn btn-outline btn-sm" onclick="loadAuditLogs()">Refresh</button>
+            </div>
+            <div id="auditLogsList" style="max-height:380px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CONFIG = {
+      API_URL: 'https://script.google.com/macros/s/AKfycbyS5CQL-zaJ7boEEG1lKyWjbdKrkt3Ac9LZANs1qY_EV-Otp5d_az57vz-JWORKuso/exec',
+      SITE_ORIGIN: 'https://edu.vishalsurya.com'
+    };
+
+    const adm = {
+      token: localStorage.getItem('pe_admin_token') || localStorage.getItem('pe_session_token') || '',
+      challengeToken: '',
+      students: [],
+      courses: [],
+      batches: [],
+      subjects: [],
+      courseSubjects: [],
+      chapters: [],
+      quizzes: []
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { t.style.display = 'none'; }, 3200);
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    async function apiCall(action, data = {}) {
+      const res = await fetch(CONFIG.API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, data: Object.assign({ token: adm.token }, data) })
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.message || 'Request failed');
+      return json.data;
+    }
+
+    async function loadChallenge() {
+      try {
+        const ch = await apiCall('getAdminChallenge');
+        adm.challengeToken = ch.challenge_token;
+        document.getElementById('challengeLabel').textContent = `Security Challenge: ${ch.question} *`;
+        document.getElementById('admChallengeAns').value = '';
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('loginErr');
+      errBox.style.display = 'none';
+      const btn = document.getElementById('admLoginBtn');
+      btn.disabled = true;
+      btn.textContent = 'Verifying...';
+      try {
+        const res = await apiCall('adminLogin', {
+          login_id: document.getElementById('admLoginId').value.trim(),
+          password: document.getElementById('admPassword').value,
+          challenge_token: adm.challengeToken,
+          challenge_answer: document.getElementById('admChallengeAns').value.trim()
+        });
+        adm.token = res.token;
+        localStorage.setItem('pe_admin_token', res.token);
+        await enterAdminPanel();
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = 'block';
+        await loadChallenge();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Access Admin Panel';
+      }
+    }
+
+    async function adminLogout() {
+      try { if (adm.token) await apiCall('logoutUser'); } catch (e) {}
+      localStorage.removeItem('pe_admin_token');
+      adm.token = '';
+      window.location.reload();
+    }
+
+    function openAdminTab(tabName, btn) {
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.admin-tab').forEach(div => div.style.display = 'none');
+      document.getElementById('tab-' + tabName).style.display = 'block';
+
+      if (tabName === 'students') loadStudents();
+      if (tabName === 'catalog' || tabName === 'content' || tabName === 'quizzes') loadCatalogTables();
+      if (tabName === 'support') loadSupportAndBanners();
+      if (tabName === 'security') loadAuditLogs();
+    }
+
+    /* 1. STUDENTS & PAID BATCH ACCESS */
+    async function loadStudents() {
+      const [students, batches] = await Promise.all([
+        apiCall('adminGetStudents'),
+        apiCall('adminGetTable', { table: 'Batches' })
+      ]);
+      adm.students = students;
+      adm.batches = batches;
+      renderStudents();
+    }
+
+    function renderStudents() {
+      const box = document.getElementById('studentsContainer');
+      const q = (document.getElementById('studentFilter').value || '').toLowerCase().trim();
+      const filtered = adm.students.filter(s => {
+        const p = s.profile || {}, u = s.user || {};
+        return !q ||
+          String(p.full_name).toLowerCase().includes(q) ||
+          String(u.mobile_number).toLowerCase().includes(q) ||
+          String(u.email).toLowerCase().includes(q) ||
+          String(p.student_id).toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:13px;">No students found.</p>`;
+        return;
+      }
+
+      const batchOptions = adm.batches.map(b => `<option value="${b.batch_id}">${esc(b.batch_name)} (${b.batch_type})</option>`).join('');
+
+      box.innerHTML = filtered.map(s => {
+        const p = s.profile || {}, u = s.user || {};
+        const blocked = u.account_status === 'suspended';
+        const activeEnr = (s.enrollments || []).filter(e => e.status === 'active');
+        const lastDevice = (s.devices && s.devices.length) ? s.devices[s.devices.length - 1].device_label : 'No device info';
+
+        return `
+          <div class="row-item">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+              <div>
+                <span class="badge ${blocked ? 'b-red' : 'b-green'}">${blocked ? 'Blocked' : 'Active'}</span>
+                <strong style="font-size:15px;margin-left:6px;">${esc(p.full_name)}</strong>
+                <div style="font-size:12px;color:var(--muted);margin-top:3px;">
+                  Mobile: ${esc(u.mobile_number)} • Email: ${esc(u.email || 'N/A')} • ID: ${esc(p.student_id)}
+                </div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">Device: ${esc(lastDevice)}</div>
+              </div>
+              <button class="btn btn-sm ${blocked ? 'btn-success' : 'btn-danger'}" onclick="toggleBlock('${u.user_id}', ${!blocked})">
+                ${blocked ? 'Unblock Student' : 'Block Student'}
+              </button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+              <select class="select" id="batSel_${p.student_id}" style="max-width:260px;">${batchOptions}</select>
+              <button class="btn btn-primary btn-sm" onclick="manageBatchAccess('${p.student_id}', true)">Grant Access</button>
+              <button class="btn btn-outline btn-sm" onclick="manageBatchAccess('${p.student_id}', false)">Revoke Access</button>
+              <span style="font-size:11px;color:var(--muted);">Active Batches: ${activeEnr.map(e => e.batch_id).join(', ') || 'None'}</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function toggleBlock(userId, blocked) {
+      try {
+        await apiCall('adminToggleStudentBlock', { user_id: userId, blocked });
+        showToast(blocked ? 'Student blocked!' : 'Student unblocked!');
+        await loadStudents();
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function manageBatchAccess(studentId, grant) {
+      const batchId = document.getElementById('batSel_' + studentId)?.value;
+      if (!batchId) return;
+      try {
+        await apiCall('adminManageBatchAccess', { student_id: studentId, batch_id: batchId, grant });
+        showToast(grant ? 'Batch access granted!' : 'Batch access revoked!');
+        await loadStudents();
+      } catch (e) { showToast(e.message); }
+    }
+
+    /* 2, 3, 4. CATALOG, CONTENT & QUIZZES */
+    async function loadCatalogTables() {
+      const [courses, batches, subjects, cs, chapters, quizzes] = await Promise.all([
+        apiCall('adminGetTable', { table: 'Courses' }),
+        apiCall('adminGetTable', { table: 'Batches' }),
+        apiCall('adminGetTable', { table: 'Subjects_Master' }),
+        apiCall('adminGetTable', { table: 'Course_Subjects' }),
+        apiCall('adminGetTable', { table: 'Chapters' }),
+        apiCall('adminGetTable', { table: 'Quiz_Master' })
+      ]);
+      adm.courses = courses;
+      adm.batches = batches;
+      adm.subjects = subjects;
+      adm.courseSubjects = cs;
+      adm.chapters = chapters;
+      adm.quizzes = quizzes;
+
+      const courseOpts = courses.map(c => `<option value="${c.course_id}">${esc(c.course_title)}</option>`).join('');
+      document.getElementById('batCourseId').innerHTML = courseOpts || '<option value="">Create a course first</option>';
+      document.getElementById('subCourseId').innerHTML = courseOpts || '<option value="">Create a course first</option>';
+
+      const batchOpts = `<option value="">-- All / Optional --</option>` +
+        batches.map(b => `<option value="${b.batch_id}">${esc(b.batch_name)}</option>`).join('');
+      document.getElementById('subBatchId').innerHTML = batchOpts;
+      document.getElementById('cntBatchId').innerHTML = batchOpts;
+      document.getElementById('qzBatchId').innerHTML = batchOpts;
+
+      document.getElementById('subMasterId').innerHTML = subjects.map(s =>
+        `<option value="${s.subject_id}">${esc(s.subject_name)}</option>`
+      ).join('');
+
+      const subMap = {}, crsMap = {};
+      subjects.forEach(s => { subMap[s.subject_id] = s.subject_name; });
+      courses.forEach(c => { crsMap[c.course_id] = c.course_title; });
+
+      const csOpts = cs.map(item =>
+        `<option value="${item.course_subject_id}">${esc((crsMap[item.course_id] || '') + ' → ' + (subMap[item.subject_id] || item.subject_id))}</option>`
+      ).join('');
+      document.getElementById('chCourseSubId').innerHTML = csOpts || '<option value="">Link a subject first</option>';
+
+      const csMap = {};
+      cs.forEach(item => { csMap[item.course_subject_id] = (crsMap[item.course_id] || '') + ' • ' + (subMap[item.subject_id] || ''); });
+
+      document.getElementById('cntChapterId').innerHTML = chapters.map(ch =>
+        `<option value="${ch.chapter_id}">${esc((csMap[ch.course_subject_id] || '') + ' → ' + ch.chapter_title)}</option>`
+      ).join('') || '<option value="">Create a chapter first</option>';
+
+      document.getElementById('qQuizId').innerHTML = quizzes.map(q =>
+        `<option value="${q.quiz_id}">${esc(q.title)}</option>`
+      ).join('') || '<option value="">Create a quiz first</option>';
+
+      document.getElementById('adminBatchesList').innerHTML = batches.map(b => `
+        <div class="row-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <strong>${esc(b.batch_name)}</strong>
+            <div style="font-size:11px;color:var(--muted);">${esc(b.batch_id)} • ${esc(b.batch_type)}</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="copyAdminShare('${b.batch_id}')">Copy Link</button>
+        </div>`).join('') || '<p style="font-size:13px;color:var(--muted);">No batches created yet.</p>';
+    }
+
+    function copyAdminShare(code) {
+      const link = `${CONFIG.SITE_ORIGIN}/index.html?share=${encodeURIComponent(code)}`;
+      navigator.clipboard?.writeText(link);
+      showToast('Share link copied: ' + link);
+    }
+
+    async function saveCourse(e) {
+      e.preventDefault();
+      try {
+        await apiCall('adminUpsert', {
+          table: 'Courses',
+          record: {
+            course_title: document.getElementById('crsTitle').value.trim(),
+            course_code: document.getElementById('crsCode').value.trim(),
+            course_type: 'academic',
+            description: document.getElementById('crsDesc').value.trim(),
+            language: 'English / Hindi',
+            is_free: document.getElementById('crsFree').value === 'true',
+            status: 'published'
+          }
+        });
+        e.target.reset();
+        showToast('Course saved!');
+        await loadCatalogTables();
+      } catch (err) { showToast(err.message); }
+    }
+
+    async function saveBatch(e) {
+      e.preventDefault();
+      try {
+        await apiCall('adminUpsert', {
+          table: 'Batches',
+          record: {
+            course_id: document.getElementById('batCourseId').value,
+            batch_name: document.getElementById('batName').value.trim(),
+            batch_type: document.getElementById('batType').value,
+            delivery_mode: 'online',
+            price: Number(document.getElementById('batPrice').value || 0),
+            currency: 'INR',
+            status: 'open'
+          }
+        });
+        e.target.reset();
+        showToast('Batch created & published!');
+        await loadCatalogTables();
+      } catch (err) { showToast(err.message); }
+    }
+
+    async function linkSubjectFlow(e) {
+      e.preventDefault();
+      const courseId = document.getElementById('subCourseId').value;
+      const batchId = document.getElementById('subBatchId').value;
+      const subjectId = document.getElementById('subMasterId').value;
+      try {
+        const res = await apiCall('adminUpsert', {
+          table: 'Course_Subjects',
+          record: { course_id: courseId, subject_id: subjectId, display_order: adm.courseSubjects.length + 1, is_required: true, status: 'active' }
+        });
+        if (batchId) {
+          await apiCall('adminUpsert', {
+            table: 'Batch_Subjects',
+            record: { batch_id: batchId, course_subject_id: res.id, display_order: 1, status: 'active' }
+          });
+        }
+        showToast('Subject linked successfully!');
+        await loadCatalogTables();
+      } catch (err) { showToast(err.message); }
+    }
+
+    async function saveChapter(e) {
+      e.preventDefault();
+      try {
+        await apiCall('adminUpsert', {
+          table: 'Chapters',
+          record: {
+            course_subject_id: document.getElementById('chCourseSubId').value,
+            chapter_code: document.getElementById('chCode').value.trim(),
+            chapter_title: document.getElementById('chTitle').value.trim(),
+            display_order: adm.chapters.length + 1,
+            is_published: true
+          }
+        });
+        e.target.reset();
+        showToast('Chapter published!');
+        await loadCatalogTables();
+      } catch (err) { showToast(err.message); }
+    }
+
+    function toggleContentInputs() {
+      const t = document.getElementById('cntType').value;
+      document.getElementById('cntFileWrap').style.display = t === 'html' ? 'none' : 'block';
+      document.getElementById('cntHtmlWrap').style.display = t === 'html' ? 'block' : 'none';
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result).split(',')[1]);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    async function publishContent(e) {
+      e.preventDefault();
+      const btn = document.getElementById('publishCntBtn');
+      btn.disabled = true;
+      btn.textContent = 'Publishing...';
+
+      try {
+        const chapterId = document.getElementById('cntChapterId').value;
+        const ch = adm.chapters.find(c => c.chapter_id === chapterId);
+        const cs = ch ? adm.courseSubjects.find(x => x.course_subject_id === ch.course_subject_id) : null;
+        const type = document.getElementById('cntType').value;
+
+        let driveFileId = document.getElementById('cntDriveId').value.trim();
+        if (type !== 'html') {
+          const fInput = document.getElementById('cntFile');
+          if (fInput.files && fInput.files[0]) {
+            const file = fInput.files[0];
+            if (file.size > 8.5 * 1024 * 1024) throw new Error('File must be under 8.5 MB.');
+            btn.textContent = 'Uploading to Drive...';
+            const b64 = await fileToBase64(file);
+            const up = await apiCall('uploadFileToDrive', {
+              fileName: file.name,
+              mimeType: file.type || (type === 'pdf' ? 'application/pdf' : 'video/mp4'),
+              base64Data: b64,
+              folderCategory: type === 'video' ? 'video' : 'pdf'
+            });
+            driveFileId = up.drive_file_id;
+          }
+          if (!driveFileId) throw new Error('Upload a file or paste a Google Drive File ID.');
+        }
+
+        const cm = await apiCall('adminUpsert', {
+          table: 'Content_Master',
+          record: {
+            course_id: cs ? cs.course_id : '',
+            batch_id: document.getElementById('cntBatchId').value,
+            course_subject_id: ch ? ch.course_subject_id : '',
+            chapter_id: chapterId,
+            content_type: type,
+            title: document.getElementById('cntTitle').value.trim(),
+            display_order: 1,
+            visibility: document.getElementById('cntVisibility').value,
+            publish_status: 'published'
+          }
+        });
+
+        if (type === 'pdf') {
+          await apiCall('adminUpsert', {
+            table: 'Notes_Library',
+            record: { content_id: cm.id, drive_file_id: driveFileId, is_downloadable: true, status: 'active' }
+          });
+        } else if (type === 'video') {
+          await apiCall('adminUpsert', {
+            table: 'Video_Library',
+            record: { content_id: cm.id, drive_file_id: driveFileId, processing_status: 'ready', status: 'active' }
+          });
+        } else if (type === 'html') {
+          await apiCall('adminUpsert', {
+            table: 'HTML_Content',
+            record: {
+              content_id: cm.id,
+              html_source: document.getElementById('cntHtmlCode').value,
+              version_number: 1,
+              security_status: 'approved',
+              preview_status: 'ready'
+            }
+          });
+        }
+
+        e.target.reset();
+        toggleContentInputs();
+        showToast('Published! Share ID: ' + cm.id);
+        copyAdminShare(cm.id);
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Upload & Publish Now';
+      }
+    }
+
+    async function saveQuiz(e) {
+      e.preventDefault();
+      try {
+        const res = await apiCall('adminManageQuizzes', {
+          operation: 'save_quiz',
+          record: {
+            batch_id: document.getElementById('qzBatchId').value,
+            title: document.getElementById('qzTitle').value.trim(),
+            quiz_mode: 'practice_test',
+            duration_seconds: Number(document.getElementById('qzMins').value || 30) * 60,
+            total_marks: Number(document.getElementById('qzTotal').value || 20),
+            passing_marks: Number(document.getElementById('qzPass').value || 8),
+            attempt_limit: 3,
+            shuffle_questions: false,
+            status: 'published'
+          }
+        });
+        e.target.reset();
+        showToast('Quiz created! ID: ' + res.id);
+        await loadCatalogTables();
+      } catch (err) { showToast(err.message); }
+    }
+
+    async function addQuestionToQuiz(e) {
+      e.preventDefault();
+      const quizId = document.getElementById('qQuizId').value;
+      const correctIdx = Number(document.getElementById('qCorrect').value);
+      const opts = [
+        document.getElementById('opt1').value.trim(),
+        document.getElementById('opt2').value.trim(),
+        document.getElementById('opt3').value.trim(),
+        document.getElementById('opt4').value.trim()
+      ];
+      try {
+        const qRes = await apiCall('adminManageQuizzes', {
+          operation: 'save_question',
+          record: {
+            question_type: 'single_choice',
+            question_text: document.getElementById('qText').value.trim(),
+            explanation: document.getElementById('qExplain').value.trim(),
+            marks: Number(document.getElementById('qMarks').value || 4),
+            negative_marks: Number(document.getElementById('qNeg').value || 0),
+            status: 'approved'
+          }
+        });
+
+        for (let i = 0; i < opts.length; i++) {
+          await apiCall('adminManageQuizzes', {
+            operation: 'save_option',
+            record: { question_id: qRes.id, option_text: opts[i], is_correct: i === correctIdx, display_order: i + 1 }
+          });
+        }
+
+        await apiCall('adminManageQuizzes', {
+          operation: 'link_question',
+          record: { quiz_id: quizId, question_id: qRes.id, display_order: 1 }
+        });
+
+        e.target.reset();
+        showToast('Question & options linked to quiz!');
+      } catch (err) { showToast(err.message); }
+    }
+
+    /* 5. DOUBTS, TICKETS & BANNERS */
+    async function loadSupportAndBanners() {
+      const [dt, banners] = await Promise.all([
+        apiCall('adminGetDoubtsAndTickets'),
+        apiCall('adminGetNoticesAndBanners')
+      ]);
+
+      document.getElementById('adminBannersList').innerHTML = banners.map(b => `
+        <div class="row-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="font-size:12px;">
+            <span class="badge ${b.status === 'visible' ? 'b-green' : 'b-red'}">${esc(b.status)}</span>
+            <div style="margin-top:4px;">${esc(String(b.message_text).slice(0, 90))}</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="toggleBanner('${b.discussion_id}', '${b.status === 'visible' ? 'hidden' : 'visible'}')">
+            ${b.status === 'visible' ? 'Hide' : 'Show'}
+          </button>
+        </div>`).join('') || '<p style="font-size:13px;color:var(--muted);">No banners yet.</p>';
+
+      document.getElementById('adminDoubtsList').innerHTML = (dt.doubts || []).map(d => `
+        <div class="row-item">
+          <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
+            <span class="badge ${d.status === 'answered' ? 'b-green' : 'b-amber'}">${esc(d.status)}</span>
+            <span>By: ${esc(d.student_name)}</span>
+          </div>
+          <strong style="font-size:14px;">${esc(d.subject)}</strong>
+          <p style="font-size:12px;margin:4px 0 8px;">${esc(d.question_text)}</p>
+          <div style="display:flex;gap:6px;">
+            <input class="input" id="dReply_${d.doubt_id}" placeholder="Write teacher reply..." />
+            <button class="btn btn-primary btn-sm" onclick="replyDoubt('${d.doubt_id}')">Reply</button>
+          </div>
+        </div>`).join('') || '<p style="font-size:13px;color:var(--muted);">No student doubts.</p>';
+
+      document.getElementById('adminTicketsList').innerHTML = (dt.tickets || []).map(t => `
+        <div class="row-item">
+          <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
+            <span class="badge ${t.status === 'resolved' ? 'b-green' : 'b-amber'}">${esc(t.status)}</span>
+            <span>${esc(t.user_name)} • ${esc(t.category)}</span>
+          </div>
+          <strong style="font-size:14px;">${esc(t.subject)}</strong>
+          <p style="font-size:12px;margin:4px 0 8px;">${esc(t.description)}</p>
+          <div style="display:flex;gap:6px;">
+            <input class="input" id="tReply_${t.ticket_id}" placeholder="Resolution note..." />
+            <button class="btn btn-success btn-sm" onclick="resolveTicket('${t.ticket_id}')">Resolve</button>
+          </div>
+        </div>`).join('') || '<p style="font-size:13px;color:var(--muted);">No support tickets.</p>';
+    }
+
+    async function publishAnnouncement(e) {
+      e.preventDefault();
+      const btn = document.getElementById('annBtn');
+      btn.disabled = true;
+      try {
+        let imgId = '';
+        const fInput = document.getElementById('annFile');
+        if (fInput.files && fInput.files[0]) {
+          const b64 = await fileToBase64(fInput.files[0]);
+          const up = await apiCall('uploadFileToDrive', {
+            fileName: fInput.files[0].name,
+            mimeType: fInput.files[0].type || 'image/jpeg',
+            base64Data: b64,
+            folderCategory: 'banner'
+          });
+          imgId = up.drive_file_id;
+        }
+        const isBanner = document.getElementById('annType').value === 'banner';
+        await apiCall(isBanner ? 'adminSendBanner' : 'adminSendNotice', {
+          title: document.getElementById('annTitle').value.trim(),
+          message: document.getElementById('annMsg').value.trim(),
+          target: document.getElementById('annTarget').value,
+          image_drive_file_id: imgId
+        });
+        e.target.reset();
+        showToast('Published!');
+        await loadSupportAndBanners();
+      } catch (err) { showToast(err.message); }
+      finally { btn.disabled = false; }
+    }
+
+    async function toggleBanner(id, status) {
+      await apiCall('adminModerateDiscussion', { discussion_id: id, status });
+      await loadSupportAndBanners();
+    }
+
+    async function replyDoubt(doubtId) {
+      const txt = document.getElementById('dReply_' + doubtId)?.value.trim();
+      if (!txt) return;
+      await apiCall('adminReplyDoubt', { doubt_id: doubtId, reply_text: txt });
+      showToast('Reply sent!');
+      await loadSupportAndBanners();
+    }
+
+    async function resolveTicket(ticketId) {
+      const txt = document.getElementById('tReply_' + ticketId)?.value.trim() || 'Resolved by Admin';
+      await apiCall('adminTicketUpdate', { ticket_id: ticketId, update_type: 'resolve', new_status: 'resolved', reply_text: txt });
+      showToast('Ticket resolved!');
+      await loadSupportAndBanners();
+    }
+
+    /* 6. SECURITY & AUDIT */
+    async function updateAdminPwd(e) {
+      e.preventDefault();
+      try {
+        await apiCall('changePassword', {
+          old_password: document.getElementById('oldAdmPwd').value,
+          new_password: document.getElementById('newAdmPwd').value
+        });
+        e.target.reset();
+        showToast('Admin password updated successfully!');
+      } catch (err) { showToast(err.message); }
+    }
+
+    async function loadAuditLogs() {
+      const logs = await apiCall('adminGetAuditLogs');
+      document.getElementById('auditLogsList').innerHTML = logs.slice(0, 40).map(l => `
+        <div class="row-item" style="font-size:12px;">
+          <strong>${esc(l.action)}</strong> • ${esc(l.entity_type)} (${esc(l.entity_id)})
+          <div style="color:var(--muted);font-size:11px;">${l.created_at ? new Date(l.created_at).toLocaleString() : ''}</div>
+        </div>`).join('');
+    }
+
+    async function enterAdminPanel() {
+      document.getElementById('adminLoginSection').style.display = 'none';
+      document.getElementById('adminPanelSection').style.display = 'block';
+      document.getElementById('adminLogoutBtn').style.display = 'inline-flex';
+      await loadStudents();
+    }
+
+    async function init() {
+      if (adm.token) {
+        try {
+          const val = await apiCall('validateSession');
+          if (val && val.is_admin) {
+            await enterAdminPanel();
+            return;
+          }
+        } catch (e) {
+          localStorage.removeItem('pe_admin_token');
+          adm.token = '';
+        }
+      }
+      document.getElementById('adminLoginSection').style.display = 'block';
+      await loadChallenge();
+    }
+
+    init();
+  </script>
+</body>
+</html>
