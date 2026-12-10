@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Classroom — Parinaam Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0E131F;
+      --navy-2: #171F32;
+      --blue: #1B5CE6;
+      --blue-dark: #1449B8;
+      --blue-tint: #EFF5FF;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E6EAF2;
+      --text: #0F172A;
+      --muted: #64748B;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --danger: #DC2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 86px;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Top App Header */
+    .app-header {
+      background: var(--navy);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-top {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .brand-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .avatar-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #FFFFFF;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Batch Switcher Sub-Bar */
+    .batch-bar {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2px 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .batch-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #94A3B8;
+      text-transform: uppercase;
+    }
+    .batch-select-wrap { flex: 1; min-width: 0; }
+    .batch-select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      outline: none;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+    .batch-select option { background: var(--navy); color: #FFFFFF; }
+    .batches-pill {
+      background: #FEF3C7;
+      color: #92400E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+
+    /* Quick Shortcuts Grid */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 10px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(14, 19, 31, 0.03);
+    }
+    @media (min-width: 640px) { .quick-grid { grid-template-columns: repeat(6, 1fr); } }
+    .q-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--text);
+    }
+    .q-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--blue-tint);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s;
+    }
+    .q-item:hover .q-icon { transform: translateY(-2px); background: #DBEAFE; }
+    .q-text { font-size: 12px; font-weight: 600; color: #1E293B; line-height: 1.2; }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 20px 0 12px;
+      gap: 10px;
+    }
+    .sec-title { font-size: 17px; font-weight: 800; color: var(--navy); }
+    .sec-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Banners & Notices */
+    .notice-strip {
+      background: linear-gradient(135deg, #EFF5FF 0%, #FFFFFF 100%);
+      border: 1px solid #CFE0FF;
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .notice-banner-img {
+      width: 100%;
+      max-height: 170px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .notice-tag {
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    /* Today's Uploads Cards */
+    .feed-list { display: flex; flex-direction: column; gap: 10px; }
+    .feed-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .feed-card:hover { border-color: #BFD5FF; box-shadow: 0 6px 18px rgba(14, 19, 31, 0.05); }
+    .feed-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .feed-badge-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--blue-tint);
+      color: var(--blue);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .today-pill {
+      display: inline-block;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+    }
+    .feed-meta { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+    .feed-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* My Study Zone 3x2 Grid */
+    .zone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .zone-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .zone-card:hover { transform: translateY(-2px); border-color: #BFD5FF; }
+    .zone-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--blue-tint);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .zone-name { font-size: 12px; font-weight: 700; color: var(--navy); }
+
+    /* Subjects & Chapters Cards */
+    .sub-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: border-color 0.15s;
+    }
+    .sub-card:hover { border-color: var(--blue); }
+    .sub-mono {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--blue-tint);
+      color: var(--blue);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ch-badge {
+      display: inline-block;
+      background: var(--blue-tint);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    /* Pills, Buttons & Inputs */
+    .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--blue); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-outline { background: #FFFFFF; color: var(--navy); border-color: var(--border); }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
+    .btn-full { width: 100%; }
+
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      background: #FFFFFF;
+    }
+    .input:focus, .textarea:focus { border-color: var(--blue); }
+
+    /* Content Viewer & Comments */
+    .viewer-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .viewer-frame { width: 100%; height: 68vh; border: none; display: block; background: #FFFFFF; }
+    .comment-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+
+    /* Slide-out Drawer */
+    .drawer-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 19, 31, 0.55);
+      display: none;
+      z-index: 90;
+    }
+    .drawer-mask.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 290px;
+      max-width: 84vw;
+      background: #FFFFFF;
+      z-index: 95;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 12px 0 32px rgba(0, 0, 0, 0.18);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 20px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .drawer-list {
+      padding: 12px;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+    }
+    .drawer-item:hover { background: var(--blue-tint); color: var(--blue); }
+
+    /* Fixed Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 7px 6px 9px;
+      z-index: 45;
+    }
+    .b-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .b-tab.active { color: var(--blue); }
+
+    /* Modal */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 19, 31, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-mask.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    /* Blocked Screen */
+    .blocked-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--navy);
+      color: #FFFFFF;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 999;
+    }
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      right: 16px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      z-index: 150;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Admin Block Overlay -->
+  <div class="blocked-screen" id="blockedScreen">
+    <div style="width:64px;height:64px;border-radius:18px;background:rgba(220,38,38,0.2);color:#FCA5A5;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin-bottom:16px;">!</div>
+    <h2 style="font-size:22px;margin-bottom:8px;">You Are Blocked by Admin</h2>
+    <p style="color:#CBD5E1;max-width:380px;font-size:14px;margin-bottom:20px;">Your access to Parinaam Education has been restricted. Please contact Admin or support to restore your account.</p>
+    <button class="btn btn-primary" onclick="doLogout()">Logout</button>
+  </div>
+
+  <!-- Top App Header + Active Batch Switcher -->
+  <header class="app-header">
+    <div class="header-top">
+      <button class="icon-btn" onclick="toggleDrawer(true)" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="16" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="brand-row" onclick="showView('home')">
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="16" fill="#1B5CE6"/>
+          <path d="M15 16H27.5C33.3 16 37 19.4 37 24.8C37 30.2 33.3 33.6 27.5 33.6H21.8V48H15V16ZM21.8 28.2H26.9C29.4 28.2 30.8 26.9 30.8 24.8C30.8 22.7 29.4 21.4 26.9 21.4H21.8V28.2Z" fill="#FFFFFF"/>
+          <path d="M36 16H49V21.6H41.5L36 16Z" fill="#93C5FD"/>
+          <path d="M39.5 29H48.5V34.4H37L39.5 29Z" fill="#FFFFFF"/>
+          <path d="M35 42.4H49V48H35V42.4Z" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-font" style="font-weight:800;font-size:16px;">Parinaam Education</span>
+      </div>
+      <button class="avatar-btn" id="avatarInitial" onclick="openProfileModal()">S</button>
+    </div>
+
+    <div class="batch-bar">
+      <div class="batch-select-wrap">
+        <div class="batch-label">YOUR BATCH</div>
+        <select class="batch-select" id="batchSwitcher" onchange="onBatchChange(this.value)">
+          <option value="">Loading Batches...</option>
+        </select>
+      </div>
+      <button class="batches-pill" onclick="openBatchesModal()">ALL BATCHES</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: STUDY HOME DASHBOARD -->
+    <section id="viewHome">
+      <div id="bannersWrap"></div>
+
+      <!-- 6 Quick Shortcuts -->
+      <div class="quick-grid">
+        <button class="q-item" onclick="scrollToSubjects()">
+          <div class="q-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <span class="q-text">All Subjects</span>
+        </button>
+        <button class="q-item" onclick="goPage('tests')">
+          <div class="q-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <span class="q-text">All Tests</span>
+        </button>
+        <button class="q-item" onclick="goPage('doubts')">
+          <div class="q-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <span class="q-text">My Doubts</span>
+        </button>
+        <button class="q-item" onclick="openBatchChat()">
+          <div class="q-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <span class="q-text">Batch Chat</span>
+        </button>
+        <button class="q-item" onclick="showView('syllabus')">
+          <div class="q-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </div>
+          <span class="q-text">Syllabus</span>
+        </button>
+        <button class="q-item" onclick="goPage('doubts', { tab: 'tickets' })">
+          <div class="q-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="q-text">Support</span>
+        </button>
+      </div>
+
+      <!-- Today's Uploads & Latest Content -->
+      <div class="sec-head">
+        <h2 class="sec-title" id="uploadsTitle">Today's Uploads &amp; Latest</h2>
+        <button class="sec-link" onclick="scrollToSubjects()">View All Subjects</button>
+      </div>
+      <div class="feed-list" id="latestFeed">
+        <div class="feed-card" style="justify-content:center;color:var(--muted);">Loading latest study material...</div>
+      </div>
+
+      <!-- My Study Zone (3x2 Grid) -->
+      <div class="sec-head">
+        <h2 class="sec-title">My Study Zone</h2>
+      </div>
+      <div class="zone-grid">
+        <div class="zone-card" onclick="openBatchesModal()">
+          <div class="zone-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <span class="zone-name">My Batches</span>
+        </div>
+        <div class="zone-card" onclick="openFilteredLibrary('pdf')">
+          <div class="zone-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <span class="zone-name">PDF Notes</span>
+        </div>
+        <div class="zone-card" onclick="openFilteredLibrary('html')">
+          <div class="zone-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <span class="zone-name">HTML Notes</span>
+        </div>
+        <div class="zone-card" onclick="openFilteredLibrary('video')">
+          <div class="zone-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <span class="zone-name">Lectures</span>
+        </div>
+        <div class="zone-card" onclick="goPage('tests', { tab: 'attempts' })">
+          <div class="zone-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <span class="zone-name">Test Results</span>
+        </div>
+        <div class="zone-card" onclick="openProfileModal()">
+          <div class="zone-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <span class="zone-name">My Profile</span>
+        </div>
+      </div>
+
+      <!-- Batch Subjects List -->
+      <div id="subjectsAnchor" class="sec-head">
+        <h2 class="sec-title">Batch Subjects</h2>
+        <span style="font-size:12px;color:var(--muted);" id="subjectCountLabel"></span>
+      </div>
+      <div style="margin-bottom:12px;">
+        <input class="input" id="subjectSearch" placeholder="Search subjects..." oninput="renderSubjects()" />
+      </div>
+      <div id="subjectsList"></div>
+    </section>
+
+    <!-- VIEW 2: CHAPTERS OF A SUBJECT -->
+    <section id="viewChapters" style="display:none;">
+      <div class="sec-head">
+        <button class="btn btn-outline btn-sm" onclick="showView('home')">&larr; Back to Subjects</button>
+        <h2 class="sec-title" id="selectedSubjectTitle">Subject</h2>
+      </div>
+      <div id="chaptersList"></div>
+    </section>
+
+    <!-- VIEW 3: CONTENT INSIDE A CHAPTER (OR FILTERED LIBRARY) -->
+    <section id="viewChapterContent" style="display:none;">
+      <div class="sec-head">
+        <button class="btn btn-outline btn-sm" onclick="backFromContent()">&larr; Back</button>
+        <h2 class="sec-title" id="selectedChapterTitle" style="font-size:15px;">Chapter</h2>
+      </div>
+      <div class="pills" id="contentFilterPills">
+        <button class="pill active" onclick="filterChapterContent('all', this)">All</button>
+        <button class="pill" onclick="filterChapterContent('pdf', this)">PDF Notes</button>
+        <button class="pill" onclick="filterChapterContent('html', this)">HTML Notes</button>
+        <button class="pill" onclick="filterChapterContent('video', this)">Videos</button>
+      </div>
+      <div id="chapterContentList"></div>
+    </section>
+
+    <!-- VIEW 4: CONTENT VIEWER + COMMENTS + ASK DOUBT -->
+    <section id="viewViewer" style="display:none;">
+      <div class="sec-head">
+        <button class="btn btn-outline btn-sm" onclick="closeContentViewer()">&larr; Back</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline btn-sm" id="viewerShareBtn">Share Link</button>
+          <a class="btn btn-primary btn-sm" id="viewerDownloadBtn" target="_blank" style="display:none;">Download</a>
+        </div>
+      </div>
+
+      <h2 id="viewerTitle" style="font-size:18px;font-weight:800;color:var(--navy);margin-bottom:4px;"></h2>
+      <p id="viewerDesc" style="font-size:13px;color:var(--muted);margin-bottom:12px;"></p>
+
+      <div class="viewer-box" id="viewerContainer"></div>
+
+      <!-- Ask Doubt Directly on This Content -->
+      <div style="background:#FFFFFF;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <strong style="font-size:14px;color:var(--navy);">Have a doubt in this note/lecture?</strong>
+          <button class="btn btn-outline btn-sm" onclick="toggleInlineDoubt()">Ask Doubt</button>
+        </div>
+        <div id="inlineDoubtBox" style="display:none;margin-top:12px;">
+          <textarea class="textarea" id="inlineDoubtText" rows="3" placeholder="Write your question clearly..."></textarea>
+          <button class="btn btn-primary btn-sm" id="inlineDoubtBtn" style="margin-top:8px;" onclick="submitInlineDoubt()">Submit Doubt to Teacher</button>
+        </div>
+      </div>
+
+      <!-- Content Comments Section -->
+      <div class="sec-head">
+        <h3 class="sec-title" style="font-size:16px;">Comments &amp; Discussion</h3>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input class="input" id="commentInput" placeholder="Write a comment below this content..." />
+        <button class="btn btn-primary btn-sm" id="postCommentBtn" onclick="sendComment()">Post</button>
+      </div>
+      <div id="commentsList"></div>
+    </section>
+
+    <!-- VIEW 5: BATCH CHAT -->
+    <section id="viewChat" style="display:none;">
+      <div class="sec-head">
+        <button class="btn btn-outline btn-sm" onclick="showView('home')">&larr; Home</button>
+        <h2 class="sec-title">Batch Discussion Chat</h2>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <input class="input" id="batchChatInput" placeholder="Message your batch mates & teachers..." />
+        <button class="btn btn-primary btn-sm" id="sendChatBtn" onclick="sendBatchChat()">Send</button>
+      </div>
+      <div id="batchChatList"></div>
+    </section>
+
+    <!-- VIEW 6: SYLLABUS -->
+    <section id="viewSyllabus" style="display:none;">
+      <div class="sec-head">
+        <button class="btn btn-outline btn-sm" onclick="showView('home')">&larr; Home</button>
+        <h2 class="sec-title">Course Syllabus</h2>
+      </div>
+      <div id="syllabusList"></div>
+    </section>
+  </main>
+
+  <!-- Slide-out Navigation Drawer -->
+  <div class="drawer-mask" id="drawerMask" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div class="avatar-btn" id="drawerAvatar">S</div>
+      <div style="min-width:0;">
+        <div class="brand-font" id="drawerName" style="font-weight:800;font-size:15px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Hi, Student</div>
+        <div id="drawerSub" style="font-size:12px;color:var(--muted);">Parinaam Education</div>
+      </div>
+    </div>
+    <div class="drawer-list">
+      <button class="drawer-item" onclick="toggleDrawer(false); showView('home');">Study Classroom</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); openBatchesModal();">My &amp; Paid Batches</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); goPage('tests');">Test Series &amp; Quizzes</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); goPage('tests', { tab: 'attempts' });">My Test Results</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); goPage('doubts');">My Academic Doubts</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); showView('syllabus');">Course Syllabus</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); goPage('doubts', { tab: 'tickets' });">Help &amp; Support</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); openProfileModal();">My Profile</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); goPage('home');">Public Home Page</button>
+      <button class="drawer-item" id="drawerAdminBtn" style="display:none;color:var(--blue);" onclick="toggleDrawer(false); goPage('admin');">Admin Control Panel</button>
+      <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;">
+      <button class="drawer-item" style="color:var(--danger);" onclick="doLogout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- All Batches Modal (My Batches + Locked Paid Batches) -->
+  <div class="modal-mask" id="batchesModal">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <h3 style="font-size:18px;font-weight:800;color:var(--navy);">All Batches</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('batchesModal')">Close</button>
+      </div>
+      <div id="batchesModalBody"></div>
+    </div>
+  </div>
+
+  <!-- My Profile Modal -->
+  <div class="modal-mask" id="profileModal">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <h3 style="font-size:18px;font-weight:800;color:var(--navy);">Student Profile</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('profileModal')">Close</button>
+      </div>
+      <div id="profileMeta" style="background:var(--bg);padding:12px;border-radius:12px;font-size:12px;color:var(--muted);margin-bottom:14px;"></div>
+      <form onsubmit="saveProfile(event)">
+        <div style="margin-bottom:10px;">
+          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Full Name</label>
+          <input class="input" id="profName" required />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">School / Institute</label>
+          <input class="input" id="profSchool" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+          <div>
+            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">District</label>
+            <input class="input" id="profDistrict" />
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">State</label>
+            <input class="input" id="profState" />
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full" id="saveProfBtn" type="submit">Save Profile Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="b-tab active" id="navStudy" onclick="showView('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Study</span>
+    </button>
+    <button class="b-tab" id="navBatches" onclick="openBatchesModal()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      <span>Batches</span>
+    </button>
+    <button class="b-tab" id="navTests" onclick="goPage('tests')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      <span>Tests</span>
+    </button>
+    <button class="b-tab" id="navDoubts" onclick="goPage('doubts')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>Doubts</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CONFIG = {
+      API_URL: 'https://script.google.com/macros/s/AKfycbyS5CQL-zaJ7boEEG1lKyWjbdKrkt3Ac9LZANs1qY_EV-Otp5d_az57vz-JWORKuso/exec',
+      PAGES: {
+        home: 'https://www.vishalsurya.com/parinaam-edu',
+        login: 'https://www.vishalsurya.com/parinaam-edu/login',
+        study: 'https://www.vishalsurya.com/parinaam-edu/study',
+        tests: 'https://www.vishalsurya.com/parinaam-edu/tests',
+        doubts: 'https://www.vishalsurya.com/parinaam-edu/doubts',
+        admin: 'https://www.vishalsurya.com/parinaam-edu/admin'
+      }
+    };
+
+    let memToken = '';
+    const app = {
+      token: '',
+      user: null,
+      profile: null,
+      academic: null,
+      isAdmin: false,
+      batches: [],
+      lockedBatches: [],
+      currentBatchId: '',
+      classroom: null,
+      selectedSubject: null,
+      selectedChapter: null,
+      chapterItems: [],
+      currentContent: null,
+      previousView: 'viewHome'
+    };
+
+    function getToken() {
+      try { return localStorage.getItem('pe_session_token') || memToken; } catch (e) { return memToken; }
+    }
+    function saveToken(t) {
+      memToken = t;
+      app.token = t;
+      try { localStorage.setItem('pe_session_token', t); } catch (e) {}
+    }
+    function clearToken() {
+      memToken = '';
+      app.token = '';
+      try { localStorage.removeItem('pe_session_token'); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+
+    function openTop(url) {
+      try {
+        if (window.top && window.top !== window) {
+          window.top.location.href = url;
+          return;
+        }
+      } catch (e) {}
+      window.location.href = url;
+    }
+
+    async function apiCall(action, data = {}) {
+      const payload = Object.assign({ token: app.token }, data);
+      const res = await fetch(CONFIG.API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, data: payload })
+      });
+      const json = await res.json();
+      if (!json.ok) {
+        if (json.error_code === 'USER_BLOCKED' || String(json.message).toLowerCase().includes('blocked by admin')) {
+          document.getElementById('blockedScreen').style.display = 'flex';
+        }
+        if (json.error_code === 'AUTH_REQUIRED' || json.error_code === 'SESSION_INVALID') {
+          clearToken();
+          openTop(CONFIG.PAGES.login);
+        }
+        throw new Error(json.message || 'Request failed');
+      }
+      return json.data;
+    }
+
+    async function goPage(pageKey, params = {}) {
+      const url = new URL(CONFIG.PAGES[pageKey]);
+      Object.keys(params).forEach(k => { if (params[k]) url.searchParams.set(k, params[k]); });
+      if (app.token && pageKey !== 'home') {
+        try {
+          const h = await apiCall('createHandoffCode', { token: app.token });
+          url.searchParams.set('handoff', h.handoff_code);
+        } catch (e) {}
+      }
+      openTop(url.toString());
+    }
+
+    async function doLogout() {
+      try { if (app.token) await apiCall('logoutUser'); } catch (e) {}
+      clearToken();
+      openTop(CONFIG.PAGES.login);
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('drawerMask').classList.toggle('open', open);
+      document.getElementById('drawer').classList.toggle('open', open);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function showView(name) {
+      const map = {
+        home: 'viewHome',
+        chapters: 'viewChapters',
+        content: 'viewChapterContent',
+        viewer: 'viewViewer',
+        chat: 'viewChat',
+        syllabus: 'viewSyllabus'
+      };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).style.display = 'none';
+      });
+      const target = map[name] || 'viewHome';
+      document.getElementById(target).style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToSubjects() {
+      showView('home');
+      setTimeout(() => {
+        document.getElementById('subjectsAnchor')?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+    function escAttr(s) {
+      return String(s == null ? '' : s).replace(/"/g, '&quot;');
+    }
+
+    function renderBanners(banners) {
+      const wrap = document.getElementById('bannersWrap');
+      if (!banners || !banners.length) { wrap.innerHTML = ''; return; }
+      wrap.innerHTML = banners.slice(0, 3).map(b => {
+        const raw = String(b.message_text || '');
+        const isBanner = raw.startsWith('[BANNER]');
+        const clean = raw.replace(/^\[(BANNER|NOTICE)\]\[[^\]]+\]\s*/, '');
+        const imgMatch = clean.match(/\[IMG:([^\]]+)\]/);
+        const textOnly = clean.replace(/\[IMG:[^\]]+\]/g, '').replace(/\[LINK:[^\]]+\]/g, '').trim();
+        const lines = textOnly.split('\n');
+        return `
+          <div class="notice-strip">
+            <span class="notice-tag">${isBanner ? 'Announcement' : 'Notice'}</span>
+            ${imgMatch ? `<img class="notice-banner-img" src="https://lh3.googleusercontent.com/d/${escAttr(imgMatch[1])}" alt="Banner">` : ''}
+            <div style="font-weight:800;font-size:14px;color:var(--navy);">${esc(lines[0] || '')}</div>
+            ${lines.length > 1 ? `<div style="font-size:13px;color:var(--muted);">${esc(lines.slice(1).join(' '))}</div>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function renderLatestFeed(items) {
+      const box = document.getElementById('latestFeed');
+      if (!items || !items.length) {
+        box.innerHTML = `<div class="feed-card" style="justify-content:center;color:var(--muted);">No recent uploads yet. Select a subject below to study.</div>`;
+        return;
+      }
+      const todayCount = items.filter(i => i.is_uploaded_today).length;
+      document.getElementById('uploadsTitle').textContent = todayCount > 0
+        ? `Today's Uploads (${todayCount}) & Latest`
+        : `Latest Study Uploads (${items.length})`;
+
+      box.innerHTML = items.slice(0, 8).map((item, idx) => {
+        const typeLabel = String(item.content_type || 'NOTE').toUpperCase();
+        return `
+          <div class="feed-card" onclick="launchFeedItem(${idx})">
+            <div class="feed-left">
+              <div class="feed-badge-box">${esc(typeLabel)}</div>
+              <div style="min-width:0;">
+                <div class="feed-meta">
+                  ${item.is_uploaded_today ? `<span class="today-pill">NEW TODAY</span>` : ''}
+                  <span>${esc(item.subject_name || 'Study Material')}</span>
+                </div>
+                <div class="feed-title">${esc(item.title)}</div>
+              </div>
+            </div>
+            <span style="color:var(--muted);font-weight:800;">&rsaquo;</span>
+          </div>`;
+      }).join('');
+      window._latestItems = items;
+    }
+
+    async function launchFeedItem(idx) {
+      const item = (window._latestItems || [])[idx];
+      if (!item) return;
+      if (item.kind === 'quiz') {
+        goPage('tests', { quiz: item.id });
+        return;
+      }
+      try {
+        showToast('Opening ' + item.title + '...');
+        const res = await apiCall('resolveShareLink', { share: item.id });
+        if (res.access && res.launch) {
+          app.previousView = 'viewHome';
+          openContentViewer(res.launch);
+        } else {
+          showToast('Please select the enrolled batch to open this item.');
+        }
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    async function onBatchChange(batchId) {
+      if (!batchId) return;
+      app.currentBatchId = batchId;
+      localStorage.setItem('pe_active_batch', batchId);
+      document.getElementById('subjectsList').innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">Loading subjects...</div>`;
+      try {
+        const cls = await apiCall('getBatchClassroom', { batch_id: batchId });
+        app.classroom = cls;
+        renderSubjects();
+        renderSyllabus(cls.syllabus || []);
+      } catch (e) {
+        document.getElementById('subjectsList').innerHTML = `<div class="sub-card" style="color:var(--danger);">${esc(e.message)}</div>`;
+      }
+    }
+
+    function renderSubjects() {
+      const listEl = document.getElementById('subjectsList');
+      if (!app.classroom) return;
+      const q = (document.getElementById('subjectSearch').value || '').toLowerCase().trim();
+      const subjects = (app.classroom.subjects || []).filter(s => {
+        const name = (s.subject && s.subject.subject_name) || '';
+        return !q || name.toLowerCase().includes(q);
+      });
+      document.getElementById('subjectCountLabel').textContent = `${subjects.length} Subjects`;
+
+      if (!subjects.length) {
+        listEl.innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">No subjects assigned to this batch yet.</div>`;
+        return;
+      }
+      listEl.innerHTML = subjects.map((s, idx) => {
+        const sub = s.subject || {};
+        const mono = (sub.subject_code || sub.subject_name || 'SB').slice(0, 2);
+        return `
+          <div class="sub-card" onclick="openSubject('${escAttr(s.course_subject_id)}')">
+            <div style="display:flex;align-items:center;gap:14px;min-width:0;">
+              <div class="sub-mono">${esc(mono)}</div>
+              <div style="min-width:0;">
+                <div class="brand-font" style="font-size:16px;font-weight:800;color:var(--navy);">${esc(sub.subject_name || 'Subject')}</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px;">${s.chapter_count || 0} Chapters • ${s.content_count || 0} Resources</div>
+              </div>
+            </div>
+            <span style="color:var(--muted);font-size:18px;font-weight:700;">&rsaquo;</span>
+          </div>`;
+      }).join('');
+    }
+
+    function openSubject(courseSubjectId) {
+      const subObj = (app.classroom.subjects || []).find(s => s.course_subject_id === courseSubjectId);
+      if (!subObj) return;
+      app.selectedSubject = subObj;
+      document.getElementById('selectedSubjectTitle').textContent = (subObj.subject && subObj.subject.subject_name) || 'Chapters';
+
+      const chList = document.getElementById('chaptersList');
+      const chapters = subObj.chapters || [];
+      if (!chapters.length) {
+        chList.innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">No chapters published in this subject yet.</div>`;
+      } else {
+        chList.innerHTML = chapters.map((ch, i) => `
+          <div class="sub-card" onclick="openChapter('${escAttr(ch.chapter_id)}')">
+            <div style="min-width:0;">
+              <span class="ch-badge">${esc(ch.chapter_code || ('CH - ' + String(i + 1).padStart(2, '0')))}</span>
+              <div class="brand-font" style="font-size:15px;font-weight:800;color:var(--navy);">${esc(ch.chapter_title)}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+                PDF Notes: ${ch.pdf_count || 0} • HTML Notes: ${ch.html_count || 0} • Videos: ${ch.video_count || 0}
+              </div>
+            </div>
+            <span style="color:var(--muted);font-size:18px;font-weight:700;">&rsaquo;</span>
+          </div>`).join('');
+      }
+      showView('chapters');
+    }
+
+    async function openChapter(chapterId) {
+      const ch = (app.selectedSubject.chapters || []).find(c => c.chapter_id === chapterId);
+      app.selectedChapter = ch;
+      document.getElementById('selectedChapterTitle').textContent = ch ? ch.chapter_title : 'Chapter Content';
+      document.getElementById('contentFilterPills').style.display = 'flex';
+      document.querySelectorAll('#contentFilterPills .pill').forEach((p, i) => p.classList.toggle('active', i === 0));
+      document.getElementById('chapterContentList').innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">Loading notes & lectures...</div>`;
+      showView('content');
+
+      try {
+        const res = await apiCall('getChapterContent', { batch_id: app.currentBatchId, chapter_id: chapterId });
+        app.chapterItems = res.content || [];
+        renderChapterContentList('all');
+      } catch (e) {
+        document.getElementById('chapterContentList').innerHTML = `<div class="sub-card" style="color:var(--danger);">${esc(e.message)}</div>`;
+      }
+    }
+
+    function backFromContent() {
+      if (app.selectedSubject) showView('chapters');
+      else showView('home');
+    }
+
+    function filterChapterContent(type, btn) {
+      if (btn) {
+        document.querySelectorAll('#contentFilterPills .pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      renderChapterContentList(type);
+    }
+
+    function renderChapterContentList(type) {
+      const list = document.getElementById('chapterContentList');
+      const items = app.chapterItems.filter(c => type === 'all' || c.content_type === type);
+      if (!items.length) {
+        list.innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">No items found in this category.</div>`;
+        return;
+      }
+      list.innerHTML = items.map((item, idx) => `
+        <div class="sub-card" style="cursor:default;flex-direction:column;align-items:stretch;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+            <div style="min-width:0;">
+              <span class="ch-badge">${esc(String(item.content_type || 'note').toUpperCase())}</span>
+              <div class="brand-font" style="font-size:15px;font-weight:800;color:var(--navy);">${esc(item.title)}</div>
+              ${item.description ? `<p style="font-size:12px;color:var(--muted);margin-top:4px;">${esc(item.description)}</p>` : ''}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--border);justify-content:flex-end;">
+            <button class="btn btn-outline btn-sm" onclick="copyShareLink('${escAttr(item.content_id)}')">Share Link</button>
+            <button class="btn btn-primary btn-sm" onclick="launchByContentId('${escAttr(item.content_id)}')">Open ${esc(String(item.content_type || '').toUpperCase())}</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function launchByContentId(contentId) {
+      const item = app.chapterItems.find(i => i.content_id === contentId);
+      if (!item) return;
+      app.previousView = 'viewChapterContent';
+      openContentViewer(item);
+    }
+
+    async function openFilteredLibrary(type) {
+      if (!app.classroom) {
+        showToast('Select a batch first.');
+        return;
+      }
+      app.selectedSubject = null;
+      const titles = { pdf: 'All Batch PDF Notes', html: 'All Interactive HTML Notes', video: 'All Video Lectures' };
+      document.getElementById('selectedChapterTitle').textContent = titles[type] || 'Study Library';
+      document.getElementById('contentFilterPills').style.display = 'none';
+      document.getElementById('chapterContentList').innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">Loading ${esc(titles[type] || 'resources')}...</div>`;
+      showView('content');
+
+      try {
+        const allChapters = (app.classroom.subjects || []).flatMap(s => s.chapters || []);
+        const results = await Promise.all(
+          allChapters.map(ch => apiCall('getChapterContent', { batch_id: app.currentBatchId, chapter_id: ch.chapter_id }).catch(() => ({ content: [] })))
+        );
+        app.chapterItems = results.flatMap(r => r.content || []).filter(c => c.content_type === type);
+        renderChapterContentList(type);
+      } catch (e) {
+        document.getElementById('chapterContentList').innerHTML = `<div class="sub-card" style="color:var(--danger);">${esc(e.message)}</div>`;
+      }
+    }
+
+    function openContentViewer(item) {
+      app.currentContent = item;
+      document.getElementById('viewerTitle').textContent = item.title || 'Study Material';
+      document.getElementById('viewerDesc').textContent = item.description || '';
+      document.getElementById('viewerShareBtn').onclick = () => copyShareLink(item.content_id);
+
+      const dlBtn = document.getElementById('viewerDownloadBtn');
+      if (item.download_url && item.is_downloadable !== false) {
+        dlBtn.href = item.download_url;
+        dlBtn.style.display = 'inline-flex';
+      } else {
+        dlBtn.style.display = 'none';
+      }
+
+      const box = document.getElementById('viewerContainer');
+      if (item.content_type === 'html' && item.html) {
+        const srcDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${item.html.css_source || ''}</style></head><body>${item.html.html_source || ''}<script>${item.html.js_source || ''}<\/script></body></html>`;
+        box.innerHTML = `<iframe class="viewer-frame" sandbox="allow-scripts" srcdoc="${escAttr(srcDoc)}"></iframe>`;
+      } else if (item.preview_url) {
+        box.innerHTML = `<iframe class="viewer-frame" src="${escAttr(item.preview_url)}" allow="autoplay"></iframe>`;
+      } else {
+        box.innerHTML = `<div style="padding:36px;text-align:center;color:var(--muted);">Content file is not available yet.</div>`;
+      }
+
+      document.getElementById('inlineDoubtBox').style.display = 'none';
+      document.getElementById('inlineDoubtText').value = '';
+      showView('viewer');
+      loadContentComments(item.content_id);
+    }
+
+    function closeContentViewer() {
+      document.getElementById('viewerContainer').innerHTML = '';
+      if (app.previousView === 'viewChapterContent') showView('content');
+      else showView('home');
+    }
+
+    async function loadContentComments(contentId) {
+      const box = document.getElementById('commentsList');
+      box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Loading comments...</div>`;
+      try {
+        const list = await apiCall('getContentComments', { content_id: contentId });
+        if (!list.length) {
+          box.innerHTML = `<div class="comment-card" style="color:var(--muted);font-size:13px;">No comments yet. Be the first to comment!</div>`;
+          return;
+        }
+        box.innerHTML = list.map(c => `
+          <div class="comment-card">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <strong style="color:var(--navy);">${esc(c.author_name || 'Student')}</strong>
+              <span style="color:var(--muted);">${c.created_at ? new Date(c.created_at).toLocaleDateString() : ''}</span>
+            </div>
+            <div style="font-size:13px;color:var(--text);">${esc(c.message_text)}</div>
+          </div>`).join('');
+      } catch (e) {
+        box.innerHTML = `<div class="comment-card" style="color:var(--danger);font-size:12px;">${esc(e.message)}</div>`;
+      }
+    }
+
+    async function sendComment() {
+      if (!app.currentContent) return;
+      const inp = document.getElementById('commentInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      const btn = document.getElementById('postCommentBtn');
+      btn.disabled = true;
+      try {
+        await apiCall('postContentComment', { content_id: app.currentContent.content_id, message_text: text });
+        inp.value = '';
+        showToast('Comment posted');
+        await loadContentComments(app.currentContent.content_id);
+      } catch (e) {
+        showToast(e.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function toggleInlineDoubt() {
+      const box = document.getElementById('inlineDoubtBox');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function submitInlineDoubt() {
+      if (!app.currentContent) return;
+      const q = document.getElementById('inlineDoubtText').value.trim();
+      if (!q) { showToast('Please write your doubt first.'); return; }
+      const btn = document.getElementById('inlineDoubtBtn');
+      btn.disabled = true;
+      try {
+        await apiCall('createDoubt', {
+          course_id: app.currentContent.course_id || '',
+          content_id: app.currentContent.content_id,
+          subject: app.currentContent.title || 'Content Doubt',
+          question_text: q
+        });
+        document.getElementById('inlineDoubtText').value = '';
+        document.getElementById('inlineDoubtBox').style.display = 'none';
+        showToast('Doubt submitted! View replies in My Doubts.');
+      } catch (e) {
+        showToast(e.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function openBatchChat() {
+      if (!app.currentBatchId) { showToast('No active batch selected.'); return; }
+      showView('chat');
+      const box = document.getElementById('batchChatList');
+      box.innerHTML = `<div class="comment-card" style="color:var(--muted);">Loading batch chat...</div>`;
+      try {
+        const msgs = await apiCall('getBatchDiscussions', { batch_id: app.currentBatchId });
+        if (!msgs.length) {
+          box.innerHTML = `<div class="comment-card" style="color:var(--muted);">No messages in this batch yet.</div>`;
+          return;
+        }
+        box.innerHTML = msgs.slice().reverse().map(m => `
+          <div class="comment-card">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <strong style="color:var(--navy);">${esc(m.author_name || 'Member')}</strong>
+              <span style="color:var(--muted);">${m.created_at ? new Date(m.created_at).toLocaleString() : ''}</span>
+            </div>
+            <div style="font-size:13px;">${esc(m.message_text)}</div>
+          </div>`).join('');
+      } catch (e) {
+        box.innerHTML = `<div class="comment-card" style="color:var(--danger);">${esc(e.message)}</div>`;
+      }
+    }
+
+    async function sendBatchChat() {
+      const inp = document.getElementById('batchChatInput');
+      const text = inp.value.trim();
+      if (!text || !app.currentBatchId) return;
+      const btn = document.getElementById('sendChatBtn');
+      btn.disabled = true;
+      try {
+        await apiCall('postBatchDiscussion', { batch_id: app.currentBatchId, message_text: text });
+        inp.value = '';
+        await openBatchChat();
+      } catch (e) {
+        showToast(e.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderSyllabus(sylList) {
+      const box = document.getElementById('syllabusList');
+      if (!sylList || !sylList.length) {
+        box.innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">Syllabus details not added for this course yet.</div>`;
+        return;
+      }
+      box.innerHTML = sylList.map(s => `
+        <div class="sub-card" style="cursor:default;">
+          <div>
+            <div class="brand-font" style="font-size:14px;font-weight:800;color:var(--navy);">${esc(s.notes || s.chapter_id || 'Syllabus Module')}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">Weightage: ${esc(s.weightage_percent || 'Standard')}</div>
+          </div>
+          <span class="ch-badge">${s.included === false || String(s.included).toLowerCase() === 'false' ? 'Excluded' : 'Included'}</span>
+        </div>`).join('');
+    }
+
+    function openBatchesModal() {
+      const body = document.getElementById('batchesModalBody');
+      let html = `<div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px;text-transform:uppercase;">Your Accessible Batches</div>`;
+      if (!app.batches.length) {
+        html += `<p style="font-size:13px;color:var(--muted);margin-bottom:14px;">No active batches yet.</p>`;
+      } else {
+        html += app.batches.map(b => `
+          <div class="sub-card" style="cursor:default;">
+            <div>
+              <span class="ch-badge" style="background:var(--success-bg);color:var(--success);">${esc(String(b.batch_type).toUpperCase())}</span>
+              <div class="brand-font" style="font-size:15px;font-weight:800;">${esc(b.batch_name)}</div>
+              <div style="font-size:12px;color:var(--muted);">${esc(b.course_title || '')}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="copyShareLink('${escAttr(b.batch_id)}')">Share</button>
+              <button class="btn btn-primary btn-sm" onclick="selectBatchFromModal('${escAttr(b.batch_id)}')">Open</button>
+            </div>
+          </div>`).join('');
+      }
+
+      if (app.lockedBatches.length) {
+        html += `<div style="font-size:12px;font-weight:800;color:var(--amber);margin:14px 0 8px;text-transform:uppercase;">Paid Batches (Admin Approval Required)</div>`;
+        html += app.lockedBatches.map(b => `
+          <div class="sub-card" style="cursor:default;background:#FFFBEB;border-color:#FDE68A;">
+            <div>
+              <span class="ch-badge" style="background:var(--amber-bg);color:var(--amber);">PAID • ${esc((b.currency || 'INR') + ' ' + (b.price || ''))}</span>
+              <div class="brand-font" style="font-size:15px;font-weight:800;">${esc(b.batch_name)}</div>
+              <div style="font-size:12px;color:#92400E;">Contact Admin to unlock this paid batch.</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="copyShareLink('${escAttr(b.batch_id)}')">Share</button>
+          </div>`).join('');
+      }
+
+      body.innerHTML = html;
+      document.getElementById('batchesModal').classList.add('open');
+    }
+
+    function selectBatchFromModal(batchId) {
+      closeModal('batchesModal');
+      document.getElementById('batchSwitcher').value = batchId;
+      onBatchChange(batchId);
+      showView('home');
+    }
+
+    function openProfileModal() {
+      const p = app.profile || {};
+      const u = app.user || {};
+      const ac = app.academic || {};
+      document.getElementById('profileMeta').innerHTML = `
+        <div><strong>Student ID:</strong> ${esc(p.student_id || '')}</div>
+        <div><strong>Mobile:</strong> ${esc(u.mobile_number || '')} • <strong>Email:</strong> ${esc(u.email || 'Not set')}</div>
+      `;
+      document.getElementById('profName').value = p.full_name || '';
+      document.getElementById('profSchool').value = ac.profile_label || ac.institution_id || '';
+      document.getElementById('profDistrict').value = p.district || '';
+      document.getElementById('profState').value = p.state || '';
+      document.getElementById('profileModal').classList.add('open');
+    }
+
+    async function saveProfile(e) {
+      e.preventDefault();
+      const btn = document.getElementById('saveProfBtn');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+        await apiCall('updateStudentProfile', {
+          full_name: document.getElementById('profName').value.trim(),
+          school_name: document.getElementById('profSchool').value.trim(),
+          district: document.getElementById('profDistrict').value.trim(),
+          state: document.getElementById('profState').value.trim()
+        });
+        showToast('Profile updated!');
+        closeModal('profileModal');
+        await loadDashboard();
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Profile Changes';
+      }
+    }
+
+    function copyShareLink(code) {
+      const u = new URL(CONFIG.PAGES.home);
+      u.searchParams.set('share', code);
+      navigator.clipboard?.writeText(u.toString());
+      showToast('Share link copied: ' + code);
+    }
+
+    async function loadDashboard() {
+      const dash = await apiCall('getStudentDashboard');
+      app.profile = dash.profile;
+      app.academic = dash.academic;
+      app.batches = dash.batches || [];
+      app.lockedBatches = dash.locked_batches || [];
+
+      const name = (dash.profile && dash.profile.full_name) || 'Student';
+      const initial = name.charAt(0).toUpperCase();
+      document.getElementById('avatarInitial').textContent = initial;
+      document.getElementById('drawerAvatar').textContent = initial;
+      document.getElementById('drawerName').textContent = 'Hi, ' + name;
+      document.getElementById('drawerSub').textContent = (dash.academic && dash.academic.profile_label) || 'Parinaam Education';
+
+      renderBanners(dash.banners || []);
+      renderLatestFeed(dash.latest || []);
+
+      const switcher = document.getElementById('batchSwitcher');
+      if (!app.batches.length) {
+        switcher.innerHTML = `<option value="">No Active Batches</option>`;
+        document.getElementById('subjectsList').innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">No batch assigned yet. Click ALL BATCHES to view available batches.</div>`;
+        return;
+      }
+
+      switcher.innerHTML = app.batches.map(b =>
+        `<option value="${escAttr(b.batch_id)}">${esc(b.batch_name)}</option>`
+      ).join('');
+
+      const params = new URLSearchParams(window.location.search);
+      const reqBatch = params.get('batch') || localStorage.getItem('pe_active_batch');
+      const chosen = app.batches.find(b => b.batch_id === reqBatch) ? reqBatch : app.batches[0].batch_id;
+      switcher.value = chosen;
+      await onBatchChange(chosen);
+    }
+
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const handoff = params.get('handoff');
+      const shareCode = params.get('share');
+      let token = getToken();
+
+      try {
+        if (handoff) {
+          const ex = await apiCall('exchangeHandoffCode', { handoff_code: handoff });
+          token = ex.token;
+          saveToken(token);
+        }
+        if (!token) {
+          openTop(CONFIG.PAGES.login);
+          return;
+        }
+        app.token = token;
+        const val = await apiCall('validateSession');
+        app.user = val.user;
+        app.isAdmin = !!val.is_admin;
+        if (app.isAdmin) {
+          document.getElementById('drawerAdminBtn').style.display = 'flex';
+        }
+        await loadDashboard();
+
+        if (shareCode) {
+          const resolved = await apiCall('resolveShareLink', { share: shareCode });
+          if (resolved.access && resolved.launch) {
+            app.previousView = 'viewHome';
+            openContentViewer(resolved.launch);
+          } else if (resolved.type === 'batch' && resolved.access && resolved.batch) {
+            selectBatchFromModal(resolved.batch.batch_id);
+          } else if (resolved.type === 'quiz' && resolved.access) {
+            goPage('tests', { quiz: resolved.quiz_id });
+          } else {
+            openBatchesModal();
+          }
+        }
+      } catch (e) {
+        if (String(e.message).toLowerCase().includes('blocked')) return;
+        clearToken();
+        openTop(CONFIG.PAGES.login);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
