@@ -48,7 +48,7 @@
     }
     h1, h2, h3, h4, .fh { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
 
-    /* Top Silent Background Sync Line */
+    /* Top Silent Background Sync Bar */
     .top-progress {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -69,7 +69,7 @@
     }
     @keyframes slideBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(360%); } }
 
-    /* Screen-Lock Loader (Disables all controls during save/publish/delete) */
+    /* Screen-Lock Loader */
     .lock-loader {
       position: fixed;
       inset: 0;
@@ -106,9 +106,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ============================================================
-       PERSISTENT TOP ADMIN HEADER (≡ Menu + Square Logo + Student Preview)
-       ============================================================ */
+    /* Persistent Top Admin Header */
     .app-header {
       background: var(--navy);
       color: #FFFFFF;
@@ -155,264 +153,120 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: rgba(96, 165, 250, 0.18);
-      border: 1px solid rgba(147, 197, 253, 0.32);
-      color: #DBEAFE;
-      padding: 6px 10px;
+      background: linear-gradient(135deg, #2563EB, #5A4BDA);
+      border: 1px solid rgba(191, 219, 254, 0.35);
+      color: #FFFFFF;
+      padding: 7px 11px;
       border-radius: 9px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 11.5px;
       font-weight: 700;
-      text-decoration: none;
+      cursor: pointer;
       white-space: nowrap;
     }
-    .preview-pill:hover { background: rgba(96, 165, 250, 0.28); }
+    .preview-pill:hover { filter: brightness(1.08); }
 
-    /* ============================================================
-       ADMIN LOGIN SCREEN
-       ============================================================ */
-    .login-wrap {
-      max-width: 430px;
-      margin: 34px auto;
-      padding: 0 14px;
-    }
-    .login-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-    .login-top {
-      background: var(--navy);
-      color: #FFFFFF;
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    /* Login Card */
+    .login-wrap { max-width: 430px; margin: 34px auto; padding: 0 14px; }
+    .login-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-sm); }
+    .login-top { background: var(--navy); color: #FFFFFF; padding: 20px; display: flex; align-items: center; gap: 12px; }
     .login-body { padding: 20px; }
 
-    /* ============================================================
-       MAIN WORKSPACE CONTAINER
-       ============================================================ */
-    .shell {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 13px 12px calc(92px + var(--safe-bottom));
-    }
+    /* Workspace Container */
+    .shell { max-width: 1120px; margin: 0 auto; padding: 13px 12px calc(92px + var(--safe-bottom)); }
 
-    /* Quick Stats Strip on Overview / Batches */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      margin-bottom: 14px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 14px; }
     @media (min-width: 700px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 13px;
-      box-shadow: var(--shadow-xs);
-      cursor: pointer;
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 13px; box-shadow: var(--shadow-xs); cursor: pointer;
       transition: border-color 0.14s, transform 0.12s;
     }
     .kpi-card:hover { border-color: #C7CEFA; transform: translateY(-1px); }
-    .kpi-lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .kpi-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; color: var(--navy); margin-top: 2px; }
 
-    /* Section Header with Top-Right Primary Action Button */
     .page-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 9px 11px;
-      box-shadow: var(--shadow-xs);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px; background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 13px; padding: 9px 11px; box-shadow: var(--shadow-xs);
     }
     .pb-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .back-ico {
-      width: 32px; height: 32px;
-      border-radius: 9px;
-      background: #F1F5F9;
-      border: none;
-      color: var(--navy);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 9px; background: #F1F5F9; border: none;
+      color: var(--navy); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
     }
-    .pb-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--navy);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .pb-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 800; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pb-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Cards & Rows */
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 11px;
-    }
-    .panel {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-xs);
-    }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 11px; }
+    .panel { background: #FFFFFF; border: 1px solid var(--border); border-radius: 15px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow-xs); }
     .row-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px 13px;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      box-shadow: var(--shadow-xs);
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 13px;
+      padding: 12px 13px; margin-bottom: 8px; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; cursor: pointer; box-shadow: var(--shadow-xs);
       transition: border-color 0.14s;
     }
     .row-card:hover { border-color: #C7CEFA; }
     .mono {
-      width: 40px; height: 40px;
-      border-radius: 11px;
-      background: var(--indigo-soft);
-      color: var(--indigo);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 13.5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 11px; background: var(--indigo-soft);
+      color: var(--indigo); font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 13.5px; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0;
     }
 
-    /* Batch Cards in Admin */
     .b-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-xs);
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 15px;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-xs);
       transition: border-color 0.14s, transform 0.14s;
     }
     .b-card:hover { border-color: #C7CEFA; transform: translateY(-1px); }
-    .b-top {
-      background: linear-gradient(135deg, #0D121F 0%, #1E3A8A 65%, #4F46E5 100%);
-      padding: 13px 14px;
-      color: #FFFFFF;
-      cursor: pointer;
-    }
+    .b-top { background: linear-gradient(135deg, #0D121F 0%, #1E3A8A 65%, #4F46E5 100%); padding: 13px 14px; color: #FFFFFF; cursor: pointer; }
     .b-top.is-free { background: linear-gradient(135deg, #0D121F 0%, #0F4C5C 65%, #15803D 100%); }
     .b-body { padding: 12px 13px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
     .b-foot { padding-top: 9px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 
-    /* Inner Tabs inside Batch / Quiz */
-    .inner-tabs {
-      display: flex;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
+    .inner-tabs { display: flex; background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
     .i-tab {
-      flex: 1;
-      padding: 10px 6px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12.2px;
-      font-weight: 700;
-      color: var(--muted);
-      background: none;
-      border: none;
-      border-bottom: 2.5px solid transparent;
-      cursor: pointer;
+      flex: 1; padding: 10px 6px; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.2px; font-weight: 700; color: var(--muted); background: none;
+      border: none; border-bottom: 2.5px solid transparent; cursor: pointer;
     }
     .i-tab.active { color: var(--indigo); border-bottom-color: var(--indigo); background: #FAFBFF; }
 
-    /* Search & Pills */
     .search-wrap { position: relative; display: flex; align-items: center; margin-bottom: 10px; }
     .search-ico { position: absolute; left: 11px; color: var(--muted); display: flex; pointer-events: none; }
     .search-input {
-      width: 100%;
-      padding: 9px 12px 9px 35px;
-      border: 1px solid var(--border-2);
-      border-radius: 11px;
-      font-family: inherit;
-      font-size: 13px;
-      background: #FFFFFF;
-      outline: none;
+      width: 100%; padding: 9px 12px 9px 35px; border: 1px solid var(--border-2);
+      border-radius: 11px; font-family: inherit; font-size: 13px; background: #FFFFFF; outline: none;
     }
     .search-input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(90, 75, 218, 0.12); }
 
     .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 3px; margin-bottom: 11px; scrollbar-width: none; }
     .pills::-webkit-scrollbar { display: none; }
     .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
+      padding: 6px 12px; border-radius: 999px; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px; font-weight: 700; border: 1px solid var(--border);
+      background: #FFFFFF; color: var(--muted); cursor: pointer; white-space: nowrap;
     }
     .pill.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
 
-    /* Badges */
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 800;
+      padding: 3px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap;
     }
     .b-green { background: var(--green-bg); color: var(--green); }
     .b-red { background: var(--red-bg); color: var(--red); }
     .b-amber { background: var(--amber-bg); color: var(--amber); }
     .b-indigo { background: var(--indigo-soft); color: var(--indigo); }
-    .b-dark { background: var(--navy); color: #FFFFFF; }
 
-    /* Buttons & Inputs */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12.2px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid transparent;
-      text-decoration: none;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 9px; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.2px; font-weight: 700; cursor: pointer; border: 1px solid transparent;
+      text-decoration: none; white-space: nowrap;
     }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -425,180 +279,131 @@
     .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
     .btn-full { width: 100%; }
     .x-btn {
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: #F8FAFC;
-      color: var(--navy);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border);
+      background: #F8FAFC; color: var(--navy); display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
     }
 
     .field { margin-bottom: 11px; }
     .label { display: block; font-size: 11.8px; font-weight: 700; color: var(--text-2); margin-bottom: 4px; }
     .input, .select, .textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border-2);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--text);
-      background: #FFFFFF;
-      outline: none;
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border-2); border-radius: 10px;
+      font-family: inherit; font-size: 13px; color: var(--text); background: #FFFFFF; outline: none;
     }
     .input:focus, .select:focus, .textarea:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(90, 75, 218, 0.12); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-    /* Subject Multi-Select Chips inside New Batch Form */
     .sub-check-grid { display: flex; flex-wrap: wrap; gap: 7px; }
     .sub-check-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border: 1.5px solid var(--border-2);
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
-      cursor: pointer;
-      background: #FFFFFF;
-      user-select: none;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border: 1.5px solid var(--border-2); border-radius: 999px; font-size: 12px;
+      font-weight: 700; color: var(--navy); cursor: pointer; background: #FFFFFF; user-select: none;
     }
     .sub-check-pill.checked { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
 
-    /* Bulk Quiz Preview Box */
-    .bulk-preview-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px;
-      margin-bottom: 8px;
-      background: #FAFBFD;
-    }
-    .bp-opt {
-      font-size: 12.2px;
-      padding: 4px 8px;
-      border-radius: 7px;
-      margin-top: 4px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-    }
+    .bulk-preview-card { border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 8px; background: #FAFBFD; }
+    .bp-opt { font-size: 12.2px; padding: 4px 8px; border-radius: 7px; margin-top: 4px; background: #FFFFFF; border: 1px solid var(--border); }
     .bp-opt.correct { background: var(--green-bg); border-color: #86EFAC; color: var(--green); font-weight: 700; }
 
-    /* Slide-Out Persistent Drawer */
+    /* Drawer */
     .drawer-mask { position: fixed; inset: 0; background: rgba(13, 18, 31, 0.56); display: none; z-index: 160; }
     .drawer-mask.open { display: block; }
     .drawer {
-      position: fixed;
-      top: 0; left: 0; bottom: 0;
-      width: 282px; max-width: 85vw;
-      background: #FFFFFF;
-      z-index: 165;
-      transform: translateX(-100%);
+      position: fixed; top: 0; left: 0; bottom: 0; width: 282px; max-width: 85vw;
+      background: #FFFFFF; z-index: 165; transform: translateX(-100%);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      flex-direction: column;
-      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.22);
+      display: flex; flex-direction: column; box-shadow: 12px 0 36px rgba(0, 0, 0, 0.22);
     }
     .drawer.open { transform: translateX(0); }
     .drawer-head { background: var(--navy); color: #FFFFFF; padding: 15px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .drawer-list { padding: 9px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
     .d-item {
-      display: flex; align-items: center; gap: 11px;
-      padding: 10px 11px; border-radius: 10px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px; font-weight: 700;
-      color: var(--navy); background: none; border: none;
-      text-align: left; cursor: pointer; width: 100%; text-decoration: none;
+      display: flex; align-items: center; gap: 11px; padding: 10px 11px; border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700;
+      color: var(--navy); background: none; border: none; text-align: left;
+      cursor: pointer; width: 100%; text-decoration: none;
     }
     .d-item:hover, .d-item.active { background: var(--indigo-soft); color: var(--indigo); }
 
-    /* Full-Screen Overlays (Student Action Sheet, Quiz Workspace) */
+    /* Full-Screen Overlays (Student Action, Quiz Workspace, Live Student Preview) */
     .full-overlay {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      z-index: 220;
-      display: none;
-      flex-direction: column;
-      animation: fadeUp 0.16s ease-out;
+      position: fixed; inset: 0; background: var(--bg); z-index: 220;
+      display: none; flex-direction: column; animation: fadeUp 0.16s ease-out;
     }
     .full-overlay.open { display: flex; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
     .fo-head {
-      background: var(--navy);
+      background: var(--navy); color: #FFFFFF; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+    }
+    .fo-body {
+      flex: 1; overflow-y: auto; padding: 14px 12px calc(38px + var(--safe-bottom));
+      max-width: 960px; width: 100%; margin: 0 auto;
+    }
+
+    /* Live Student View Preview Specific Styles (Mirrors study.html!) */
+    .sv-banner-bar {
+      background: linear-gradient(90deg, #4338CA, #1B5CE6);
       color: #FFFFFF;
-      padding: 10px 14px;
+      padding: 7px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
       flex-shrink: 0;
     }
-    .fo-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 12px calc(36px + var(--safe-bottom));
-      max-width: 880px;
-      width: 100%;
-      margin: 0 auto;
+    .sv-wide-banner {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; margin-bottom: 10px; box-shadow: var(--shadow-xs);
     }
+    .sv-wide-banner img { width: 100%; height: auto; aspect-ratio: 613 / 76; object-fit: contain; display: block; }
+    .sv-pw-grid {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 6px 10px; display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 10px 4px; margin-bottom: 14px; box-shadow: var(--shadow-xs);
+    }
+    @media (min-width: 720px) { .sv-pw-grid { grid-template-columns: repeat(6, 1fr); } }
+    .sv-tile {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 5px; background: none; border: none; cursor: pointer; color: var(--text);
+    }
+    .sv-ico {
+      width: 40px; height: 40px; border-radius: 12px; display: flex;
+      align-items: center; justify-content: center;
+    }
+    .sv-lbl { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10.8px; font-weight: 700; color: #1F2937; }
+    .sv-frame { width: 100%; height: 65vh; border: none; display: block; background: #FFFFFF; border-radius: 12px; }
 
-    /* Bottom Sheets (Create Batch, Add Subject, Add Chapter, Content Wizard, Create Quiz, Block Duration) */
+    /* Bottom Sheets */
     .sheet-mask {
-      position: fixed;
-      inset: 0;
-      background: rgba(13, 18, 31, 0.62);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 260;
+      position: fixed; inset: 0; background: rgba(13, 18, 31, 0.62);
+      display: none; align-items: flex-end; justify-content: center; z-index: 280;
     }
     .sheet-mask.open { display: flex; }
     @media (min-width: 640px) { .sheet-mask { align-items: center; padding: 18px; } }
     .sheet-panel {
-      background: #FFFFFF;
-      width: 100%; max-width: 540px;
-      max-height: 92vh;
-      overflow-y: auto;
-      border-radius: 20px 20px 0 0;
-      padding: 14px 16px calc(22px + var(--safe-bottom));
-      box-shadow: var(--shadow-lg);
-      animation: upIn 0.18s ease-out;
+      background: #FFFFFF; width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto;
+      border-radius: 20px 20px 0 0; padding: 14px 16px calc(22px + var(--safe-bottom));
+      box-shadow: var(--shadow-lg); animation: upIn 0.18s ease-out;
     }
     @media (min-width: 640px) { .sheet-panel { border-radius: 18px; padding: 18px; } }
     @keyframes upIn { from { transform: translateY(22px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
     .sheet-handle { width: 38px; height: 4px; border-radius: 99px; background: #CBD5E1; margin: 0 auto 10px; }
     .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-
-    /* Step Content Wizard Type Picker */
     .type-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
-    .type-card {
-      border: 1.5px solid var(--border-2);
-      border-radius: 13px;
-      padding: 13px 10px;
-      text-align: center;
-      cursor: pointer;
-      background: #FFFFFF;
-    }
+    .type-card { border: 1.5px solid var(--border-2); border-radius: 13px; padding: 13px 10px; text-align: center; cursor: pointer; background: #FFFFFF; }
     .type-card.selected { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
 
-    /* Fixed 4-Tab Mobile Bottom Bar for Admin */
+    /* Fixed Bottom Navigation */
     .bottom-nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      height: calc(60px + var(--safe-bottom));
-      padding-bottom: var(--safe-bottom);
-      background: #FFFFFF;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      z-index: 75;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      height: calc(60px + var(--safe-bottom)); padding-bottom: var(--safe-bottom);
+      background: #FFFFFF; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); z-index: 75;
       box-shadow: 0 -2px 12px rgba(13, 18, 31, 0.05);
     }
     .b-tab {
@@ -608,28 +413,13 @@
       cursor: pointer; position: relative;
     }
     .b-tab.active { color: var(--indigo); }
-    .b-tab.active::before {
-      content: ''; position: absolute; top: 0; width: 30px; height: 2.5px;
-      border-radius: 0 0 4px 4px; background: var(--indigo);
-    }
+    .b-tab.active::before { content: ''; position: absolute; top: 0; width: 30px; height: 2.5px; border-radius: 0 0 4px 4px; background: var(--indigo); }
 
     .toast {
-      position: fixed;
-      bottom: calc(70px + var(--safe-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--navy);
-      color: #FFFFFF;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      display: none;
-      z-index: 400;
-      max-width: 92vw;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      position: fixed; bottom: calc(70px + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
+      background: var(--navy); color: #FFFFFF; padding: 9px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; display: none; z-index: 420;
+      max-width: 92vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
   </style>
 </head>
@@ -640,12 +430,12 @@
   <div class="lock-loader" id="lockLoader">
     <div class="loader-pill">
       <div class="spin"></div>
-      <span id="loaderLabel">Saving changes...</span>
+      <span id="loaderLabel">Syncing data...</span>
     </div>
   </div>
 
   <!-- ============================================================
-       PERSISTENT ADMIN HEADER (≡ Menu + Square Logo + Student Preview)
+       PERSISTENT ADMIN HEADER
        ============================================================ -->
   <header class="app-header">
     <div class="h-inner">
@@ -663,10 +453,10 @@
       </div>
 
       <div class="h-right">
-        <a href="./study.html" target="_blank" class="preview-pill" title="See Student View">
+        <button class="preview-pill" id="studentViewBtn" style="display:none;" onclick="openStudentViewOverlay()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           <span>Student View</span>
-        </a>
+        </button>
         <button class="h-btn" id="refreshAllBtn" style="display:none;" onclick="syncAll(true)" title="Refresh Data">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
         </button>
@@ -704,7 +494,7 @@
               <button type="button" class="btn btn-outline btn-sm" onclick="loadChallenge()">New</button>
             </div>
           </div>
-          <button class="btn btn-primary btn-full" style="padding:11px;margin-top:4px;" id="admLoginBtn" type="submit">Open Admin Dashboard</button>
+          <button class="btn btn-primary btn-full" style="padding:11px;margin-top:4px;" type="submit">Open Admin Dashboard</button>
         </form>
       </div>
     </div>
@@ -715,7 +505,7 @@
        ============================================================ -->
   <main class="shell" id="adminWorkspace" style="display:none;">
 
-    <!-- KPI Overview Strip (Shown on Batches Home) -->
+    <!-- KPI Strip -->
     <div class="kpi-grid" id="kpiStrip">
       <div class="kpi-card" onclick="openSection('batches')">
         <div class="kpi-lbl">Total Batches</div>
@@ -735,22 +525,16 @@
       </div>
     </div>
 
-    <!-- ============================================================
-         SECTION 1: BATCHES LIST (Direct Batch Creation — No Course Hassle!)
-         ============================================================ -->
+    <!-- SECTION 1: BATCHES LIST -->
     <section id="sec-batches">
       <div class="page-bar">
-        <div class="pb-left">
-          <span class="pb-title">All Batches</span>
-        </div>
+        <div class="pb-left"><span class="pb-title">All Batches</span></div>
         <button class="btn btn-primary btn-sm" onclick="openCreateBatchSheet()">+ Add New Batch</button>
       </div>
       <div class="card-grid" id="batchesGrid"></div>
     </section>
 
-    <!-- ============================================================
-         SECTION 1B: INSIDE A BATCH (Subjects & Content | Batch Students | Details & Syllabus)
-         ============================================================ -->
+    <!-- SECTION 1B: INSIDE A BATCH -->
     <section id="sec-batch-detail" style="display:none;">
       <div class="page-bar">
         <div class="pb-left">
@@ -771,10 +555,8 @@
         <button class="i-tab" id="btSyllabus" onclick="switchBatchTab('syllabus')">Details &amp; Syllabus</button>
       </div>
 
-      <!-- Tab A: Subjects -> Chapters -> Content Drill-Down -->
       <div id="bdPaneSubjects"></div>
 
-      <!-- Tab B: Students inside this specific Batch -->
       <div id="bdPaneStudents" style="display:none;">
         <div class="search-wrap">
           <span class="search-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
@@ -783,13 +565,10 @@
         <div id="batchStudentsList"></div>
       </div>
 
-      <!-- Tab C: Batch Details Edit + Syllabus PDF/Image Upload -->
       <div id="bdPaneSyllabus" style="display:none;"></div>
     </section>
 
-    <!-- ============================================================
-         SECTION 1C: CHAPTERS OF A SUBJECT
-         ============================================================ -->
+    <!-- SECTION 1C: CHAPTERS OF A SUBJECT -->
     <section id="sec-subject-chapters" style="display:none;">
       <div class="page-bar">
         <div class="pb-left">
@@ -798,7 +577,7 @@
           </button>
           <div style="min-width:0;">
             <div class="pb-title" id="scTitle">Chapters</div>
-            <div class="pb-sub" id="scSub">Tap a chapter to upload notes or videos</div>
+            <div class="pb-sub">Tap a chapter to view or upload notes &amp; videos</div>
           </div>
         </div>
         <button class="btn btn-primary btn-sm" onclick="openAddChapterSheet()">+ Add Chapter</button>
@@ -806,9 +585,7 @@
       <div id="subjectChaptersList"></div>
     </section>
 
-    <!-- ============================================================
-         SECTION 1D: UPLOADED CONTENT INSIDE A CHAPTER
-         ============================================================ -->
+    <!-- SECTION 1D: UPLOADED CONTENT INSIDE A CHAPTER -->
     <section id="sec-chapter-content" style="display:none;">
       <div class="page-bar">
         <div class="pb-left">
@@ -817,7 +594,7 @@
           </button>
           <div style="min-width:0;">
             <div class="pb-title" id="ccTitle">Chapter Content</div>
-            <div class="pb-sub" id="ccSub">PDFs, HTML Notes &amp; Videos</div>
+            <div class="pb-sub">PDFs, Interactive HTML Notes &amp; Videos</div>
           </div>
         </div>
         <button class="btn btn-primary btn-sm" onclick="openContentWizard(false)">+ Add Content</button>
@@ -825,14 +602,10 @@
       <div id="chapterContentList"></div>
     </section>
 
-    <!-- ============================================================
-         SECTION 2: STUDENTS LIST (Clean Minimal: Name + Mobile + Status -> Tap for Actions)
-         ============================================================ -->
+    <!-- SECTION 2: CLEAN STUDENTS LIST (Name + Mobile + Status -> Tap for Actions) -->
     <section id="sec-students" style="display:none;">
       <div class="page-bar">
-        <div class="pb-left">
-          <span class="pb-title">All Students</span>
-        </div>
+        <div class="pb-left"><span class="pb-title">All Students</span></div>
         <span style="font-size:12px;font-weight:700;color:var(--muted);" id="stuCountLbl"></span>
       </div>
       <div class="search-wrap">
@@ -847,26 +620,18 @@
       <div id="studentsListBox"></div>
     </section>
 
-    <!-- ============================================================
-         SECTION 3: QUIZZES & SMART BULK PASTE BUILDER
-         ============================================================ -->
+    <!-- SECTION 3: QUIZZES & BULK PASTE BUILDER -->
     <section id="sec-quizzes" style="display:none;">
       <div class="page-bar">
-        <div class="pb-left">
-          <span class="pb-title">Test Series &amp; Quizzes</span>
-        </div>
+        <div class="pb-left"><span class="pb-title">Test Series &amp; Quizzes</span></div>
         <button class="btn btn-primary btn-sm" onclick="openCreateQuizSheet()">+ Add Quiz</button>
       </div>
       <div class="card-grid" id="quizzesGrid"></div>
     </section>
 
-    <!-- ============================================================
-         SECTION 4: DOUBTS & SUPPORT TICKETS
-         ============================================================ -->
+    <!-- SECTION 4: DOUBTS & SUPPORT TICKETS -->
     <section id="sec-doubts" style="display:none;">
-      <div class="page-bar">
-        <div class="pb-left"><span class="pb-title">Doubts &amp; Support Desk</span></div>
-      </div>
+      <div class="page-bar"><div class="pb-left"><span class="pb-title">Doubts &amp; Support Desk</span></div></div>
       <div class="inner-tabs">
         <button class="i-tab active" id="dtDoubtsTab" onclick="switchSupportTab('doubts')">Academic Doubts</button>
         <button class="i-tab" id="dtTicketsTab" onclick="switchSupportTab('tickets')">Support Tickets</button>
@@ -875,22 +640,16 @@
       <div id="admTicketsPane" style="display:none;"></div>
     </section>
 
-    <!-- ============================================================
-         SECTION 5: FREE CONTENT & MODEL PAPERS HUB
-         ============================================================ -->
+    <!-- SECTION 5: FREE CONTENT & MODEL PAPERS HUB -->
     <section id="sec-freehub" style="display:none;">
       <div class="page-bar">
-        <div class="pb-left">
-          <span class="pb-title">Free Content &amp; Model Papers</span>
-        </div>
+        <div class="pb-left"><span class="pb-title">Free Content &amp; Model Papers</span></div>
         <button class="btn btn-primary btn-sm" onclick="openContentWizard(true)">+ Upload Free Item</button>
       </div>
       <div id="freeItemsList"></div>
     </section>
 
-    <!-- ============================================================
-         SECTION 6: COUPONS MANAGER
-         ============================================================ -->
+    <!-- SECTION 6: COUPONS MANAGER -->
     <section id="sec-coupons" style="display:none;">
       <div class="page-bar">
         <div class="pb-left"><span class="pb-title">Discount Coupons</span></div>
@@ -899,9 +658,7 @@
       <div id="couponsListBox"></div>
     </section>
 
-    <!-- ============================================================
-         SECTION 7: NOTICES, BANNERS & COMMENTS MODERATION
-         ============================================================ -->
+    <!-- SECTION 7: NOTICES, BANNERS & COMMENTS -->
     <section id="sec-notices" style="display:none;">
       <div class="page-bar">
         <div class="pb-left"><span class="pb-title">Notices, Banners &amp; Comments</span></div>
@@ -915,25 +672,15 @@
       <div id="admCommentsPane" style="display:none;"></div>
     </section>
 
-    <!-- ============================================================
-         SECTION 8: SECURITY, PASSWORD & AUDIT LOGS
-         ============================================================ -->
+    <!-- SECTION 8: SECURITY & AUDIT LOGS -->
     <section id="sec-security" style="display:none;">
-      <div class="page-bar">
-        <div class="pb-left"><span class="pb-title">Security &amp; Audit Logs</span></div>
-      </div>
+      <div class="page-bar"><div class="pb-left"><span class="pb-title">Security &amp; Audit Logs</span></div></div>
       <div class="panel">
         <h3 class="fh" style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:10px;">Change Admin PIN / Password</h3>
         <form onsubmit="updateAdminPassword(event)">
           <div class="grid-2">
-            <div class="field">
-              <label class="label">Current PIN / Password *</label>
-              <input class="input" id="oldAdmPwd" type="password" required />
-            </div>
-            <div class="field">
-              <label class="label">New PIN / Password (min 6) *</label>
-              <input class="input" id="newAdmPwd" type="password" minlength="6" required />
-            </div>
+            <div class="field"><label class="label">Current PIN / Password *</label><input class="input" id="oldAdmPwd" type="password" required /></div>
+            <div class="field"><label class="label">New PIN / Password (min 6) *</label><input class="input" id="newAdmPwd" type="password" minlength="6" required /></div>
           </div>
           <button class="btn btn-primary" type="submit">Update Admin Password</button>
         </form>
@@ -944,6 +691,27 @@
       </div>
     </section>
   </main>
+
+  <!-- ============================================================
+       LIVE INTERACTIVE STUDENT VIEW OVERLAY (ZERO STUDENT LOGIN REQUIRED!)
+       ============================================================ -->
+  <div class="full-overlay" id="studentViewOverlay" style="z-index:240;">
+    <div class="sv-banner-bar">
+      <span>Live Student View Preview (No Login Required)</span>
+      <button class="btn btn-sm" style="background:#FFFFFF;color:var(--navy);padding:5px 11px;" onclick="closeOverlay('studentViewOverlay')">Exit to Admin</button>
+    </div>
+    <div class="fo-head">
+      <div style="display:flex;align-items:center;gap:9px;">
+        <img class="pe-logo" src="https://lh3.googleusercontent.com/pw/AP1GczNjZIXoQzYIa0gdIVxRRN8MeFua_nRs9yyPZtEw1xmF-5OSq_-x8r9tt0KJ9creWG4Ue5G9OIrdp-nsaEocxqQvd1OlSa_NbPQRjvOJPM__i0s1xJcZv9slN4B4kP9sGPEnqTAAb_ChGJUitg3zhsQ=w613-h620-s-no-gm?authuser=0" alt="PE" />
+        <div>
+          <div class="fh" style="font-size:14.5px;font-weight:800;">Parinaam Education</div>
+          <div style="font-size:9px;color:#93C5FD;letter-spacing:0.18em;text-transform:uppercase;">Student App Preview</div>
+        </div>
+      </div>
+      <select class="select" id="svBatchSelect" style="width:auto;max-width:190px;padding:6px 9px;font-size:12px;font-weight:700;" onchange="svSelectBatch(this.value)"></select>
+    </div>
+    <div class="fo-body" id="studentViewBody"></div>
+  </div>
 
   <!-- ============================================================
        PERSISTENT ADMIN NAVIGATION DRAWER (≡)
@@ -996,10 +764,10 @@
         <span>Security &amp; Audit</span>
       </button>
       <hr style="border:none;border-top:1px solid var(--border);margin:6px 0;" />
-      <a href="./study.html" target="_blank" class="d-item">
+      <button class="d-item" style="color:var(--indigo);" onclick="toggleDrawer(false); openStudentViewOverlay();">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span>Preview Student App</span>
-      </a>
+        <span>Live Student View</span>
+      </button>
       <button class="d-item" style="color:var(--red);" onclick="adminLogout()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 17v-3H9v-4h7V7l5 5-5 5M14 2a2 2 0 0 1 2 2v2h-2V4H5v16h9v-2h2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9z"/></svg>
         <span>Logout</span>
@@ -1007,9 +775,7 @@
     </div>
   </aside>
 
-  <!-- ============================================================
-       FULL-SCREEN OVERLAY: STUDENT ACTION PANEL (Tap any student)
-       ============================================================ -->
+  <!-- STUDENT ACTION OVERLAY -->
   <div class="full-overlay" id="studentOverlay">
     <div class="fo-head">
       <div style="display:flex;align-items:center;gap:10px;min-width:0;">
@@ -1028,9 +794,7 @@
     <div class="fo-body" id="studentOverlayBody"></div>
   </div>
 
-  <!-- ============================================================
-       FULL-SCREEN OVERLAY: QUIZ WORKSPACE & SMART BULK PASTE PARSER
-       ============================================================ -->
+  <!-- QUIZ WORKSPACE & BULK PASTE OVERLAY -->
   <div class="full-overlay" id="quizOverlay">
     <div class="fo-head">
       <div style="display:flex;align-items:center;gap:10px;min-width:0;">
@@ -1052,25 +816,16 @@
         <button class="i-tab" id="qtInfo" onclick="switchQuizTab('info')">Quiz Syllabus &amp; Info</button>
       </div>
 
-      <!-- TAB 1: SMART BULK PASTE -->
       <div id="qoPaneBulk">
         <div class="panel">
           <div class="fh" style="font-size:14.5px;font-weight:800;color:var(--navy);margin-bottom:4px;">Paste Complete Question Paper + Answer Key</div>
           <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-            Put a blank line between questions, and after the last question leave one blank line and paste correct options (`A`, `B`, `C`, `D`) one per line in serial order.
+            Put a blank line between questions. After the last question, leave one blank line and paste correct options (`A`, `B`, `C`, `D`) one per line in serial order.
           </p>
-
           <div class="grid-2" style="margin-bottom:10px;">
-            <div>
-              <label class="label">Positive Marks (+ per Q)</label>
-              <input class="input" id="bulkPosMarks" type="number" step="0.5" value="4" />
-            </div>
-            <div>
-              <label class="label">Negative Marks (- per wrong)</label>
-              <input class="input" id="bulkNegMarks" type="number" step="0.25" value="1" />
-            </div>
+            <div><label class="label">Positive Marks (+ per Q)</label><input class="input" id="bulkPosMarks" type="number" step="0.5" value="4" /></div>
+            <div><label class="label">Negative Marks (- per wrong)</label><input class="input" id="bulkNegMarks" type="number" step="0.25" value="1" /></div>
           </div>
-
           <div class="field">
             <label class="label">Paste Questions &amp; Answer Key Here *</label>
             <textarea class="textarea" id="bulkRawText" rows="11" placeholder="1. Who is the king?
@@ -1088,14 +843,12 @@ D)Vishnu
 D
 D"></textarea>
           </div>
-
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-dark" onclick="parseBulkPreview()">1. Auto-Parse &amp; Preview</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="fillBulkExample()">Insert Example</button>
           </div>
         </div>
 
-        <!-- Parsed Preview Area -->
         <div id="bulkPreviewWrap" style="display:none;">
           <div class="panel">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
@@ -1103,26 +856,19 @@ D"></textarea>
                 <div class="fh" style="font-size:15px;font-weight:800;color:var(--navy);" id="bulkPreviewTitle">Preview</div>
                 <div style="font-size:12px;color:var(--muted);" id="bulkPreviewStatus"></div>
               </div>
-              <button type="button" class="btn btn-green" id="publishBulkBtn" onclick="publishParsedQuestions()">2. Save &amp; Publish All</button>
+              <button type="button" class="btn btn-green" onclick="publishParsedQuestions()">2. Save &amp; Publish All</button>
             </div>
             <div id="bulkPreviewCards"></div>
           </div>
         </div>
       </div>
 
-      <!-- TAB 2: EXISTING QUESTIONS -->
       <div id="qoPaneExisting" style="display:none;"></div>
-
-      <!-- TAB 3: QUIZ DETAILS & SYLLABUS -->
       <div id="qoPaneInfo" style="display:none;"></div>
     </div>
   </div>
 
-  <!-- ============================================================
-       BOTTOM SHEETS: NEW BATCH | ADD SUBJECT | ADD CHAPTER | CONTENT WIZARD | NEW QUIZ | COUPON | NOTICE | BATCH BLOCK | ADD STUDENT
-       ============================================================ -->
-
-  <!-- 1. Create New Batch Sheet (Zero separate Course step!) -->
+  <!-- BOTTOM SHEETS -->
   <div class="sheet-mask" id="createBatchSheet" onclick="if(event.target===this)closeSheet('createBatchSheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1131,51 +877,23 @@ D"></textarea>
         <button class="x-btn" onclick="closeSheet('createBatchSheet')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <form onsubmit="submitNewBatch(event)">
-        <div class="field">
-          <label class="label">Batch Name *</label>
-          <input class="input" id="nbName" placeholder="e.g., Mission Boards Science 2027" required />
-        </div>
+        <div class="field"><label class="label">Batch Name *</label><input class="input" id="nbName" placeholder="e.g., Mission Boards Science 2027" required /></div>
         <div class="grid-2">
-          <div class="field">
-            <label class="label">Class / Exam *</label>
-            <input class="input" id="nbClass" placeholder="e.g., Class 12 PCM" required />
-          </div>
-          <div class="field">
-            <label class="label">Batch Type *</label>
-            <select class="select" id="nbType" onchange="toggleNewBatchPrice()">
-              <option value="free">Free Batch (₹0)</option>
-              <option value="paid">Paid Batch</option>
-            </select>
-          </div>
+          <div class="field"><label class="label">Class / Exam *</label><input class="input" id="nbClass" placeholder="e.g., Class 12 PCM" required /></div>
+          <div class="field"><label class="label">Batch Type *</label><select class="select" id="nbType" onchange="toggleNewBatchPrice()"><option value="free">Free Batch (₹0)</option><option value="paid">Paid Batch</option></select></div>
         </div>
         <div class="grid-2" id="nbPriceRow" style="display:none;">
-          <div class="field">
-            <label class="label">MRP (₹)</label>
-            <input class="input" id="nbMrp" type="number" value="999" />
-          </div>
-          <div class="field">
-            <label class="label">Selling Price (₹) *</label>
-            <input class="input" id="nbPrice" type="number" value="499" />
-          </div>
+          <div class="field"><label class="label">MRP (₹)</label><input class="input" id="nbMrp" type="number" value="999" /></div>
+          <div class="field"><label class="label">Selling Price (₹) *</label><input class="input" id="nbPrice" type="number" value="499" /></div>
         </div>
-        <div class="field">
-          <label class="label">Batch Description &amp; What Students Get</label>
-          <textarea class="textarea" id="nbDesc" rows="2" placeholder="Chapter-wise PDF & HTML Notes, Model Papers, Weekly Tests..."></textarea>
-        </div>
-        <div class="field">
-          <label class="label">Select Subjects Included in Batch</label>
-          <div class="sub-check-grid" id="nbSubjectChecks"></div>
-        </div>
-        <div class="field">
-          <label class="label">Batch Cover Banner Image (Optional)</label>
-          <input class="input" id="nbCoverFile" type="file" accept="image/*" />
-        </div>
+        <div class="field"><label class="label">Batch Description &amp; What Students Get</label><textarea class="textarea" id="nbDesc" rows="2" placeholder="Chapter-wise PDF & HTML Notes, Model Papers, Weekly Tests..."></textarea></div>
+        <div class="field"><label class="label">Select Subjects Included in Batch</label><div class="sub-check-grid" id="nbSubjectChecks"></div></div>
+        <div class="field"><label class="label">Batch Cover Banner Image (Optional)</label><input class="input" id="nbCoverFile" type="file" accept="image/*" /></div>
         <button class="btn btn-primary btn-full" style="padding:11px;" type="submit">Create &amp; Publish Batch</button>
       </form>
     </div>
   </div>
 
-  <!-- 2. Add Subject to Current Batch Sheet -->
   <div class="sheet-mask" id="addSubjectSheet" onclick="if(event.target===this)closeSheet('addSubjectSheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1184,21 +902,14 @@ D"></textarea>
         <button class="x-btn" onclick="closeSheet('addSubjectSheet')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <form onsubmit="submitAddSubjectToBatch(event)">
-        <div class="field">
-          <label class="label">Choose Existing Subject</label>
-          <select class="select" id="asMasterSelect"></select>
-        </div>
-        <div style="text-align:center;font-size:11px;font-weight:700;color:var(--muted);margin:8px 0;">— OR CREATE A BRAND NEW SUBJECT —</div>
-        <div class="field">
-          <label class="label">New Subject Name (Optional)</label>
-          <input class="input" id="asCustomName" placeholder="e.g., Computer Science / Hindi Grammar" />
-        </div>
+        <div class="field"><label class="label">Choose Existing Subject</label><select class="select" id="asMasterSelect"></select></div>
+        <div style="text-align:center;font-size:11px;font-weight:700;color:var(--muted);margin:8px 0;">— OR CREATE A NEW SUBJECT —</div>
+        <div class="field"><label class="label">New Subject Name (Optional)</label><input class="input" id="asCustomName" placeholder="e.g., Computer Science / Hindi" /></div>
         <button class="btn btn-primary btn-full" style="padding:10px;" type="submit">Add Subject Now</button>
       </form>
     </div>
   </div>
 
-  <!-- 3. Add Chapter to Current Subject Sheet -->
   <div class="sheet-mask" id="addChapterSheet" onclick="if(event.target===this)closeSheet('addChapterSheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1208,25 +919,15 @@ D"></textarea>
       </div>
       <form onsubmit="submitAddChapter(event)">
         <div class="grid-2">
-          <div class="field">
-            <label class="label">Chapter Code</label>
-            <input class="input" id="acCode" placeholder="CH - 01" />
-          </div>
-          <div class="field">
-            <label class="label">Order</label>
-            <input class="input" id="acOrder" type="number" value="1" />
-          </div>
+          <div class="field"><label class="label">Chapter Code</label><input class="input" id="acCode" placeholder="CH - 01" /></div>
+          <div class="field"><label class="label">Order</label><input class="input" id="acOrder" type="number" value="1" /></div>
         </div>
-        <div class="field">
-          <label class="label">Chapter Name *</label>
-          <input class="input" id="acTitle" placeholder="e.g., Electric Charges and Fields" required />
-        </div>
+        <div class="field"><label class="label">Chapter Name *</label><input class="input" id="acTitle" placeholder="e.g., Electric Charges and Fields" required /></div>
         <button class="btn btn-primary btn-full" style="padding:10px;" type="submit">Publish Chapter</button>
       </form>
     </div>
   </div>
 
-  <!-- 4. Step-by-Step Add Content Wizard Sheet (PDF / HTML / Video / Free Model Paper) -->
   <div class="sheet-mask" id="contentWizardSheet" onclick="if(event.target===this)closeSheet('contentWizardSheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1234,58 +935,23 @@ D"></textarea>
         <h3 class="fh" id="cwTitle" style="font-size:16px;font-weight:800;color:var(--navy);">Upload Study Material</h3>
         <button class="x-btn" onclick="closeSheet('contentWizardSheet')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
-
-      <!-- Step 1: Choose Content Type -->
       <div id="cwStep1">
-        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Step 1 of 2 — Choose what you want to upload:</p>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Step 1 of 2 — Choose content type:</p>
         <div class="type-cards">
-          <div class="type-card selected" id="tcPdf" onclick="pickContentType('pdf')">
-            <div class="fh" style="font-size:14px;font-weight:800;">PDF Notes</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Notes / Model Paper / Syllabus</div>
-          </div>
-          <div class="type-card" id="tcHtml" onclick="pickContentType('html')">
-            <div class="fh" style="font-size:14px;font-weight:800;">HTML Note</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Interactive Web Notes</div>
-          </div>
-          <div class="type-card" id="tcVideo" onclick="pickContentType('video')">
-            <div class="fh" style="font-size:14px;font-weight:800;">Video Lecture</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Drive Video or MP4</div>
-          </div>
-          <div class="type-card" id="tcImg" onclick="pickContentType('image')">
-            <div class="fh" style="font-size:14px;font-weight:800;">Image / Chart</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Syllabus / Formula Sheet</div>
-          </div>
+          <div class="type-card selected" id="tcPdf" onclick="pickContentType('pdf')"><div class="fh" style="font-size:14px;font-weight:800;">PDF Notes</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">Notes / Model Paper / Syllabus</div></div>
+          <div class="type-card" id="tcHtml" onclick="pickContentType('html')"><div class="fh" style="font-size:14px;font-weight:800;">HTML Note</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">Interactive Web Notes</div></div>
+          <div class="type-card" id="tcVideo" onclick="pickContentType('video')"><div class="fh" style="font-size:14px;font-weight:800;">Video Lecture</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">Drive Video or MP4</div></div>
+          <div class="type-card" id="tcImg" onclick="pickContentType('image')"><div class="fh" style="font-size:14px;font-weight:800;">Image / Chart</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">Syllabus / Formula Sheet</div></div>
         </div>
         <button type="button" class="btn btn-primary btn-full" style="padding:11px;" onclick="goContentStep2()">Next &rarr;</button>
       </div>
-
-      <!-- Step 2: Details & Upload -->
       <form id="cwStep2" style="display:none;" onsubmit="submitContentWizard(event)">
         <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Step 2 of 2 — Add Title &amp; File / Code:</p>
-        <div class="field">
-          <label class="label">Title *</label>
-          <input class="input" id="cwName" placeholder="e.g., Chapter 1 Handwritten Notes" required />
-        </div>
-        <div class="field">
-          <label class="label">Short Description (Optional)</label>
-          <input class="input" id="cwDesc" placeholder="e.g., Important derivations & numericals" />
-        </div>
-        <div class="field" id="cwVisRow">
-          <label class="label">Access Level</label>
-          <select class="select" id="cwVisibility">
-            <option value="batch_enrolled">Enrolled Batch Students Only</option>
-            <option value="public_preview">Free Public Preview (Visible in Free Content)</option>
-          </select>
-        </div>
-        <div class="field" id="cwFileBox">
-          <label class="label">Upload File (max 8.5 MB) OR Paste Google Drive File ID</label>
-          <input class="input" id="cwFile" type="file" style="margin-bottom:6px;" />
-          <input class="input" id="cwDriveId" placeholder="Optional: Existing Google Drive File ID" />
-        </div>
-        <div class="field" id="cwHtmlBox" style="display:none;">
-          <label class="label">HTML Source Code *</label>
-          <textarea class="textarea" id="cwHtmlSrc" rows="6" placeholder="Paste full HTML notes code here..."></textarea>
-        </div>
+        <div class="field"><label class="label">Title *</label><input class="input" id="cwName" placeholder="e.g., Chapter 1 Handwritten Notes" required /></div>
+        <div class="field"><label class="label">Short Description (Optional)</label><input class="input" id="cwDesc" placeholder="e.g., Important derivations & numericals" /></div>
+        <div class="field" id="cwVisRow"><label class="label">Access Level</label><select class="select" id="cwVisibility"><option value="batch_enrolled">Enrolled Batch Students Only</option><option value="public_preview">Free Public Preview (Visible in Free Content)</option></select></div>
+        <div class="field" id="cwFileBox"><label class="label">Upload File (max 8.5 MB) OR Paste Google Drive File ID</label><input class="input" id="cwFile" type="file" style="margin-bottom:6px;" /><input class="input" id="cwDriveId" placeholder="Optional: Existing Google Drive File ID" /></div>
+        <div class="field" id="cwHtmlBox" style="display:none;"><label class="label">HTML Source Code *</label><textarea class="textarea" id="cwHtmlSrc" rows="6" placeholder="Paste full HTML notes code here..."></textarea></div>
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn btn-outline" style="flex:1;" onclick="backContentStep1()">&larr; Back</button>
           <button type="submit" class="btn btn-primary" style="flex:1.6;">Upload &amp; Publish</button>
@@ -1294,7 +960,6 @@ D"></textarea>
     </div>
   </div>
 
-  <!-- 5. Create New Quiz Sheet (Includes Syllabus Field!) -->
   <div class="sheet-mask" id="createQuizSheet" onclick="if(event.target===this)closeSheet('createQuizSheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1303,42 +968,20 @@ D"></textarea>
         <button class="x-btn" onclick="closeSheet('createQuizSheet')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <form onsubmit="submitNewQuiz(event)">
-        <div class="field">
-          <label class="label">Test / Quiz Title *</label>
-          <input class="input" id="nqTitle" placeholder="e.g., Physics Ch-1 Full Test" required />
-        </div>
-        <div class="field">
-          <label class="label">Assign to Batch (Leave blank for Open Free Test)</label>
-          <select class="select" id="nqBatch"></select>
-        </div>
+        <div class="field"><label class="label">Test / Quiz Title *</label><input class="input" id="nqTitle" placeholder="e.g., Physics Ch-1 Full Test" required /></div>
+        <div class="field"><label class="label">Assign to Batch (Leave blank for Open Free Test)</label><select class="select" id="nqBatch"></select></div>
         <div class="grid-3">
-          <div class="field">
-            <label class="label">Minutes *</label>
-            <input class="input" id="nqMins" type="number" value="30" required />
-          </div>
-          <div class="field">
-            <label class="label">Total Marks *</label>
-            <input class="input" id="nqTotal" type="number" value="40" required />
-          </div>
-          <div class="field">
-            <label class="label">Pass Marks</label>
-            <input class="input" id="nqPass" type="number" value="14" />
-          </div>
+          <div class="field"><label class="label">Minutes *</label><input class="input" id="nqMins" type="number" value="30" required /></div>
+          <div class="field"><label class="label">Total Marks *</label><input class="input" id="nqTotal" type="number" value="40" required /></div>
+          <div class="field"><label class="label">Pass Marks</label><input class="input" id="nqPass" type="number" value="14" /></div>
         </div>
-        <div class="field">
-          <label class="label">Attempt Limit (0 = Unlimited)</label>
-          <input class="input" id="nqLimit" type="number" value="3" />
-        </div>
-        <div class="field">
-          <label class="label">Test Syllabus &amp; Instructions *</label>
-          <textarea class="textarea" id="nqSyllabus" rows="3" placeholder="Write chapters included in this test & marking scheme..." required></textarea>
-        </div>
+        <div class="field"><label class="label">Attempt Limit (0 = Unlimited)</label><input class="input" id="nqLimit" type="number" value="3" /></div>
+        <div class="field"><label class="label">Test Syllabus &amp; Instructions *</label><textarea class="textarea" id="nqSyllabus" rows="3" placeholder="Chapters included & marking instructions..." required></textarea></div>
         <button class="btn btn-primary btn-full" style="padding:11px;" type="submit">Create Quiz &amp; Add Questions &rarr;</button>
       </form>
     </div>
   </div>
 
-  <!-- 6. Add Student to Specific Batch Search Sheet -->
   <div class="sheet-mask" id="addBatchStuSheet" onclick="if(event.target===this)closeSheet('addBatchStuSheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1351,7 +994,6 @@ D"></textarea>
     </div>
   </div>
 
-  <!-- 7. Batch-Specific Block Duration Sheet -->
   <div class="sheet-mask" id="batchBlockSheet" onclick="if(event.target===this)closeSheet('batchBlockSheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1375,7 +1017,6 @@ D"></textarea>
     </div>
   </div>
 
-  <!-- 8. Create Coupon Sheet -->
   <div class="sheet-mask" id="createCouponSheet" onclick="if(event.target===this)closeSheet('createCouponSheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1384,26 +1025,16 @@ D"></textarea>
         <button class="x-btn" onclick="closeSheet('createCouponSheet')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <form onsubmit="submitNewCoupon(event)">
-        <div class="field">
-          <label class="label">Coupon Code *</label>
-          <input class="input" id="cpCode" placeholder="e.g., PARINAAM100" style="text-transform:uppercase;" required />
-        </div>
+        <div class="field"><label class="label">Coupon Code *</label><input class="input" id="cpCode" placeholder="e.g., PARINAAM100" style="text-transform:uppercase;" required /></div>
         <div class="grid-2">
-          <div class="field">
-            <label class="label">Discount Amount (₹) *</label>
-            <input class="input" id="cpDiscount" type="number" min="1" placeholder="100" required />
-          </div>
-          <div class="field">
-            <label class="label">Max Uses (0 = Unlimited)</label>
-            <input class="input" id="cpMaxUses" type="number" min="0" value="0" required />
-          </div>
+          <div class="field"><label class="label">Discount Amount (₹) *</label><input class="input" id="cpDiscount" type="number" min="1" placeholder="100" required /></div>
+          <div class="field"><label class="label">Max Uses (0 = Unlimited)</label><input class="input" id="cpMaxUses" type="number" min="0" value="0" required /></div>
         </div>
         <button class="btn btn-primary btn-full" style="padding:11px;" type="submit">Create &amp; Activate Coupon</button>
       </form>
     </div>
   </div>
 
-  <!-- 9. Create Notice / Banner Sheet -->
   <div class="sheet-mask" id="createNoticeSheet" onclick="if(event.target===this)closeSheet('createNoticeSheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1413,39 +1044,18 @@ D"></textarea>
       </div>
       <form onsubmit="submitNewNotice(event)">
         <div class="grid-2">
-          <div class="field">
-            <label class="label">Type</label>
-            <select class="select" id="nnType">
-              <option value="notice">Text Notification</option>
-              <option value="banner">Image Banner</option>
-            </select>
-          </div>
-          <div class="field">
-            <label class="label">Show To</label>
-            <select class="select" id="nnTarget">
-              <option value="PUBLIC">Public + All Students</option>
-              <option value="ALL">Logged-in Students Only</option>
-            </select>
-          </div>
+          <div class="field"><label class="label">Type</label><select class="select" id="nnType"><option value="notice">Text Notification</option><option value="banner">Image Banner</option></select></div>
+          <div class="field"><label class="label">Show To</label><select class="select" id="nnTarget"><option value="PUBLIC">Public + All Students</option><option value="ALL">Logged-in Students Only</option></select></div>
         </div>
-        <div class="field">
-          <label class="label">Headline *</label>
-          <input class="input" id="nnTitle" placeholder="e.g., Sunday Mega Mock Test Live" required />
-        </div>
-        <div class="field">
-          <label class="label">Message *</label>
-          <textarea class="textarea" id="nnMsg" rows="3" required></textarea>
-        </div>
-        <div class="field">
-          <label class="label">Banner Image (Optional)</label>
-          <input class="input" id="nnFile" type="file" accept="image/*" />
-        </div>
+        <div class="field"><label class="label">Headline *</label><input class="input" id="nnTitle" placeholder="e.g., Sunday Mega Mock Test Live" required /></div>
+        <div class="field"><label class="label">Message *</label><textarea class="textarea" id="nnMsg" rows="3" required></textarea></div>
+        <div class="field"><label class="label">Banner Image (Optional)</label><input class="input" id="nnFile" type="file" accept="image/*" /></div>
         <button class="btn btn-primary btn-full" style="padding:11px;" type="submit">Publish Now</button>
       </form>
     </div>
   </div>
 
-  <!-- Fixed 4-Tab Mobile Bottom Bar (Visible when logged in) -->
+  <!-- Fixed 4-Tab Mobile Bottom Bar -->
   <nav class="bottom-nav" id="adminBottomNav" style="display:none;">
     <button class="b-tab active" id="bt-batches" onclick="openSection('batches')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm6 2.5v5l4.5-2.5L10 8.5z"/></svg>
@@ -1471,7 +1081,8 @@ D"></textarea>
     const CONFIG = {
       API_URL: 'https://script.google.com/macros/s/AKfycbyS5CQL-zaJ7boEEG1lKyWjbdKrkt3Ac9LZANs1qY_EV-Otp5d_az57vz-JWORKuso/exec',
       SITE_ORIGIN: 'https://edu.vishalsurya.com',
-      SNAP_KEY: 'pe_admin_snap_v2'
+      BANNER_URL: 'https://lh3.googleusercontent.com/pw/AP1GczPzId8e81FmMZdgU6cWvuFKTrujA4xBDjVoy6ojTGdz6g26WMrfAdCSc-cBpfXTVGP7JqJindJm1G5aZXwIU20VS2_QZyfVitzMuqxJ3RxQTuBavLAxZeJ6bXUHfhlJVSSmuhpxAOmzQKYQrIeTnUg=w613-h76-s-no-gm?authuser=0',
+      SNAP_KEY: 'pe_admin_snap_v3'
     };
 
     const adm = {
@@ -1486,6 +1097,7 @@ D"></textarea>
       batchSubjects: [],
       chapters: [],
       contentMaster: [],
+      publicPreviews: [],
       quizzes: [],
       quizQuestions: [],
       questions: [],
@@ -1494,9 +1106,6 @@ D"></textarea>
       doubts: [],
       tickets: [],
       banners: [],
-      discussions: [],
-      auditLogs: [],
-      // Current drill-down state
       curSection: 'batches',
       curBatchId: '',
       curCourseSubjectId: '',
@@ -1507,19 +1116,26 @@ D"></textarea>
       wizardType: 'pdf',
       wizardFreeMode: false,
       parsedBulk: [],
-      pendingBlockCtx: null // { studentId, userId, batchId, studentName, batchName }
+      pendingBlockCtx: null,
+      chapterLiveCache: {},
+      // Live Student Preview state
+      svBatchId: '',
+      svView: 'home',
+      svSubId: '',
+      svChId: '',
+      svViewerItem: null
     };
 
     function lsGet(k, def = '') { try { return localStorage.getItem(k) || def; } catch (e) { return def; } }
     function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
     function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
+    function asArr(v) { return Array.isArray(v) ? v : (v && Array.isArray(v.rows) ? v.rows : []); }
     function setTopSync(on) { document.getElementById('topProgress').classList.toggle('active', !!on); }
-    function setLock(on, txt = 'Saving changes...') {
+    function setLock(on, txt = 'Please wait...') {
       document.getElementById('loaderLabel').textContent = txt;
       document.getElementById('lockLoader').classList.toggle('active', !!on);
     }
-
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -1527,7 +1143,6 @@ D"></textarea>
       clearTimeout(window._tT);
       window._tT = setTimeout(() => { t.style.display = 'none'; }, 2800);
     }
-
     function esc(s) {
       return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -1563,6 +1178,15 @@ D"></textarea>
       return json.data;
     }
 
+    /* Bulletproof individual call — a restricted table will NEVER break the dashboard! */
+    async function safeApi(action, data = {}, fallback = []) {
+      try {
+        return await apiCall(action, data);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
     /* ============================================================
        AUTHENTICATION
        ============================================================ */
@@ -1594,9 +1218,7 @@ D"></textarea>
         errBox.textContent = err.message;
         errBox.style.display = 'block';
         await loadChallenge();
-      } finally {
-        setLock(false);
-      }
+      } finally { setLock(false); }
     }
 
     async function adminLogout() {
@@ -1608,7 +1230,7 @@ D"></textarea>
     }
 
     /* ============================================================
-       NAVIGATION & SECTION SWITCHING
+       SECTION NAVIGATION
        ============================================================ */
     function openSection(name) {
       adm.curSection = name;
@@ -1617,13 +1239,10 @@ D"></textarea>
         const el = document.getElementById('sec-' + s);
         if (el) el.style.display = (s === name) ? 'block' : 'none';
       });
-
       document.getElementById('kpiStrip').style.display = (name === 'batches') ? 'grid' : 'none';
 
-      // Highlight Drawer & Bottom Bar
       document.querySelectorAll('.drawer-list .d-item').forEach(el => el.classList.remove('active'));
-      const navEl = document.getElementById('nav-' + name);
-      if (navEl) navEl.classList.add('active');
+      document.getElementById('nav-' + name)?.classList.add('active');
 
       document.querySelectorAll('#adminBottomNav .b-tab').forEach(el => el.classList.remove('active'));
       const bMap = { batches: 'bt-batches', 'batch-detail': 'bt-batches', 'subject-chapters': 'bt-batches', 'chapter-content': 'bt-batches', students: 'bt-students', quizzes: 'bt-quizzes', doubts: 'bt-doubts' };
@@ -1637,21 +1256,21 @@ D"></textarea>
       if (name === 'coupons') renderCouponsList();
       if (name === 'notices') renderNoticesAndComments();
       if (name === 'security') loadAuditLogs();
-
       window.scrollTo(0, 0);
     }
 
     /* ============================================================
-       FAST DATA SYNC & SNAPSHOT CACHE
+       FAULT-TOLERANT DATA SYNC (NEVER FAILS ON RESTRICTED TABLES)
        ============================================================ */
     function saveSnap() {
       try {
         lsSet(CONFIG.SNAP_KEY, JSON.stringify({
           students: adm.students, courses: adm.courses, batches: adm.batches,
           subjects: adm.subjects, courseSubjects: adm.courseSubjects, batchSubjects: adm.batchSubjects,
-          chapters: adm.chapters, contentMaster: adm.contentMaster, quizzes: adm.quizzes,
-          quizQuestions: adm.quizQuestions, questions: adm.questions, questionOptions: adm.questionOptions,
-          syllabus: adm.syllabus, doubts: adm.doubts, tickets: adm.tickets, banners: adm.banners
+          chapters: adm.chapters, contentMaster: adm.contentMaster, publicPreviews: adm.publicPreviews,
+          quizzes: adm.quizzes, quizQuestions: adm.quizQuestions, questions: adm.questions,
+          questionOptions: adm.questionOptions, syllabus: adm.syllabus,
+          doubts: adm.doubts, tickets: adm.tickets, banners: adm.banners
         }));
       } catch (e) {}
     }
@@ -1664,9 +1283,9 @@ D"></textarea>
       } catch (e) { return false; }
     }
 
-    function refreshAllKpisAndActiveView() {
-      const pendingDoubts = (adm.doubts || []).filter(d => String(d.status).toLowerCase() !== 'answered').length;
-      const pendingTickets = (adm.tickets || []).filter(t => !['resolved', 'closed'].includes(String(t.status).toLowerCase())).length;
+    function refreshUI() {
+      const pendingDoubts = adm.doubts.filter(d => String(d.status).toLowerCase() !== 'answered').length;
+      const pendingTickets = adm.tickets.filter(t => !['resolved', 'closed'].includes(String(t.status).toLowerCase())).length;
 
       document.getElementById('kpiBatches').textContent = adm.batches.length;
       document.getElementById('kpiStudents').textContent = adm.students.length;
@@ -1690,45 +1309,51 @@ D"></textarea>
       else setTopSync(true);
 
       try {
-        const [students, courses, batches, subjects, cs, bs, chapters, cm, quizzes, qqs, qs, opts, syl, dt, banners] = await Promise.all([
-          apiCall('adminGetStudents'),
-          apiCall('adminGetTable', { table: 'Courses' }),
-          apiCall('adminGetTable', { table: 'Batches' }),
-          apiCall('adminGetTable', { table: 'Subjects_Master' }),
-          apiCall('adminGetTable', { table: 'Course_Subjects' }),
-          apiCall('adminGetTable', { table: 'Batch_Subjects' }),
-          apiCall('adminGetTable', { table: 'Chapters' }),
-          apiCall('adminGetTable', { table: 'Content_Master' }),
-          apiCall('adminGetTable', { table: 'Quiz_Master' }),
-          apiCall('adminGetTable', { table: 'Quiz_Questions' }),
-          apiCall('adminGetTable', { table: 'Questions' }),
-          apiCall('adminGetTable', { table: 'Question_Options' }),
-          apiCall('adminGetTable', { table: 'Syllabus' }),
-          apiCall('adminGetDoubtsAndTickets'),
-          apiCall('adminGetNoticesAndBanners')
+        const [
+          students, courses, batches, subjects, cs, chapters, quizzes, dt, banners, pub,
+          bs, cm, qqs, qs, opts, syl
+        ] = await Promise.all([
+          safeApi('adminGetStudents', {}, []),
+          safeApi('adminGetTable', { table: 'Courses' }, null),
+          safeApi('adminGetTable', { table: 'Batches' }, null),
+          safeApi('adminGetTable', { table: 'Subjects_Master' }, []),
+          safeApi('adminGetTable', { table: 'Course_Subjects' }, []),
+          safeApi('adminGetTable', { table: 'Chapters' }, []),
+          safeApi('adminGetTable', { table: 'Quiz_Master' }, []),
+          safeApi('adminGetDoubtsAndTickets', {}, { doubts: [], tickets: [] }),
+          safeApi('adminGetNoticesAndBanners', {}, []),
+          safeApi('getPublicHomeData', {}, { courses: [], batches: [], previews: [], syllabus: [], banners: [] }),
+          // Optional tables (never throw error if not in Code.gs allowlist)
+          safeApi('adminGetTable', { table: 'Batch_Subjects' }, null),
+          safeApi('adminGetTable', { table: 'Content_Master' }, null),
+          safeApi('adminGetTable', { table: 'Quiz_Questions' }, null),
+          safeApi('adminGetTable', { table: 'Questions' }, null),
+          safeApi('adminGetTable', { table: 'Question_Options' }, null),
+          safeApi('adminGetTable', { table: 'Syllabus' }, null)
         ]);
 
-        adm.students = students || [];
-        adm.courses = courses || [];
-        adm.batches = batches || [];
-        adm.subjects = subjects || [];
-        adm.courseSubjects = cs || [];
-        adm.batchSubjects = bs || [];
-        adm.chapters = chapters || [];
-        adm.contentMaster = cm || [];
-        adm.quizzes = quizzes || [];
-        adm.quizQuestions = qqs || [];
-        adm.questions = qs || [];
-        adm.questionOptions = opts || [];
-        adm.syllabus = syl || [];
-        adm.doubts = (dt && dt.doubts) || [];
-        adm.tickets = (dt && dt.tickets) || [];
-        adm.banners = banners || [];
+        adm.students = asArr(students);
+        adm.courses = courses !== null ? asArr(courses) : asArr(pub.courses);
+        adm.batches = batches !== null ? asArr(batches) : asArr(pub.batches);
+        adm.subjects = asArr(subjects);
+        adm.courseSubjects = asArr(cs);
+        adm.batchSubjects = bs !== null ? asArr(bs) : [];
+        adm.chapters = asArr(chapters);
+        adm.publicPreviews = asArr(pub.previews);
+        adm.contentMaster = cm !== null ? asArr(cm) : adm.publicPreviews;
+        adm.quizzes = asArr(quizzes);
+        adm.quizQuestions = qqs !== null ? asArr(qqs) : [];
+        adm.questions = qs !== null ? asArr(qs) : [];
+        adm.questionOptions = opts !== null ? asArr(opts) : [];
+        adm.syllabus = syl !== null ? asArr(syl) : asArr(pub.syllabus);
+        adm.doubts = asArr(dt && dt.doubts);
+        adm.tickets = asArr(dt && dt.tickets);
+        adm.banners = asArr(banners).length ? asArr(banners) : asArr(pub.banners);
 
         saveSnap();
-        refreshAllKpisAndActiveView();
+        refreshUI();
       } catch (e) {
-        showToast(e.message);
+        showToast('Sync warning: ' + e.message);
       } finally {
         setLock(false);
         setTopSync(false);
@@ -1736,7 +1361,7 @@ D"></textarea>
     }
 
     /* ============================================================
-       1. BATCHES LIST & DIRECT BATCH CREATION (No separate Course step!)
+       1. BATCHES & DIRECT CREATION
        ============================================================ */
     function getBatchStudentCount(batchId) {
       return adm.students.filter(s => (s.enrollments || []).some(e => e.batch_id === batchId && e.status === 'active')).length;
@@ -1755,7 +1380,7 @@ D"></textarea>
       if (!adm.batches.length) {
         grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;padding:28px;">
           <div class="fh" style="font-size:15px;font-weight:800;margin-bottom:4px;">No Batches Created Yet</div>
-          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Click "+ Add New Batch" above to create your first batch.</p>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Tap "+ Add New Batch" to create your first batch.</p>
           <button class="btn btn-primary btn-sm" onclick="openCreateBatchSheet()">+ Add New Batch</button>
         </div>`;
         return;
@@ -1766,7 +1391,6 @@ D"></textarea>
         const isFree = String(b.batch_type).toLowerCase() === 'free' || Number(b.price || 0) === 0;
         const stuCnt = getBatchStudentCount(b.batch_id);
         const subCnt = getBatchCourseSubjects(b).length;
-
         return `
           <div class="b-card">
             <div class="b-top ${isFree ? 'is-free' : ''}" onclick="openBatchWorkspace('${escAttr(b.batch_id)}')">
@@ -1778,7 +1402,7 @@ D"></textarea>
               <div style="font-size:11.5px;color:#CBD5E1;margin-top:2px;">${esc(crs.course_title || 'Parinaam Batch')} • ${subCnt} Subjects</div>
             </div>
             <div class="b-body">
-              <div style="font-size:12px;color:var(--muted);">${esc(crs.description || 'Tap Open to add subjects, chapters, notes & manage students.')}</div>
+              <div style="font-size:12px;color:var(--muted);">${esc(crs.description || 'Tap Open to manage subjects, chapters, content & students.')}</div>
               <div class="b-foot">
                 <button class="btn btn-outline btn-sm" onclick="copyShareLink('${escAttr(b.batch_id)}')">Share Link</button>
                 <button class="btn btn-primary btn-sm" onclick="openBatchWorkspace('${escAttr(b.batch_id)}')">Open Batch &rarr;</button>
@@ -1795,20 +1419,16 @@ D"></textarea>
       document.getElementById('nbDesc').value = '';
       document.getElementById('nbCoverFile').value = '';
       toggleNewBatchPrice();
-
-      const box = document.getElementById('nbSubjectChecks');
-      box.innerHTML = adm.subjects.map(s => `
+      document.getElementById('nbSubjectChecks').innerHTML = adm.subjects.map(s => `
         <label class="sub-check-pill" onclick="this.classList.toggle('checked')">
           <input type="checkbox" value="${escAttr(s.subject_id)}" style="display:none;" />
           <span>${esc(s.subject_name)}</span>
         </label>`).join('');
-
       openSheet('createBatchSheet');
     }
 
     function toggleNewBatchPrice() {
-      const paid = document.getElementById('nbType').value === 'paid';
-      document.getElementById('nbPriceRow').style.display = paid ? 'grid' : 'none';
+      document.getElementById('nbPriceRow').style.display = document.getElementById('nbType').value === 'paid' ? 'grid' : 'none';
     }
 
     async function submitNewBatch(e) {
@@ -1820,7 +1440,6 @@ D"></textarea>
       const mrp = isFree ? 0 : Number(document.getElementById('nbMrp').value || 0);
       const price = isFree ? 0 : Number(document.getElementById('nbPrice').value || 0);
       const desc = document.getElementById('nbDesc').value.trim();
-
       const selectedSubIds = Array.from(document.querySelectorAll('#nbSubjectChecks .sub-check-pill.checked input')).map(i => i.value);
 
       setLock(true, 'Creating Batch...');
@@ -1831,75 +1450,56 @@ D"></textarea>
           setLock(true, 'Uploading cover banner...');
           const b64 = await fileToBase64(coverInput.files[0]);
           const up = await apiCall('uploadFileToDrive', {
-            fileName: coverInput.files[0].name,
-            mimeType: coverInput.files[0].type || 'image/jpeg',
-            base64Data: b64,
-            folderCategory: 'banner'
+            fileName: coverInput.files[0].name, mimeType: coverInput.files[0].type || 'image/jpeg', base64Data: b64, folderCategory: 'banner'
           });
           thumbId = up.drive_file_id;
         }
 
-        // Behind-the-scenes automatic Course record so Admin never sees a Course step!
         const crsRes = await apiCall('adminUpsert', {
           table: 'Courses',
           record: {
             course_title: clsLabel || name,
             course_code: name.slice(0, 6).toUpperCase().replace(/\s+/g, ''),
-            course_type: 'academic',
-            description: desc,
-            language: 'English / Hindi',
-            is_free: isFree,
-            list_price: mrp,
-            thumbnail_drive_file_id: thumbId,
-            status: 'published'
+            course_type: 'academic', description: desc, language: 'English / Hindi',
+            is_free: isFree, list_price: mrp, thumbnail_drive_file_id: thumbId, status: 'published'
           }
         });
 
         const batRes = await apiCall('adminUpsert', {
           table: 'Batches',
           record: {
-            course_id: crsRes.id,
-            batch_name: name,
-            batch_type: bType,
-            delivery_mode: 'online',
-            price: price,
-            currency: 'INR',
-            status: 'open'
+            course_id: crsRes.id, batch_name: name, batch_type: bType,
+            delivery_mode: 'online', price: price, currency: 'INR', status: 'open'
           }
         });
 
-        // Auto-link all selected subjects into Course_Subjects & Batch_Subjects
         for (let i = 0; i < selectedSubIds.length; i++) {
           setLock(true, `Linking subject ${i + 1} of ${selectedSubIds.length}...`);
           const csRes = await apiCall('adminUpsert', {
             table: 'Course_Subjects',
             record: { course_id: crsRes.id, subject_id: selectedSubIds[i], display_order: i + 1, is_required: true, status: 'active' }
           });
-          await apiCall('adminUpsert', {
+          await safeApi('adminUpsert', {
             table: 'Batch_Subjects',
             record: { batch_id: batRes.id, course_subject_id: csRes.id, display_order: i + 1, status: 'active' }
-          });
+          }, null);
         }
 
         closeSheet('createBatchSheet');
         showToast('Batch created & published!');
         await syncAll(false);
         openBatchWorkspace(batRes.id);
-      } catch (err) {
-        showToast(err.message);
-      } finally {
-        setLock(false);
-      }
+      } catch (err) { showToast(err.message); }
+      finally { setLock(false); }
     }
 
     /* ============================================================
-       1B. INSIDE A BATCH: SUBJECTS -> CHAPTERS -> CONTENT | BATCH STUDENTS | SYLLABUS
+       1B. INSIDE A BATCH
        ============================================================ */
     function openBatchWorkspace(batchId, keepTab = false) {
       const b = adm.batches.find(x => x.batch_id === batchId);
       if (!b) return;
       adm.curBatchId = batchId;
-
       document.getElementById('bdTitle').textContent = b.batch_name;
       const isFree = String(b.batch_type).toLowerCase() === 'free' || Number(b.price || 0) === 0;
       document.getElementById('bdSub').textContent = `${isFree ? 'Free ₹0' : 'Paid ₹' + b.price} • ${getBatchStudentCount(b.batch_id)} Students`;
@@ -1917,7 +1517,6 @@ D"></textarea>
       document.getElementById('btSubjects').classList.toggle('active', tab === 'subjects');
       document.getElementById('btStudents').classList.toggle('active', tab === 'students');
       document.getElementById('btSyllabus').classList.toggle('active', tab === 'syllabus');
-
       document.getElementById('bdPaneSubjects').style.display = tab === 'subjects' ? 'block' : 'none';
       document.getElementById('bdPaneStudents').style.display = tab === 'students' ? 'block' : 'none';
       document.getElementById('bdPaneSyllabus').style.display = tab === 'syllabus' ? 'block' : 'none';
@@ -1957,14 +1556,13 @@ D"></textarea>
       box.innerHTML = csList.map(cs => {
         const sub = adm.subjects.find(s => s.subject_id === cs.subject_id) || { subject_name: cs.subject_id };
         const chCount = adm.chapters.filter(c => c.course_subject_id === cs.course_subject_id).length;
-        const cntCount = adm.contentMaster.filter(c => c.course_subject_id === cs.course_subject_id).length;
         return `
           <div class="row-card" onclick="openSubjectChapters('${escAttr(cs.course_subject_id)}')">
             <div style="display:flex;align-items:center;gap:11px;min-width:0;">
               <div class="mono">${esc((sub.subject_code || sub.subject_name || 'SB').slice(0, 2))}</div>
               <div style="min-width:0;">
                 <div class="fh" style="font-size:14.5px;font-weight:800;color:var(--navy);">${esc(sub.subject_name)}</div>
-                <div style="font-size:11.5px;color:var(--muted);">${chCount} Chapters • ${cntCount} Uploaded Items</div>
+                <div style="font-size:11.5px;color:var(--muted);">${chCount} Chapters</div>
               </div>
             </div>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
@@ -1973,9 +1571,7 @@ D"></textarea>
     }
 
     function openAddSubjectSheet() {
-      document.getElementById('asMasterSelect').innerHTML = adm.subjects.map(s =>
-        `<option value="${escAttr(s.subject_id)}">${esc(s.subject_name)}</option>`
-      ).join('');
+      document.getElementById('asMasterSelect').innerHTML = adm.subjects.map(s => `<option value="${escAttr(s.subject_id)}">${esc(s.subject_name)}</option>`).join('');
       document.getElementById('asCustomName').value = '';
       openSheet('addSubjectSheet');
     }
@@ -2000,20 +1596,17 @@ D"></textarea>
           table: 'Course_Subjects',
           record: { course_id: b.course_id, subject_id: subjectId, display_order: adm.courseSubjects.length + 1, is_required: true, status: 'active' }
         });
-        await apiCall('adminUpsert', {
+        await safeApi('adminUpsert', {
           table: 'Batch_Subjects',
           record: { batch_id: b.batch_id, course_subject_id: csRes.id, display_order: adm.batchSubjects.length + 1, status: 'active' }
-        });
+        }, null);
 
         closeSheet('addSubjectSheet');
         showToast('Subject added to batch!');
         await syncAll(false);
         openBatchWorkspace(b.batch_id);
-      } catch (err) {
-        showToast(err.message);
-      } finally {
-        setLock(false);
-      }
+      } catch (err) { showToast(err.message); }
+      finally { setLock(false); }
     }
 
     /* ============================================================
@@ -2026,20 +1619,16 @@ D"></textarea>
       document.getElementById('scTitle').textContent = sub ? sub.subject_name : 'Chapters';
 
       const chs = adm.chapters.filter(c => c.course_subject_id === courseSubjectId);
-      const box = document.getElementById('subjectChaptersList');
-      box.innerHTML = chs.length
-        ? chs.map((ch, idx) => {
-            const cnt = adm.contentMaster.filter(c => c.chapter_id === ch.chapter_id).length;
-            return `
-              <div class="row-card" onclick="openChapterContent('${escAttr(ch.chapter_id)}')">
-                <div style="min-width:0;">
-                  <span class="badge b-indigo" style="margin-bottom:3px;">${esc(ch.chapter_code || ('CH - ' + String(idx + 1).padStart(2, '0')))}</span>
-                  <div class="fh" style="font-size:14.5px;font-weight:800;color:var(--navy);">${esc(ch.chapter_title)}</div>
-                  <div style="font-size:11.5px;color:var(--muted);">${cnt} Uploaded Items</div>
-                </div>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
-              </div>`;
-          }).join('')
+      document.getElementById('subjectChaptersList').innerHTML = chs.length
+        ? chs.map((ch, idx) => `
+            <div class="row-card" onclick="openChapterContent('${escAttr(ch.chapter_id)}')">
+              <div style="min-width:0;">
+                <span class="badge b-indigo" style="margin-bottom:3px;">${esc(ch.chapter_code || ('CH - ' + String(idx + 1).padStart(2, '0')))}</span>
+                <div class="fh" style="font-size:14.5px;font-weight:800;color:var(--navy);">${esc(ch.chapter_title)}</div>
+                <div style="font-size:11.5px;color:var(--muted);">Tap to view or upload content</div>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>`).join('')
         : `<div class="panel" style="text-align:center;padding:24px;">
             <div class="fh" style="font-size:14.5px;font-weight:800;margin-bottom:4px;">No Chapters Yet</div>
             <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Add Chapter 1 to start uploading notes & lectures.</p>
@@ -2080,14 +1669,34 @@ D"></textarea>
     }
 
     /* ============================================================
-       1D. CHAPTER CONTENT + STEP-BY-STEP UPLOAD WIZARD
+       1D. CHAPTER CONTENT + UPLOAD WIZARD
        ============================================================ */
-    function openChapterContent(chapterId) {
+    async function openChapterContent(chapterId) {
       adm.curChapterId = chapterId;
       const ch = adm.chapters.find(c => c.chapter_id === chapterId);
       document.getElementById('ccTitle').textContent = ch ? ch.chapter_title : 'Chapter Content';
+      openSection('chapter-content');
 
-      const items = adm.contentMaster.filter(c => c.chapter_id === chapterId);
+      let items = adm.contentMaster.filter(c => c.chapter_id === chapterId);
+      if (!items.length && adm.chapterLiveCache[chapterId]) {
+        items = adm.chapterLiveCache[chapterId];
+      }
+
+      renderChapterContentItems(items);
+
+      // Also fetch live from getChapterContent if Content_Master wasn't directly readable
+      if (adm.curBatchId) {
+        setTopSync(true);
+        const live = await safeApi('getChapterContent', { batch_id: adm.curBatchId, chapter_id: chapterId }, null);
+        setTopSync(false);
+        if (live && Array.isArray(live.content) && live.content.length) {
+          adm.chapterLiveCache[chapterId] = live.content;
+          if (adm.curChapterId === chapterId) renderChapterContentItems(live.content);
+        }
+      }
+    }
+
+    function renderChapterContentItems(items) {
       const box = document.getElementById('chapterContentList');
       box.innerHTML = items.length
         ? items.map(item => `
@@ -2104,11 +1713,9 @@ D"></textarea>
             </div>`).join('')
         : `<div class="panel" style="text-align:center;padding:24px;">
             <div class="fh" style="font-size:14.5px;font-weight:800;margin-bottom:4px;">No Content Uploaded Yet</div>
-            <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Upload PDF Notes, Interactive HTML Notes, or Video Lectures.</p>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Tap "+ Add Content" to upload PDF Notes, Interactive HTML Notes, or Videos.</p>
             <button class="btn btn-primary btn-sm" onclick="openContentWizard(false)">+ Add Content</button>
            </div>`;
-
-      openSection('chapter-content');
     }
 
     function openContentWizard(isFreeGlobal) {
@@ -2175,7 +1782,7 @@ D"></textarea>
             });
             driveId = up.drive_file_id;
           }
-          if (!driveId) throw new Error('Please upload a file or enter a Google Drive File ID.');
+          if (!driveId) throw new Error('Please upload a file or paste a Google Drive File ID.');
         }
 
         const batchObj = adm.batches.find(b => b.batch_id === adm.curBatchId);
@@ -2186,12 +1793,8 @@ D"></textarea>
             batch_id: adm.wizardFreeMode ? '' : adm.curBatchId,
             course_subject_id: adm.wizardFreeMode ? '' : adm.curCourseSubjectId,
             chapter_id: adm.wizardFreeMode ? '' : adm.curChapterId,
-            content_type: dbType,
-            title: title,
-            description: desc,
-            display_order: 1,
-            visibility: vis,
-            publish_status: 'published'
+            content_type: dbType, title: title, description: desc,
+            display_order: 1, visibility: vis, publish_status: 'published'
           }
         });
 
@@ -2201,6 +1804,12 @@ D"></textarea>
           await apiCall('adminUpsert', { table: 'Video_Library', record: { content_id: cmRes.id, drive_file_id: driveId, processing_status: 'ready', status: 'active' } });
         } else {
           await apiCall('adminUpsert', { table: 'HTML_Content', record: { content_id: cmRes.id, html_source: document.getElementById('cwHtmlSrc').value, version_number: 1, security_status: 'approved', preview_status: 'ready' } });
+        }
+
+        // Optimistically add into local chapter cache so it shows immediately
+        if (!adm.wizardFreeMode) {
+          const newItem = { content_id: cmRes.id, chapter_id: adm.curChapterId, content_type: dbType, title, description: desc, visibility: vis };
+          adm.chapterLiveCache[adm.curChapterId] = (adm.chapterLiveCache[adm.curChapterId] || []).concat([newItem]);
         }
 
         closeSheet('contentWizardSheet');
@@ -2214,7 +1823,7 @@ D"></textarea>
     }
 
     /* ============================================================
-       BATCH STUDENTS TAB & DETAILS/SYLLABUS TAB
+       BATCH STUDENTS & DETAILS / SYLLABUS
        ============================================================ */
     function renderBatchStudentsList() {
       const q = (document.getElementById('batchStudentSearch').value || '').trim().toLowerCase();
@@ -2226,23 +1835,20 @@ D"></textarea>
         return `${p.full_name} ${u.mobile_number} ${p.student_id}`.toLowerCase().includes(q);
       });
 
-      const box = document.getElementById('batchStudentsList');
-      if (!enrolled.length) {
-        box.innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);font-size:13px;">No students enrolled in this batch yet. Tap "+ Add Student" above to grant access.</div>`;
-        return;
-      }
-      box.innerHTML = enrolled.map(s => {
-        const p = s.profile || {}, u = s.user || {};
-        const blocked = u.account_status === 'suspended';
-        return `
-          <div class="row-card" onclick="openStudentOverlay('${escAttr(p.student_id)}')">
-            <div style="min-width:0;">
-              <div class="fh" style="font-size:14px;font-weight:800;color:var(--navy);">${esc(p.full_name)}</div>
-              <div style="font-size:12px;color:var(--muted);">${esc(u.mobile_number)} • ${esc(p.student_id)}</div>
-            </div>
-            <span class="badge ${blocked ? 'b-red' : 'b-green'}">${blocked ? 'Blocked' : 'Active'}</span>
-          </div>`;
-      }).join('');
+      document.getElementById('batchStudentsList').innerHTML = enrolled.length
+        ? enrolled.map(s => {
+            const p = s.profile || {}, u = s.user || {};
+            const blocked = u.account_status === 'suspended';
+            return `
+              <div class="row-card" onclick="openStudentOverlay('${escAttr(p.student_id)}')">
+                <div style="min-width:0;">
+                  <div class="fh" style="font-size:14px;font-weight:800;color:var(--navy);">${esc(p.full_name)}</div>
+                  <div style="font-size:12px;color:var(--muted);">${esc(u.mobile_number)} • ${esc(p.student_id)}</div>
+                </div>
+                <span class="badge ${blocked ? 'b-red' : 'b-green'}">${blocked ? 'Blocked' : 'Active'}</span>
+              </div>`;
+          }).join('')
+        : `<div class="panel" style="text-align:center;color:var(--muted);font-size:13px;">No students enrolled in this batch yet. Tap "+ Add Student" above.</div>`;
     }
 
     function openAddBatchStudentSheet() {
@@ -2256,7 +1862,7 @@ D"></textarea>
       const matches = adm.students.filter(s => {
         const p = s.profile || {}, u = s.user || {};
         return !q || `${p.full_name} ${u.mobile_number} ${p.student_id}`.toLowerCase().includes(q);
-      }).slice(0, 30);
+      }).slice(0, 35);
 
       document.getElementById('addStuResults').innerHTML = matches.map(s => {
         const p = s.profile || {}, u = s.user || {};
@@ -2267,9 +1873,7 @@ D"></textarea>
               <div class="fh" style="font-size:13.5px;font-weight:800;">${esc(p.full_name)}</div>
               <div style="font-size:11.5px;color:var(--muted);">${esc(u.mobile_number)}</div>
             </div>
-            ${already
-              ? `<span class="badge b-green">Enrolled</span>`
-              : `<button class="btn btn-primary btn-sm" onclick="quickGrantToCurrentBatch('${escAttr(p.student_id)}')">Add</button>`}
+            ${already ? `<span class="badge b-green">Enrolled</span>` : `<button class="btn btn-primary btn-sm" onclick="quickGrantToCurrentBatch('${escAttr(p.student_id)}')">Add</button>`}
           </div>`;
       }).join('') || `<p style="text-align:center;color:var(--muted);font-size:12.5px;">No matching students.</p>`;
     }
@@ -2296,14 +1900,8 @@ D"></textarea>
         <div class="panel">
           <h3 class="fh" style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:10px;">Upload Batch Syllabus (PDF / Image)</h3>
           <form onsubmit="uploadBatchSyllabusFile(event)">
-            <div class="field">
-              <label class="label">Syllabus Title *</label>
-              <input class="input" id="sylFileTitle" value="${escAttr(b.batch_name)} Official Syllabus" required />
-            </div>
-            <div class="field">
-              <label class="label">Select Syllabus PDF or Image *</label>
-              <input class="input" id="sylFileInput" type="file" accept=".pdf,image/*" required />
-            </div>
+            <div class="field"><label class="label">Syllabus Title *</label><input class="input" id="sylFileTitle" value="${escAttr(b.batch_name)} Official Syllabus" required /></div>
+            <div class="field"><label class="label">Select Syllabus PDF or Image *</label><input class="input" id="sylFileInput" type="file" accept=".pdf,image/*" required /></div>
             <button class="btn btn-primary btn-sm" type="submit">Upload Syllabus PDF / Image</button>
           </form>
         </div>
@@ -2312,14 +1910,8 @@ D"></textarea>
           <h3 class="fh" style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:10px;">Add Syllabus Topic &amp; Weightage</h3>
           <form onsubmit="addSyllabusRow(event)">
             <div class="grid-2">
-              <div class="field">
-                <label class="label">Unit / Topic Name *</label>
-                <input class="input" id="sylTopicName" placeholder="e.g., Unit 1: Electrostatics" required />
-              </div>
-              <div class="field">
-                <label class="label">Marks / Weightage</label>
-                <input class="input" id="sylWeightage" placeholder="e.g., 16 Marks" />
-              </div>
+              <div class="field"><label class="label">Unit / Topic Name *</label><input class="input" id="sylTopicName" placeholder="e.g., Unit 1: Electrostatics" required /></div>
+              <div class="field"><label class="label">Marks / Weightage</label><input class="input" id="sylWeightage" placeholder="e.g., 16 Marks" /></div>
             </div>
             <button class="btn btn-outline btn-sm" type="submit">+ Add Syllabus Row</button>
           </form>
@@ -2362,7 +1954,7 @@ D"></textarea>
           }
         });
         await apiCall('adminUpsert', { table: 'Notes_Library', record: { content_id: cm.id, drive_file_id: up.drive_file_id, is_downloadable: true, status: 'active' } });
-        showToast('Syllabus uploaded & live for students!');
+        showToast('Syllabus uploaded!');
         await syncAll(false);
       } catch (err) { showToast(err.message); }
       finally { setLock(false); }
@@ -2376,12 +1968,7 @@ D"></textarea>
       try {
         await apiCall('adminUpsert', {
           table: 'Syllabus',
-          record: {
-            course_id: b.course_id,
-            notes: document.getElementById('sylTopicName').value.trim(),
-            weightage_percent: document.getElementById('sylWeightage').value.trim(),
-            included: true
-          }
+          record: { course_id: b.course_id, notes: document.getElementById('sylTopicName').value.trim(), weightage_percent: document.getElementById('sylWeightage').value.trim(), included: true }
         });
         showToast('Syllabus topic added!');
         await syncAll(false);
@@ -2414,7 +2001,7 @@ D"></textarea>
     }
 
     /* ============================================================
-       2. STUDENTS LIST (Clean Minimal: Name + Mobile + Status -> Click for Actions)
+       2. CLEAN STUDENTS LIST -> TAP FOR FULL CONTROLS
        ============================================================ */
     function setStuFilter(mode, btn) {
       adm.stuFilter = mode;
@@ -2481,7 +2068,6 @@ D"></textarea>
           const m = String(blkRow.message_text).match(/\[BATCH_BLOCK:[^:]+:[^:]+:([^\]]*)\]/i);
           blkLabel = m ? m[1] : 'Blocked';
         }
-
         return `
           <div class="row-card" style="cursor:default;flex-wrap:wrap;">
             <div style="min-width:160px;flex:1;">
@@ -2521,7 +2107,6 @@ D"></textarea>
             <div><strong>Last Device:</strong> ${esc(lastDev)}</div>
           </div>
         </div>
-
         <h4 class="fh" style="font-size:14.5px;font-weight:800;color:var(--navy);margin:14px 0 8px;">Batch-Wise Access &amp; Blocks</h4>
         ${batchesHtml || `<p style="font-size:13px;color:var(--muted);">No batches created yet.</p>`}`;
 
@@ -2532,7 +2117,7 @@ D"></textarea>
       setLock(true, blocked ? 'Blocking student...' : 'Unblocking student...');
       try {
         await apiCall('adminToggleStudentBlock', { user_id: userId, blocked });
-        showToast(blocked ? 'Student blocked from entire classroom!' : 'Student unblocked!');
+        showToast(blocked ? 'Student blocked from classroom!' : 'Student unblocked!');
         await syncAll(false);
         openStudentOverlay(adm.curStudentId);
       } catch (e) { showToast(e.message); }
@@ -2540,7 +2125,7 @@ D"></textarea>
     }
 
     async function toggleStudentBatch(studentId, batchId, grant) {
-      setLock(true, grant ? 'Granting batch access...' : 'Revoking batch access...');
+      setLock(true, grant ? 'Granting access...' : 'Revoking access...');
       try {
         await apiCall('adminManageBatchAccess', { student_id: studentId, batch_id: batchId, grant });
         showToast(grant ? 'Batch access granted!' : 'Batch access revoked!');
@@ -2587,7 +2172,7 @@ D"></textarea>
     }
 
     /* ============================================================
-       3. QUIZZES & SMART BULK PASTE QUESTION ENGINE
+       3. QUIZZES & SMART BULK PASTE
        ============================================================ */
     function renderQuizzesGrid() {
       const grid = document.getElementById('quizzesGrid');
@@ -2608,13 +2193,13 @@ D"></textarea>
             <div class="b-top ${!q.batch_id ? 'is-free' : ''}" onclick="openQuizWorkspace('${escAttr(q.quiz_id)}')">
               <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
                 <span class="badge ${!q.batch_id ? 'b-green' : 'b-indigo'}">${b ? esc(b.batch_name) : 'Open Free Test'}</span>
-                <span style="font-size:11px;color:#E2E8F0;font-weight:700;">${qCount} Questions</span>
+                <span style="font-size:11px;color:#E2E8F0;font-weight:700;">${qCount ? qCount + ' Qs' : 'Published'}</span>
               </div>
               <div class="fh" style="font-size:15.5px;font-weight:800;">${esc(q.title)}</div>
               <div style="font-size:11.5px;color:#CBD5E1;margin-top:2px;">${Math.round(Number(q.duration_seconds || 0) / 60)} Min • ${q.total_marks || 0} Marks</div>
             </div>
             <div class="b-body">
-              <div style="font-size:12px;color:var(--muted);">${esc(q.description || 'Tap to bulk-paste questions & manage syllabus.')}</div>
+              <div style="font-size:12px;color:var(--muted);">${esc(q.description || 'Tap to bulk-paste questions & edit syllabus.')}</div>
               <div class="b-foot">
                 <button class="btn btn-outline btn-sm" onclick="copyQuizShare('${escAttr(q.quiz_id)}')">Share</button>
                 <button class="btn btn-primary btn-sm" onclick="openQuizWorkspace('${escAttr(q.quiz_id)}')">Manage / Paste Qs &rarr;</button>
@@ -2641,8 +2226,7 @@ D"></textarea>
         const res = await apiCall('adminManageQuizzes', {
           operation: 'save_quiz',
           record: {
-            batch_id: bid,
-            course_id: bObj ? bObj.course_id : '',
+            batch_id: bid, course_id: bObj ? bObj.course_id : '',
             title: document.getElementById('nqTitle').value.trim(),
             description: document.getElementById('nqSyllabus').value.trim(),
             quiz_mode: 'practice_test',
@@ -2650,12 +2234,11 @@ D"></textarea>
             total_marks: Number(document.getElementById('nqTotal').value || 40),
             passing_marks: Number(document.getElementById('nqPass').value || 14),
             attempt_limit: Number(document.getElementById('nqLimit').value || 3),
-            shuffle_questions: false,
-            status: 'published'
+            shuffle_questions: false, status: 'published'
           }
         });
         closeSheet('createQuizSheet');
-        showToast('Quiz created! Now paste your questions.');
+        showToast('Quiz created! Paste questions now.');
         await syncAll(false);
         openQuizWorkspace(res.id);
       } catch (err) { showToast(err.message); }
@@ -2667,13 +2250,11 @@ D"></textarea>
       if (!q) return;
       adm.curQuizId = quizId;
       adm.parsedBulk = [];
-
       const qLinks = adm.quizQuestions.filter(x => x.quiz_id === quizId);
       document.getElementById('qoTitle').textContent = q.title;
       document.getElementById('qoSub').textContent = `${Math.round(Number(q.duration_seconds || 0) / 60)} Min • ${q.total_marks} Marks`;
       document.getElementById('qoQCount').textContent = qLinks.length;
       document.getElementById('qoShareBtn').onclick = () => copyQuizShare(quizId);
-
       document.getElementById('bulkRawText').value = '';
       document.getElementById('bulkPreviewWrap').style.display = 'none';
       switchQuizTab('bulk');
@@ -2684,11 +2265,9 @@ D"></textarea>
       document.getElementById('qtBulk').classList.toggle('active', tab === 'bulk');
       document.getElementById('qtExisting').classList.toggle('active', tab === 'existing');
       document.getElementById('qtInfo').classList.toggle('active', tab === 'info');
-
       document.getElementById('qoPaneBulk').style.display = tab === 'bulk' ? 'block' : 'none';
       document.getElementById('qoPaneExisting').style.display = tab === 'existing' ? 'block' : 'none';
       document.getElementById('qoPaneInfo').style.display = tab === 'info' ? 'block' : 'none';
-
       if (tab === 'existing') renderExistingQuizQuestions();
       if (tab === 'info') renderQuizInfoEdit();
     }
@@ -2711,7 +2290,6 @@ D`;
       parseBulkPreview();
     }
 
-    /* EXACT SMART PARSER FOR ADMIN'S PASTE FORMAT */
     function parseBulkPreview() {
       const raw = document.getElementById('bulkRawText').value.replace(/\r\n/g, '\n').trim();
       if (!raw) { showToast('Paste your questions & answer key first.'); return; }
@@ -2719,83 +2297,57 @@ D`;
       const blocks = raw.split(/\n\s*\n+/).map(b => b.trim()).filter(Boolean);
       if (!blocks.length) { showToast('Could not detect any questions.'); return; }
 
-      // Step 1: Detect trailing Answer Key block (lines of A/B/C/D or "1. D" or "D B A C")
       let answerKeys = [];
       const lastBlockLines = blocks[blocks.length - 1].split('\n').map(l => l.trim()).filter(Boolean);
       const isAnswerBlock = lastBlockLines.every(line => {
         const cleaned = line.replace(/^\d+[\.\)\:\-\s]*/, '').trim();
         return /^[A-Da-d](?:[\s,;]+[A-Da-d])*$/.test(cleaned);
       });
-
       if (isAnswerBlock && blocks.length > 1) {
         lastBlockLines.forEach(line => {
           const cleaned = line.replace(/^\d+[\.\)\:\-\s]*/, '').trim();
-          const letters = cleaned.match(/[A-Da-d]/g) || [];
-          letters.forEach(ch => answerKeys.push(ch.toUpperCase()));
+          (cleaned.match(/[A-Da-d]/g) || []).forEach(ch => answerKeys.push(ch.toUpperCase()));
         });
         blocks.pop();
       }
 
-      // Step 2: Parse each question block (supports A), A., (A) with or without spaces)
       const optRegex = /^[\(\[]?([A-Da-d])[\)\.\:\-\]]\s*(.+)$/;
       const posMarks = Number(document.getElementById('bulkPosMarks').value || 4);
       const negMarks = Number(document.getElementById('bulkNegMarks').value || 0);
       const parsed = [];
 
-      blocks.forEach((block, idx) => {
+      blocks.forEach(block => {
         const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
         const qLines = [];
         const options = [];
         let seenOption = false;
-
         lines.forEach(line => {
           const m = line.match(optRegex);
-          if (m) {
-            seenOption = true;
-            options.push(m[2].trim());
-          } else if (!seenOption) {
-            qLines.push(line);
-          } else if (options.length) {
-            // Continuation line of previous option
-            options[options.length - 1] += ' ' + line;
-          }
+          if (m) { seenOption = true; options.push(m[2].trim()); }
+          else if (!seenOption) qLines.push(line);
+          else if (options.length) options[options.length - 1] += ' ' + line;
         });
-
         const qText = qLines.join('\n').replace(/^(?:Q\.?\s*)?\d+[\.\)\:]\s*/i, '').trim();
         if (qText && options.length >= 2) {
           const letter = answerKeys[parsed.length] || 'A';
           const cIdx = Math.max(0, Math.min(options.length - 1, ['A', 'B', 'C', 'D'].indexOf(letter)));
-          parsed.push({
-            question_text: qText,
-            options: options.slice(0, 4),
-            correct_letter: letter,
-            correct_index: cIdx,
-            marks: posMarks,
-            negative_marks: negMarks,
-            hasKey: parsed.length < answerKeys.length
-          });
+          parsed.push({ question_text: qText, options: options.slice(0, 4), correct_letter: letter, correct_index: cIdx, marks: posMarks, negative_marks: negMarks });
         }
       });
 
-      if (!parsed.length) {
-        showToast('No valid questions detected. Check format using "Insert Example".');
-        return;
-      }
+      if (!parsed.length) { showToast('No valid questions detected. Tap "Insert Example" to see format.'); return; }
 
       adm.parsedBulk = parsed;
-      const keyMismatch = answerKeys.length !== parsed.length;
+      const mismatch = answerKeys.length !== parsed.length;
       document.getElementById('bulkPreviewTitle').textContent = `Detected ${parsed.length} Questions (+${posMarks} / -${negMarks})`;
-      document.getElementById('bulkPreviewStatus').innerHTML = keyMismatch
-        ? `<span style="color:var(--amber);font-weight:700;">Warning: Found ${answerKeys.length} answer keys for ${parsed.length} questions. Missing keys default to Option A — verify below.</span>`
-        : `<span style="color:var(--green);font-weight:700;">All ${parsed.length} answer keys matched perfectly! Ready to publish.</span>`;
+      document.getElementById('bulkPreviewStatus').innerHTML = mismatch
+        ? `<span style="color:var(--amber);font-weight:700;">Found ${answerKeys.length} answer keys for ${parsed.length} questions. Missing keys default to Option A.</span>`
+        : `<span style="color:var(--green);font-weight:700;">All ${parsed.length} answer keys matched perfectly!</span>`;
 
       document.getElementById('bulkPreviewCards').innerHTML = parsed.map((q, i) => `
         <div class="bulk-preview-card">
           <div class="fh" style="font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:5px;">Q${i + 1}. ${esc(q.question_text)}</div>
-          ${q.options.map((opt, oi) => `
-            <div class="bp-opt ${oi === q.correct_index ? 'correct' : ''}">
-              ${String.fromCharCode(65 + oi)}) ${esc(opt)} ${oi === q.correct_index ? ' — Correct Answer' : ''}
-            </div>`).join('')}
+          ${q.options.map((opt, oi) => `<div class="bp-opt ${oi === q.correct_index ? 'correct' : ''}">${String.fromCharCode(65 + oi)}) ${esc(opt)}${oi === q.correct_index ? ' — Correct' : ''}</div>`).join('')}
         </div>`).join('');
 
       document.getElementById('bulkPreviewWrap').style.display = 'block';
@@ -2805,34 +2357,20 @@ D`;
     async function publishParsedQuestions() {
       if (!adm.parsedBulk.length || !adm.curQuizId) return;
       setLock(true, `Publishing ${adm.parsedBulk.length} questions...`);
-
       try {
-        // Try 1-second Bulk Endpoint first
-        let bulkWorked = false;
+        let bulkDone = false;
         try {
-          await apiCall('adminBulkSaveQuizQuestions', {
-            quiz_id: adm.curQuizId,
-            questions: adm.parsedBulk
-          });
-          bulkWorked = true;
-        } catch (err) {
-          console.warn('Bulk endpoint not deployed, using standard save loop:', err.message);
-        }
+          await apiCall('adminBulkSaveQuizQuestions', { quiz_id: adm.curQuizId, questions: adm.parsedBulk });
+          bulkDone = true;
+        } catch (err) {}
 
-        // Seamless automatic fallback if Step 1 Code.gs snippet isn't deployed yet
-        if (!bulkWorked) {
+        if (!bulkDone) {
           for (let i = 0; i < adm.parsedBulk.length; i++) {
             const item = adm.parsedBulk[i];
             setLock(true, `Saving Question ${i + 1} of ${adm.parsedBulk.length}...`);
             const qRes = await apiCall('adminManageQuizzes', {
               operation: 'save_question',
-              record: {
-                question_type: 'single_choice',
-                question_text: item.question_text,
-                marks: item.marks,
-                negative_marks: item.negative_marks,
-                status: 'approved'
-              }
+              record: { question_type: 'single_choice', question_text: item.question_text, marks: item.marks, negative_marks: item.negative_marks, status: 'approved' }
             });
             for (let oi = 0; oi < item.options.length; oi++) {
               await apiCall('adminManageQuizzes', {
@@ -2848,31 +2386,22 @@ D`;
         }
 
         const totalMarksCalc = adm.parsedBulk.reduce((acc, x) => acc + Number(x.marks || 0), 0);
-        const curQ = adm.quizzes.find(x => x.quiz_id === adm.curQuizId);
-        const prevCount = adm.quizQuestions.filter(x => x.quiz_id === adm.curQuizId).length;
-        if (prevCount === 0 && curQ && totalMarksCalc > 0) {
-          await apiCall('adminManageQuizzes', {
-            operation: 'save_quiz',
-            record: { quiz_id: adm.curQuizId, total_marks: totalMarksCalc }
-          });
+        if (totalMarksCalc > 0) {
+          await apiCall('adminManageQuizzes', { operation: 'save_quiz', record: { quiz_id: adm.curQuizId, total_marks: totalMarksCalc } });
         }
 
-        showToast(`${adm.parsedBulk.length} questions published successfully!`);
+        showToast(`${adm.parsedBulk.length} questions published!`);
         await syncAll(false);
         openQuizWorkspace(adm.curQuizId);
-        switchQuizTab('existing');
-      } catch (e) {
-        showToast(e.message);
-      } finally {
-        setLock(false);
-      }
+      } catch (e) { showToast(e.message); }
+      finally { setLock(false); }
     }
 
     function renderExistingQuizQuestions() {
       const links = adm.quizQuestions.filter(x => x.quiz_id === adm.curQuizId);
       const box = document.getElementById('qoPaneExisting');
       if (!links.length) {
-        box.innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);font-size:13px;">No questions in this quiz yet. Use "Bulk Paste Questions" tab to add them in seconds.</div>`;
+        box.innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);font-size:13px;">No questions loaded here yet. Use "Bulk Paste Questions" to add questions, or update the 1-line allowlist in Code.gs to inspect previously added questions.</div>`;
         return;
       }
       box.innerHTML = links.map((lnk, idx) => {
@@ -2880,15 +2409,9 @@ D`;
         const opts = adm.questionOptions.filter(o => o.question_id === lnk.question_id);
         return `
           <div class="bulk-preview-card">
-            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;">
-              <strong>Q${idx + 1}</strong>
-              <span>+${q.marks || 0} / -${q.negative_marks || 0}</span>
-            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;"><strong>Q${idx + 1}</strong><span>+${q.marks || 0} / -${q.negative_marks || 0}</span></div>
             <div class="fh" style="font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:5px;">${esc(q.question_text || '')}</div>
-            ${opts.map((o, oi) => {
-              const right = o.is_correct === true || String(o.is_correct).toLowerCase() === 'true';
-              return `<div class="bp-opt ${right ? 'correct' : ''}">${String.fromCharCode(65 + oi)}) ${esc(o.option_text)}</div>`;
-            }).join('')}
+            ${opts.map((o, oi) => `<div class="bp-opt ${(o.is_correct === true || String(o.is_correct).toLowerCase() === 'true') ? 'correct' : ''}">${String.fromCharCode(65 + oi)}) ${esc(o.option_text)}</div>`).join('')}
           </div>`;
       }).join('');
     }
@@ -2918,8 +2441,7 @@ D`;
         await apiCall('adminManageQuizzes', {
           operation: 'save_quiz',
           record: {
-            quiz_id: adm.curQuizId,
-            title: document.getElementById('eqTitle').value.trim(),
+            quiz_id: adm.curQuizId, title: document.getElementById('eqTitle').value.trim(),
             duration_seconds: Number(document.getElementById('eqMins').value || 30) * 60,
             total_marks: Number(document.getElementById('eqTotal').value || 40),
             passing_marks: Number(document.getElementById('eqPass').value || 14),
@@ -2933,7 +2455,7 @@ D`;
     }
 
     /* ============================================================
-       4. DOUBTS & SUPPORT TICKETS
+       4. DOUBTS, SUPPORT, FREE CONTENT, COUPONS, NOTICES & SECURITY
        ============================================================ */
     function switchSupportTab(tab) {
       document.getElementById('dtDoubtsTab').classList.toggle('active', tab === 'doubts');
@@ -3004,11 +2526,10 @@ D`;
       finally { setLock(false); }
     }
 
-    /* ============================================================
-       5. FREE CONTENT & MODEL PAPERS HUB
-       ============================================================ */
     function renderFreeContentList() {
-      const items = adm.contentMaster.filter(c => c.visibility === 'public_preview');
+      const items = adm.contentMaster.filter(c => c.visibility === 'public_preview').length
+        ? adm.contentMaster.filter(c => c.visibility === 'public_preview')
+        : adm.publicPreviews;
       document.getElementById('freeItemsList').innerHTML = items.length
         ? items.slice().reverse().map(item => `
             <div class="row-card" style="cursor:default;">
@@ -3025,9 +2546,6 @@ D`;
         : `<div class="panel" style="text-align:center;padding:24px;color:var(--muted);font-size:13px;">No free public content uploaded yet. Tap "+ Upload Free Item" above.</div>`;
     }
 
-    /* ============================================================
-       6. COUPONS MANAGER (Synced directly with study.html Order Summary!)
-       ============================================================ */
     function renderCouponsList() {
       const coupons = adm.banners.filter(b => String(b.message_text || '').includes('[COUPON:'));
       document.getElementById('couponsListBox').innerHTML = coupons.length
@@ -3056,26 +2574,18 @@ D`;
       const disc = Number(document.getElementById('cpDiscount').value || 0);
       const maxU = Number(document.getElementById('cpMaxUses').value || 0);
       if (!code || disc <= 0) { showToast('Enter valid code and discount.'); return; }
-
       setLock(true, 'Creating Coupon...');
       try {
-        await apiCall('adminSendNotice', {
-          title: `[COUPON:${code}:${disc}:${maxU}:0]`,
-          message: `Coupon ${code} for ₹${disc} discount`,
-          target: 'PUBLIC'
-        });
+        await apiCall('adminSendNotice', { title: `[COUPON:${code}:${disc}:${maxU}:0]`, message: `Coupon ${code} for ₹${disc} discount`, target: 'PUBLIC' });
         closeSheet('createCouponSheet');
         document.getElementById('cpCode').value = '';
-        showToast(`Coupon ${code} is now live!`);
+        showToast(`Coupon ${code} is live!`);
         await syncAll(false);
         renderCouponsList();
       } catch (err) { showToast(err.message); }
       finally { setLock(false); }
     }
 
-    /* ============================================================
-       7. NOTICES, BANNERS & COMMENTS MODERATION
-       ============================================================ */
     function switchNoticeTab(tab) {
       document.getElementById('ncNoticeTab').classList.toggle('active', tab === 'notices');
       document.getElementById('ncCommentTab').classList.toggle('active', tab === 'comments');
@@ -3098,9 +2608,7 @@ D`;
                   <span class="badge ${vis ? 'b-green' : 'b-red'}">${vis ? 'Visible' : 'Hidden'}</span>
                   <div style="font-size:13px;color:var(--navy);margin-top:4px;">${esc(String(b.message_text).replace(/^\[(BANNER|NOTICE)\]\[[^\]]+\]\s*/, '').slice(0, 120))}</div>
                 </div>
-                <button class="btn btn-outline btn-sm" onclick="toggleBannerStatus('${escAttr(b.discussion_id)}', '${vis ? 'hidden' : 'visible'}')">
-                  ${vis ? 'Hide' : 'Show'}
-                </button>
+                <button class="btn btn-outline btn-sm" onclick="toggleBannerStatus('${escAttr(b.discussion_id)}', '${vis ? 'hidden' : 'visible'}')">${vis ? 'Hide' : 'Show'}</button>
               </div>`;
           }).join('')
         : `<div class="panel" style="text-align:center;color:var(--muted);font-size:13px;">No notices or banners published yet.</div>`;
@@ -3109,38 +2617,31 @@ D`;
     async function loadCommentsModeration() {
       const box = document.getElementById('admCommentsPane');
       box.innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);font-size:13px;">Loading student comments...</div>`;
-      try {
-        const allDisc = await apiCall('adminGetTable', { table: 'Discussions' });
-        const stuComments = allDisc.filter(d => {
-          const t = String(d.message_text || '');
-          return !t.startsWith('[BANNER]') && !t.startsWith('[NOTICE]');
-        }).slice().reverse().slice(0, 60);
-
-        box.innerHTML = stuComments.length
-          ? stuComments.map(c => {
-              const vis = c.status !== 'hidden';
-              return `
-                <div class="row-card" style="cursor:default;">
-                  <div style="min-width:0;">
-                    <span class="badge ${vis ? 'b-green' : 'b-red'}">${vis ? 'Visible' : 'Hidden'}</span>
-                    <div style="font-size:13px;color:var(--navy);margin-top:3px;">${esc(c.message_text)}</div>
-                    <div style="font-size:11px;color:var(--muted);">${esc(c.content_id || c.batch_id || 'Comment')}</div>
-                  </div>
-                  <button class="btn btn-outline btn-sm" onclick="moderateComment('${escAttr(c.discussion_id)}', '${vis ? 'hidden' : 'visible'}')">
-                    ${vis ? 'Hide' : 'Restore'}
-                  </button>
-                </div>`;
-            }).join('')
-          : `<div class="panel" style="text-align:center;color:var(--muted);font-size:13px;">No student comments yet.</div>`;
-      } catch (e) { box.innerHTML = `<div class="panel" style="color:var(--red);">${esc(e.message)}</div>`; }
+      const allDisc = await safeApi('adminGetTable', { table: 'Discussions' }, null);
+      if (allDisc === null) {
+        box.innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);font-size:12.5px;">Add <code>'Discussions'</code> to <code>adminGetTable_</code> allowlist in Code.gs to moderate all comments here.</div>`;
+        return;
+      }
+      const stuComments = asArr(allDisc).filter(d => !String(d.message_text || '').startsWith('[BANNER]') && !String(d.message_text || '').startsWith('[NOTICE]')).slice().reverse().slice(0, 60);
+      box.innerHTML = stuComments.length
+        ? stuComments.map(c => {
+            const vis = c.status !== 'hidden';
+            return `
+              <div class="row-card" style="cursor:default;">
+                <div style="min-width:0;">
+                  <span class="badge ${vis ? 'b-green' : 'b-red'}">${vis ? 'Visible' : 'Hidden'}</span>
+                  <div style="font-size:13px;color:var(--navy);margin-top:3px;">${esc(c.message_text)}</div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="moderateComment('${escAttr(c.discussion_id)}', '${vis ? 'hidden' : 'visible'}')">${vis ? 'Hide' : 'Restore'}</button>
+              </div>`;
+          }).join('')
+        : `<div class="panel" style="text-align:center;color:var(--muted);font-size:13px;">No student comments yet.</div>`;
     }
 
     async function moderateComment(id, status) {
       setLock(true, 'Updating comment...');
-      try {
-        await apiCall('adminModerateDiscussion', { discussion_id: id, status });
-        await loadCommentsModeration();
-      } catch (e) { showToast(e.message); }
+      try { await apiCall('adminModerateDiscussion', { discussion_id: id, status }); await loadCommentsModeration(); }
+      catch (e) { showToast(e.message); }
       finally { setLock(false); }
     }
 
@@ -3152,17 +2653,13 @@ D`;
         const fIn = document.getElementById('nnFile');
         if (fIn.files && fIn.files[0]) {
           const b64 = await fileToBase64(fIn.files[0]);
-          const up = await apiCall('uploadFileToDrive', {
-            fileName: fIn.files[0].name, mimeType: fIn.files[0].type || 'image/jpeg', base64Data: b64, folderCategory: 'banner'
-          });
+          const up = await apiCall('uploadFileToDrive', { fileName: fIn.files[0].name, mimeType: fIn.files[0].type || 'image/jpeg', base64Data: b64, folderCategory: 'banner' });
           imgId = up.drive_file_id;
         }
         const isBanner = document.getElementById('nnType').value === 'banner';
         await apiCall(isBanner ? 'adminSendBanner' : 'adminSendNotice', {
-          title: document.getElementById('nnTitle').value.trim(),
-          message: document.getElementById('nnMsg').value.trim(),
-          target: document.getElementById('nnTarget').value,
-          image_drive_file_id: imgId
+          title: document.getElementById('nnTitle').value.trim(), message: document.getElementById('nnMsg').value.trim(),
+          target: document.getElementById('nnTarget').value, image_drive_file_id: imgId
         });
         closeSheet('createNoticeSheet');
         e.target.reset();
@@ -3174,25 +2671,16 @@ D`;
 
     async function toggleBannerStatus(id, status) {
       setLock(true, 'Updating...');
-      try {
-        await apiCall('adminModerateDiscussion', { discussion_id: id, status });
-        showToast('Updated!');
-        await syncAll(false);
-      } catch (e) { showToast(e.message); }
+      try { await apiCall('adminModerateDiscussion', { discussion_id: id, status }); showToast('Updated!'); await syncAll(false); }
+      catch (e) { showToast(e.message); }
       finally { setLock(false); }
     }
 
-    /* ============================================================
-       8. SECURITY & AUDIT LOGS
-       ============================================================ */
     async function updateAdminPassword(e) {
       e.preventDefault();
       setLock(true, 'Updating Admin Password...');
       try {
-        await apiCall('changePassword', {
-          old_password: document.getElementById('oldAdmPwd').value,
-          new_password: document.getElementById('newAdmPwd').value
-        });
+        await apiCall('changePassword', { old_password: document.getElementById('oldAdmPwd').value, new_password: document.getElementById('newAdmPwd').value });
         e.target.reset();
         showToast('Admin PIN / Password updated!');
       } catch (err) { showToast(err.message); }
@@ -3202,14 +2690,309 @@ D`;
     async function loadAuditLogs() {
       const box = document.getElementById('auditLogsBox');
       box.innerHTML = `<div style="font-size:12.5px;color:var(--muted);">Loading logs...</div>`;
-      try {
-        const logs = await apiCall('adminGetAuditLogs');
-        box.innerHTML = logs.slice(0, 50).map(l => `
-          <div style="padding:8px 0;border-bottom:1px solid #F1F5F9;font-size:12.5px;">
-            <strong>${esc(l.action)}</strong> • ${esc(l.entity_type)} (${esc(l.entity_id)})
-            <div style="font-size:11px;color:var(--muted);">${l.created_at ? new Date(l.created_at).toLocaleString() : ''}</div>
-          </div>`).join('') || `<p style="font-size:12.5px;color:var(--muted);">No logs yet.</p>`;
-      } catch (e) { box.innerHTML = `<div style="color:var(--red);font-size:12.5px;">${esc(e.message)}</div>`; }
+      const logs = asArr(await safeApi('adminGetAuditLogs', {}, []));
+      box.innerHTML = logs.slice(0, 50).map(l => `
+        <div style="padding:8px 0;border-bottom:1px solid #F1F5F9;font-size:12.5px;">
+          <strong>${esc(l.action)}</strong> • ${esc(l.entity_type)} (${esc(l.entity_id)})
+          <div style="font-size:11px;color:var(--muted);">${l.created_at ? new Date(l.created_at).toLocaleString() : ''}</div>
+        </div>`).join('') || `<p style="font-size:12.5px;color:var(--muted);">No logs yet.</p>`;
+    }
+
+    /* ============================================================
+       5. BUILT-IN LIVE STUDENT VIEW (ZERO STUDENT LOGIN NEEDED!)
+       ============================================================ */
+    function openStudentViewOverlay() {
+      const sel = document.getElementById('svBatchSelect');
+      sel.innerHTML = adm.batches.length
+        ? adm.batches.map(b => `<option value="${escAttr(b.batch_id)}">${esc(b.batch_name)}</option>`).join('')
+        : `<option value="">No Batches Yet</option>`;
+      adm.svBatchId = adm.batches[0] ? adm.batches[0].batch_id : '';
+      sel.value = adm.svBatchId;
+      adm.svView = 'home';
+      renderStudentView();
+      document.getElementById('studentViewOverlay').classList.add('open');
+    }
+
+    function svSelectBatch(bid) {
+      adm.svBatchId = bid;
+      renderStudentView();
+    }
+
+    function svGo(view, id1 = '', id2 = '') {
+      adm.svView = view;
+      if (id1) adm.svSubId = id1;
+      if (id2) adm.svChId = id2;
+      renderStudentView();
+    }
+
+    async function renderStudentView() {
+      const body = document.getElementById('studentViewBody');
+      const activeBatch = adm.batches.find(b => b.batch_id === adm.svBatchId);
+
+      // VIEW A: STUDENT HOME SCREEN
+      if (adm.svView === 'home') {
+        body.innerHTML = `
+          <div class="sv-wide-banner"><img src="${CONFIG.BANNER_URL}" alt="Parinaam Education" /></div>
+
+          <div class="sv-pw-grid">
+            <button class="sv-tile" onclick="svGo('subjects')">
+              <div class="sv-ico" style="background:#EEF0FF;color:#5A4BDA;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h13a1 1 0 1 0 0-2H7a1 1 0 0 1 0-2h12a1 1 0 0 0 1-1V4a2 2 0 0 0-2-2H6z"/></svg></div>
+              <span class="sv-lbl">All Subjects</span>
+            </button>
+            <button class="sv-tile" onclick="svGo('batches')">
+              <div class="sv-ico" style="background:#EBF3FF;color:#1B5CE6;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm6 2.5v5l4.5-2.5L10 8.5z"/></svg></div>
+              <span class="sv-lbl">All Batches</span>
+            </button>
+            <button class="sv-tile" onclick="svGo('free')">
+              <div class="sv-ico" style="background:#E7F8EE;color:#15803D;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V3a1 1 0 0 1 1-1z"/></svg></div>
+              <span class="sv-lbl">Free Content</span>
+            </button>
+            <button class="sv-tile" onclick="svGo('tests')">
+              <div class="sv-ico" style="background:#FEEFF2;color:#E11D48;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm2.5 11.5l2 2 5-5 1.4 1.4-6.4 6.4-3.4-3.4 1.4-1.4z"/></svg></div>
+              <span class="sv-lbl">All Tests</span>
+            </button>
+            <button class="sv-tile" onclick="svGo('syllabus')">
+              <div class="sv-ico" style="background:#E6F7F7;color:#0F766E;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM7 7h2v2H7V7zm4 0h6v2h-6V7z"/></svg></div>
+              <span class="sv-lbl">Syllabus</span>
+            </button>
+            <button class="sv-tile" onclick="svGo('doubts')">
+              <div class="sv-ico" style="background:#FEF4E2;color:#C26A0A;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg></div>
+              <span class="sv-lbl">Doubts (${adm.doubts.length})</span>
+            </button>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 8px;">
+            <h3 class="fh" style="font-size:15px;font-weight:800;color:var(--navy);">Trending &amp; Published Batches (${adm.batches.length})</h3>
+            <button class="btn btn-outline btn-sm" onclick="svGo('batches')">View All &rsaquo;</button>
+          </div>
+          <div class="card-grid">
+            ${adm.batches.slice(0, 4).map(b => {
+              const crs = adm.courses.find(c => c.course_id === b.course_id) || {};
+              const free = String(b.batch_type).toLowerCase() === 'free' || Number(b.price || 0) === 0;
+              return `
+                <div class="b-card">
+                  <div class="b-top ${free ? 'is-free' : ''}" onclick="adm.svBatchId='${escAttr(b.batch_id)}';document.getElementById('svBatchSelect').value='${escAttr(b.batch_id)}';svGo('subjects');">
+                    <span class="badge ${free ? 'b-green' : 'b-amber'}" style="margin-bottom:6px;">${free ? 'Free ₹0' : 'Paid ₹' + esc(b.price)}</span>
+                    <div class="fh" style="font-size:15px;font-weight:800;">${esc(b.batch_name)}</div>
+                    <div style="font-size:11px;color:#CBD5E1;">${esc(crs.course_title || '')}</div>
+                  </div>
+                  <div class="b-body">
+                    <div style="font-size:12px;color:var(--muted);">${esc(crs.description || 'Structured subjects, notes & test series.')}</div>
+                    <div class="b-foot">
+                      <strong style="font-size:15px;">${free ? '₹0' : '₹' + esc(b.price)}</strong>
+                      <button class="btn btn-primary btn-sm" onclick="adm.svBatchId='${escAttr(b.batch_id)}';document.getElementById('svBatchSelect').value='${escAttr(b.batch_id)}';svGo('subjects');">Open Subjects</button>
+                    </div>
+                  </div>
+                </div>`;
+            }).join('') || `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">No batches published yet.</div>`}
+          </div>`;
+        return;
+      }
+
+      // VIEW B: ALL SUBJECTS OF SELECTED BATCH
+      if (adm.svView === 'subjects') {
+        const csList = activeBatch ? getBatchCourseSubjects(activeBatch) : [];
+        body.innerHTML = `
+          <div class="page-bar">
+            <div class="pb-left">
+              <button class="back-ico" onclick="svGo('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <span class="pb-title">${esc(activeBatch ? activeBatch.batch_name : 'Subjects')} — Subjects</span>
+            </div>
+          </div>
+          ${csList.length ? csList.map(cs => {
+            const sub = adm.subjects.find(s => s.subject_id === cs.subject_id) || { subject_name: cs.subject_id };
+            const chs = adm.chapters.filter(c => c.course_subject_id === cs.course_subject_id);
+            return `
+              <div class="row-card" onclick="svGo('chapters', '${escAttr(cs.course_subject_id)}')">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="mono">${esc((sub.subject_code || sub.subject_name || 'SB').slice(0, 2))}</div>
+                  <div>
+                    <div class="fh" style="font-size:14.5px;font-weight:800;">${esc(sub.subject_name)}</div>
+                    <div style="font-size:11.5px;color:var(--muted);">${chs.length} Chapters</div>
+                  </div>
+                </div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>`;
+          }).join('') : `<div class="panel" style="text-align:center;color:var(--muted);">No subjects in this batch yet.</div>`}`;
+        return;
+      }
+
+      // VIEW C: CHAPTERS OF SUBJECT
+      if (adm.svView === 'chapters') {
+        const chs = adm.chapters.filter(c => c.course_subject_id === adm.svSubId);
+        body.innerHTML = `
+          <div class="page-bar">
+            <div class="pb-left">
+              <button class="back-ico" onclick="svGo('subjects')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <span class="pb-title">Chapters</span>
+            </div>
+          </div>
+          ${chs.length ? chs.map((ch, idx) => `
+            <div class="row-card" onclick="svOpenChapter('${escAttr(ch.chapter_id)}')">
+              <div>
+                <span class="badge b-indigo" style="margin-bottom:3px;">${esc(ch.chapter_code || ('CH - ' + String(idx + 1).padStart(2, '0')))}</span>
+                <div class="fh" style="font-size:14.5px;font-weight:800;">${esc(ch.chapter_title)}</div>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>`).join('') : `<div class="panel" style="text-align:center;color:var(--muted);">No chapters yet.</div>`}`;
+        return;
+      }
+
+      // VIEW D: ALL BATCHES
+      if (adm.svView === 'batches') {
+        body.innerHTML = `
+          <div class="page-bar">
+            <div class="pb-left">
+              <button class="back-ico" onclick="svGo('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <span class="pb-title">All Batches (${adm.batches.length})</span>
+            </div>
+          </div>
+          <div class="card-grid">
+            ${adm.batches.map(b => {
+              const free = String(b.batch_type).toLowerCase() === 'free' || Number(b.price || 0) === 0;
+              return `
+                <div class="b-card">
+                  <div class="b-top ${free ? 'is-free' : ''}" onclick="adm.svBatchId='${escAttr(b.batch_id)}';document.getElementById('svBatchSelect').value='${escAttr(b.batch_id)}';svGo('subjects');">
+                    <span class="badge ${free ? 'b-green' : 'b-amber'}" style="margin-bottom:5px;">${free ? 'Free ₹0' : 'Paid ₹' + esc(b.price)}</span>
+                    <div class="fh" style="font-size:15px;font-weight:800;">${esc(b.batch_name)}</div>
+                  </div>
+                  <div class="b-body"><button class="btn btn-primary btn-sm" onclick="adm.svBatchId='${escAttr(b.batch_id)}';document.getElementById('svBatchSelect').value='${escAttr(b.batch_id)}';svGo('subjects');">Preview Subjects &rarr;</button></div>
+                </div>`;
+            }).join('')}
+          </div>`;
+        return;
+      }
+
+      // VIEW E: FREE CONTENT
+      if (adm.svView === 'free') {
+        const list = adm.publicPreviews;
+        window._svFree = list;
+        body.innerHTML = `
+          <div class="page-bar">
+            <div class="pb-left">
+              <button class="back-ico" onclick="svGo('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <span class="pb-title">Free Content (${list.length})</span>
+            </div>
+          </div>
+          ${list.length ? list.map((item, idx) => `
+            <div class="row-card" onclick="svLaunchPreview(window._svFree[${idx}])">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <div class="mono">${esc(String(item.content_type || 'FR').toUpperCase())}</div>
+                <div style="min-width:0;">
+                  <span class="badge b-green">FREE</span>
+                  <div class="fh" style="font-size:14px;font-weight:800;margin-top:2px;">${esc(item.title)}</div>
+                </div>
+              </div>
+              <span class="btn btn-primary btn-sm">Open</span>
+            </div>`).join('') : `<div class="panel" style="text-align:center;color:var(--muted);">No free content published yet.</div>`}`;
+        return;
+      }
+
+      // VIEW F: TESTS
+      if (adm.svView === 'tests') {
+        body.innerHTML = `
+          <div class="page-bar">
+            <div class="pb-left">
+              <button class="back-ico" onclick="svGo('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <span class="pb-title">Published Tests (${adm.quizzes.length})</span>
+            </div>
+          </div>
+          <div class="card-grid">
+            ${adm.quizzes.map(q => {
+              const b = adm.batches.find(x => x.batch_id === q.batch_id);
+              return `
+                <div class="b-card">
+                  <div class="b-top ${!q.batch_id ? 'is-free' : ''}">
+                    <span class="badge ${!q.batch_id ? 'b-green' : 'b-indigo'}" style="margin-bottom:5px;">${b ? esc(b.batch_name) : 'Open Free Test'}</span>
+                    <div class="fh" style="font-size:15px;font-weight:800;">${esc(q.title)}</div>
+                    <div style="font-size:11px;color:#CBD5E1;margin-top:2px;">${Math.round(Number(q.duration_seconds || 0) / 60)} Min • ${q.total_marks} Marks</div>
+                  </div>
+                  <div class="b-body"><div style="font-size:12px;color:var(--muted);">${esc(q.description || 'CBT & Mobile Test Ready')}</div></div>
+                </div>`;
+            }).join('') || `<div class="panel" style="text-align:center;color:var(--muted);">No tests published yet.</div>`}
+          </div>`;
+        return;
+      }
+
+      // VIEW G: SYLLABUS
+      if (adm.svView === 'syllabus') {
+        body.innerHTML = `
+          <div class="page-bar">
+            <div class="pb-left">
+              <button class="back-ico" onclick="svGo('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <span class="pb-title">Syllabus (${adm.syllabus.length})</span>
+            </div>
+          </div>
+          ${adm.syllabus.length ? adm.syllabus.map(s => `
+            <div class="row-card" style="cursor:default;">
+              <div class="fh" style="font-size:14px;font-weight:800;">${esc(s.notes || s.chapter_id)}</div>
+              <span class="badge b-indigo">${esc(s.weightage_percent || 'Included')}</span>
+            </div>`).join('') : `<div class="panel" style="text-align:center;color:var(--muted);">No syllabus rows added yet.</div>`}`;
+        return;
+      }
+
+      // VIEW H: DOUBTS
+      if (adm.svView === 'doubts') {
+        body.innerHTML = `
+          <div class="page-bar">
+            <div class="pb-left">
+              <button class="back-ico" onclick="svGo('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <span class="pb-title">Community Doubts (${adm.doubts.length})</span>
+            </div>
+          </div>
+          ${adm.doubts.length ? adm.doubts.slice().reverse().map(d => `
+            <div class="panel">
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                <strong style="font-size:13px;">${esc(d.student_name)}</strong>
+                <span class="badge ${d.status === 'answered' ? 'b-green' : 'b-amber'}">${d.status === 'answered' ? 'Solved' : 'Pending'}</span>
+              </div>
+              <div style="font-size:11.5px;color:var(--indigo);font-weight:700;">${esc(d.subject)}</div>
+              <div style="font-size:13px;color:var(--text-2);margin-top:4px;">${esc(d.question_text)}</div>
+            </div>`).join('') : `<div class="panel" style="text-align:center;color:var(--muted);">No doubts posted yet.</div>`}`;
+      }
+    }
+
+    async function svOpenChapter(chapterId) {
+      const body = document.getElementById('studentViewBody');
+      body.innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);">Loading chapter content...</div>`;
+      const res = await safeApi('getChapterContent', { batch_id: adm.svBatchId, chapter_id: chapterId }, null);
+      const items = (res && res.content) ? res.content : adm.contentMaster.filter(c => c.chapter_id === chapterId);
+      window._svChItems = items;
+      body.innerHTML = `
+        <div class="page-bar">
+          <div class="pb-left">
+            <button class="back-ico" onclick="svGo('chapters', adm.svSubId)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <span class="pb-title">Chapter Content (${items.length})</span>
+          </div>
+        </div>
+        ${items.length ? items.map((item, idx) => `
+          <div class="row-card" onclick="svLaunchPreview(window._svChItems[${idx}])">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <div class="mono">${esc(String(item.content_type || 'NT').toUpperCase())}</div>
+              <div style="min-width:0;"><div class="fh" style="font-size:14px;font-weight:800;">${esc(item.title)}</div></div>
+            </div>
+            <span class="btn btn-primary btn-sm">Preview</span>
+          </div>`).join('') : `<div class="panel" style="text-align:center;color:var(--muted);">No notes/videos uploaded in this chapter yet.</div>`}`;
+    }
+
+    function svLaunchPreview(item) {
+      if (!item) return;
+      const body = document.getElementById('studentViewBody');
+      let viewer = `<div class="panel" style="text-align:center;color:var(--muted);">Preview URL not ready.</div>`;
+      if (item.content_type === 'html' && item.html) {
+        const docHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${item.html.css_source || ''}</style></head><body>${item.html.html_source || ''}<script>${item.html.js_source || ''}<\/script></body></html>`;
+        viewer = `<iframe class="sv-frame" sandbox="allow-scripts" srcdoc="${escAttr(docHtml)}"></iframe>`;
+      } else if (item.preview_url) {
+        viewer = `<iframe class="sv-frame" src="${escAttr(item.preview_url)}" allow="autoplay"></iframe>`;
+      }
+      body.innerHTML = `
+        <div class="page-bar">
+          <div class="pb-left">
+            <button class="back-ico" onclick="svGo('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <span class="pb-title">${esc(item.title)}</span>
+          </div>
+        </div>
+        <div class="panel" style="padding:0;overflow:hidden;">${viewer}</div>`;
     }
 
     /* ============================================================
@@ -3231,12 +3014,13 @@ D`;
       document.getElementById('loginSection').style.display = 'none';
       document.getElementById('adminWorkspace').style.display = 'block';
       document.getElementById('menuToggleBtn').style.display = 'inline-flex';
+      document.getElementById('studentViewBtn').style.display = 'inline-flex';
       document.getElementById('refreshAllBtn').style.display = 'inline-flex';
       document.getElementById('adminBottomNav').style.display = 'grid';
 
       const hadSnap = loadSnap();
       if (hadSnap) {
-        refreshAllKpisAndActiveView();
+        refreshUI();
         openSection('batches');
       }
       await syncAll(!hadSnap);
