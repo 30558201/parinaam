@@ -2,352 +2,843 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Student Login &amp; Registration — Parinaam Education</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/pw/AP1GczNjZIXoQzYIa0gdIVxRRN8MeFua_nRs9yyPZtEw1xmF-5OSq_-x8r9tt0KJ9creWG4Ue5G9OIrdp-nsaEocxqQvd1OlSa_NbPQRjvOJPM__i0s1xJcZv9slN4B4kP9sGPEnqTAAb_ChGJUitg3zhsQ=w613-h620-s-no-gm?authuser=0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #0E131F;
-      --navy-soft: #182034;
+      --navy: #0D121F;
+      --navy-2: #172035;
+      --indigo: #5A4BDA;
+      --indigo-dark: #4637C4;
+      --indigo-soft: #EEF0FF;
       --blue: #1B5CE6;
-      --blue-dark: #1549BA;
-      --blue-tint: #EFF5FF;
-      --bg: #F8FAFC;
+      --blue-soft: #EFF5FF;
+      --bg: #F4F6FB;
       --card: #FFFFFF;
-      --border: #E2E8F0;
+      --border: #E5E9F2;
+      --border-2: #D2DBEB;
       --text: #0F172A;
+      --text-2: #334155;
       --muted: #64748B;
-      --success: #16A34A;
-      --danger: #DC2626;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+      --shadow-sm: 0 8px 26px rgba(13, 18, 31, 0.08);
+      --shadow-lg: 0 22px 48px rgba(13, 18, 31, 0.22);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { min-height: 100%; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(90, 75, 218, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 88% 90%, rgba(27, 92, 230, 0.08) 0%, transparent 45%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       -webkit-font-smoothing: antialiased;
+      line-height: 1.44;
     }
-    h1, h2, h3, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, .fh { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
 
+    /* Screen-Lock Loader + Rich Status Modal */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 18, 31, 0.52);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 950;
+    }
+    .lock-overlay.active { display: flex; }
+    .status-box {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px 22px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      animation: popIn 0.18s ease-out;
+    }
+    @keyframes popIn { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .spin {
+      width: 28px; height: 28px;
+      border: 3px solid #E2E8F0;
+      border-top-color: var(--indigo);
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+      margin: 0 auto 10px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Main Auth Shell */
     .auth-shell {
       width: 100%;
       max-width: 460px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 0 12px 32px rgba(14, 19, 31, 0.07);
+      border-radius: 22px;
+      box-shadow: var(--shadow-sm);
       overflow: hidden;
     }
-    .auth-top {
-      background: var(--navy);
+
+    /* Obsidian Navy Header (Back Button + Square PE Logo) */
+    .auth-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #151F38 100%);
       color: #FFFFFF;
-      padding: 20px 22px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      color: #FFFFFF;
-    }
-    .brand-title { font-size: 18px; font-weight: 800; line-height: 1.1; }
-    .brand-sub {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      color: #60A5FA;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-    .home-link {
-      font-size: 12px;
-      font-weight: 600;
-      color: #CBD5E1;
-      text-decoration: none;
-      background: rgba(255, 255, 255, 0.08);
+    .ah-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .back-btn {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 6px 12px;
-      border-radius: 8px;
-    }
-    .home-link:hover { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
-
-    .auth-body { padding: 24px 22px; }
-    .title { font-size: 21px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-    .subtitle { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-
-    .field { margin-bottom: 13px; }
-    .label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 5px; }
-    .input, .select {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--text);
-      background: #FFFFFF;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .input:focus, .select:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(27, 92, 230, 0.12);
-    }
-    .input[readonly] { background: #F1F5F9; color: #475569; }
-    .inline-group { display: flex; gap: 8px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-    .btn {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 11px;
-      border: none;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+      color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: all 0.16s;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.14s;
     }
-    .btn-primary {
-      background: var(--blue);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(27, 92, 230, 0.22);
-      margin-top: 4px;
+    .back-btn:hover { background: rgba(255, 255, 255, 0.17); }
+    .pe-logo {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+      background: #0D121F;
     }
-    .btn-primary:hover { background: var(--blue-dark); }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-secondary {
-      width: auto;
+    .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.1; }
+    .brand-sub { font-size: 9px; font-weight: 700; letter-spacing: 0.22em; color: #93C5FD; text-transform: uppercase; margin-top: 2px; }
+    .secure-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: #93C5FD;
+      background: rgba(96, 165, 250, 0.14);
+      border: 1px solid rgba(147, 197, 253, 0.24);
+      padding: 4px 9px;
+      border-radius: 999px;
       white-space: nowrap;
-      padding: 0 14px;
-      background: var(--blue-tint);
-      color: var(--blue);
-      border: 1px solid #CFE0FF;
-      font-size: 13px;
     }
-    .btn-secondary:hover { background: #DBEAFE; }
-    .btn-secondary.verified { background: #DCFCE7; color: var(--success); border-color: #BBF7D0; }
 
+    /* Card Body */
+    .auth-body { padding: 22px 20px 24px; }
+    .page-title { font-size: 21px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; margin-bottom: 3px; }
+    .page-sub { font-size: 12.8px; color: var(--muted); margin-bottom: 18px; }
+
+    /* Alerts & Unregistered Highlight Card */
     .alert {
       padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 500;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 600;
       margin-bottom: 14px;
       display: none;
     }
-    .alert.error { background: #FEF2F2; color: var(--danger); border: 1px solid #FECACA; display: block; }
-    .alert.success { background: #F0FDF4; color: var(--success); border: 1px solid #BBF7D0; display: block; }
+    .alert.error { background: var(--red-bg); color: var(--red); border: 1px solid #FECACA; display: block; }
+    .alert.success { background: var(--green-bg); color: var(--green); border: 1px solid #BBF7D0; display: block; }
 
-    .switch-box {
-      margin-top: 18px;
-      padding-top: 15px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
+    .unreg-banner {
+      display: none;
+      background: linear-gradient(135deg, #EEF0FF 0%, #EFF6FF 100%);
+      border: 1.5px solid #818CF8;
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
+      animation: pulseBorder 1.8s ease infinite;
     }
-    .switch-link { color: var(--blue); font-weight: 700; cursor: pointer; text-decoration: none; }
-    .switch-link:hover { text-decoration: underline; }
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(90, 75, 218, 0.28); }
+      50% { box-shadow: 0 0 0 6px rgba(90, 75, 218, 0); }
+    }
+    .unreg-banner.open { display: block; }
 
-    .device-chip {
-      margin-top: 14px;
-      background: #F1F5F9;
-      border-radius: 9px;
-      padding: 8px 11px;
+    /* Form Controls */
+    .field { margin-bottom: 13px; }
+    .label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+    .label { font-size: 12px; font-weight: 700; color: var(--text-2); display: block; }
+    .forgot-link {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--indigo);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .forgot-link:hover { text-decoration: underline; }
+
+    .input, .select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border-2);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 13.8px;
+      color: var(--text);
+      background: #FFFFFF;
+      outline: none;
+      transition: border-color 0.14s, box-shadow 0.14s;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3.5px rgba(90, 75, 218, 0.13);
+    }
+    .input[readonly] { background: #F1F5F9; color: #475569; }
+
+    /* +91 10-Digit Phone Input Wrapper */
+    .phone-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border-2);
+      border-radius: 11px;
+      background: #FFFFFF;
+      overflow: hidden;
+      transition: border-color 0.14s, box-shadow 0.14s;
+    }
+    .phone-wrap:focus-within {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3.5px rgba(90, 75, 218, 0.13);
+    }
+    .phone-prefix {
+      padding: 11px 11px 11px 13px;
+      background: #F8FAFC;
+      border-right: 1px solid var(--border);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+    .phone-input {
+      flex: 1;
+      border: none;
+      padding: 11px 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      outline: none;
+      min-width: 0;
+    }
+    .digit-count {
+      padding-right: 11px;
       font-size: 11px;
+      font-weight: 700;
       color: var(--muted);
+      flex-shrink: 0;
+    }
+    .digit-count.ok { color: var(--green); }
+
+    /* Password Field with Show/Hide Eye */
+    .pwd-wrap { position: relative; display: flex; align-items: center; }
+    .pwd-wrap .input { padding-right: 42px; }
+    .eye-btn {
+      position: absolute;
+      right: 9px;
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .eye-btn:hover { color: var(--navy); background: #F1F5F9; }
+
+    .inline-row { display: flex; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.8px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      text-decoration: none;
+      transition: transform 0.12s, background 0.14s, box-shadow 0.14s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.56; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--indigo);
+      color: #FFFFFF;
+      box-shadow: 0 5px 14px rgba(90, 75, 218, 0.26);
+    }
+    .btn-primary:hover { background: var(--indigo-dark); }
+    .btn-dark { background: var(--navy); color: #FFFFFF; }
+    .btn-outline { background: #FFFFFF; color: var(--navy); border-color: var(--border-2); }
+    .btn-outline:hover { background: #F8FAFC; }
+    .btn-soft {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border-color: #C7CEFA;
+      padding: 0 13px;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .btn-soft.verified { background: var(--green-bg); color: var(--green); border-color: #86EFAC; }
+    .btn-full { width: 100%; }
+
+    /* Prominent New Student Register Card on Login Page */
+    .new-stu-box {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #F8FAFF 0%, #EEF0FF 100%);
+      border: 1.5px dashed #A5B4FC;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .loader-overlay { padding: 52px 24px; text-align: center; }
-    .spinner {
-      width: 34px;
-      height: 34px;
-      border: 3px solid #E2E8F0;
-      border-top-color: var(--blue);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin: 0 auto 12px;
+    /* 3-Step Registration Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .step-pill {
+      padding: 7px 6px;
+      border-radius: 10px;
+      background: #F1F5F9;
+      color: var(--muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+    .step-pill.active { background: var(--indigo-soft); color: var(--indigo); border-color: #C7CEFA; }
+    .step-pill.done { background: var(--green-bg); color: var(--green); }
+
+    /* Profile Photo Upload Picker (Step 2) */
+    .photo-picker {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: #F8FAFC;
+      border: 1.5px dashed var(--border-2);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 13px;
+      cursor: pointer;
+    }
+    .photo-ring {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563EB, #5A4BDA);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .photo-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Auto-Login Checking View */
+    .checking-box { padding: 54px 20px; text-align: center; }
 
     @media (max-width: 420px) {
+      body { padding: 10px; justify-content: flex-start; padding-top: 18px; }
+      .auth-body { padding: 18px 15px 20px; }
       .grid-2 { grid-template-columns: 1fr; gap: 0; }
-      .auth-body { padding: 20px 16px; }
+      .new-stu-box { flex-direction: column; align-items: stretch; text-align: center; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Screen-Lock Loader & Rich Status Notification Modal -->
+  <div class="lock-overlay" id="lockOverlay">
+    <div class="status-box" id="statusBox">
+      <div class="spin"></div>
+      <div class="fh" style="font-size:15px;font-weight:800;color:var(--navy);" id="lockTitle">Please wait...</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px;" id="lockSub">Connecting securely</div>
+    </div>
+  </div>
+
   <div class="auth-shell">
-    <!-- Top Brand Header -->
-    <div class="auth-top">
-      <a href="./index.html" class="brand">
-        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect width="64" height="64" rx="16" fill="#182034"/>
-          <path d="M15 16H27.5C33.3 16 37 19.4 37 24.8C37 30.2 33.3 33.6 27.5 33.6H21.8V48H15V16ZM21.8 28.2H26.9C29.4 28.2 30.8 26.9 30.8 24.8C30.8 22.7 29.4 21.4 26.9 21.4H21.8V28.2Z" fill="#FFFFFF"/>
-          <path d="M36 16H49V21.6H41.5L36 16Z" fill="#1B5CE6"/>
-          <path d="M39.5 29H48.5V34.4H37L39.5 29Z" fill="#FFFFFF"/>
-          <path d="M35 42.4H49V48H35V42.4Z" fill="#FFFFFF"/>
-          <path d="M35 28L39.5 29V42.4H35V28Z" fill="#1B5CE6"/>
-        </svg>
+    <!-- Persistent Brand Header (Back Button + Official Square PE Logo — NO Public Home / NO Admin Login) -->
+    <header class="auth-header">
+      <div class="ah-left">
+        <button type="button" class="back-btn" id="headerBackBtn" onclick="handleBackNav()" aria-label="Back">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <img class="pe-logo" src="https://lh3.googleusercontent.com/pw/AP1GczNjZIXoQzYIa0gdIVxRRN8MeFua_nRs9yyPZtEw1xmF-5OSq_-x8r9tt0KJ9creWG4Ue5G9OIrdp-nsaEocxqQvd1OlSa_NbPQRjvOJPM__i0s1xJcZv9slN4B4kP9sGPEnqTAAb_ChGJUitg3zhsQ=w613-h620-s-no-gm?authuser=0" alt="Parinaam Education" />
         <div>
-          <div class="brand-title brand-font">Parinaam</div>
+          <div class="brand-name">Parinaam</div>
           <div class="brand-sub">Education</div>
         </div>
-      </a>
-      <a href="./index.html" class="home-link">Public Home</a>
-    </div>
+      </div>
+      <span class="secure-tag">Student Portal</span>
+    </header>
 
-    <!-- 30-Day Auto-Login Checking View -->
-    <div id="checkingView" class="loader-overlay">
-      <div class="spinner"></div>
-      <div class="brand-font" style="font-weight:700;color:var(--navy);font-size:15px;">Checking Saved Session...</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:4px;">30-day auto-login active</div>
-    </div>
+    <!-- VIEW 0: 30-DAY AUTO-LOGIN CHECK -->
+    <section id="viewChecking" class="checking-box">
+      <div class="spin"></div>
+      <div class="fh" style="font-size:15.5px;font-weight:800;color:var(--navy);">Opening Your Classroom...</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Verifying saved session</div>
+    </section>
 
-    <!-- Student Login View -->
-    <div id="loginView" class="auth-body" style="display:none;">
-      <h1 class="title">Student Login</h1>
-      <p class="subtitle">Enter your mobile number and 6-digit numeric PIN</p>
+    <!-- ============================================================
+         VIEW 1: STUDENT LOGIN
+         ============================================================ -->
+    <section id="viewLogin" class="auth-body" style="display:none;">
+      <h1 class="page-title">Welcome Back</h1>
+      <p class="page-sub">Sign in with your 10-digit mobile number and password</p>
+
       <div id="loginAlert" class="alert"></div>
+
+      <!-- Highlighted Unregistered User Prompt -->
+      <div id="unregBanner" class="unreg-banner">
+        <div class="fh" style="font-size:14px;font-weight:800;color:var(--navy);margin-bottom:3px;">Account Not Found!</div>
+        <div style="font-size:12.2px;color:var(--text-2);margin-bottom:10px;">This mobile number is not registered yet. Create your free student account in 30 seconds.</div>
+        <button type="button" class="btn btn-primary btn-full" style="padding:9px 14px;font-size:13px;" onclick="jumpToRegisterWithMobile()">
+          Register Here First &rarr;
+        </button>
+      </div>
 
       <form onsubmit="handleLogin(event)">
         <div class="field">
-          <label class="label" for="loginMobile">Mobile Number</label>
-          <input class="input" id="loginMobile" type="tel" autocomplete="tel" inputmode="numeric" maxlength="15" placeholder="Enter 10-digit mobile number" required />
+          <div class="label-row">
+            <label class="label" for="loginMobile">Mobile Number *</label>
+          </div>
+          <div class="phone-wrap">
+            <span class="phone-prefix">+91</span>
+            <input class="phone-input" id="loginMobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile" oninput="enforce10Digits(this, 'loginDigitCount')" required />
+            <span class="digit-count" id="loginDigitCount">0/10</span>
+          </div>
         </div>
+
         <div class="field">
-          <label class="label" for="loginPin">6-Digit Numeric PIN</label>
-          <input class="input" id="loginPin" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="••••••" required />
+          <div class="label-row">
+            <label class="label" for="loginPassword">Password *</label>
+            <button type="button" class="forgot-link" onclick="showView('forgot')">Forgot Password?</button>
+          </div>
+          <div class="pwd-wrap">
+            <input class="input" id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="eye-btn" onclick="toggleEye('loginPassword', this)" aria-label="Show password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
         </div>
-        <button class="btn btn-primary" id="loginBtn" type="submit">Login to Classroom</button>
+
+        <button class="btn btn-primary btn-full" type="submit" style="margin-top:4px;padding:12px;">Login to Classroom &rarr;</button>
       </form>
 
-      <div class="switch-box">
-        New Student? <a class="switch-link" onclick="toggleMode('register')">Register Here First</a>
-        <div style="margin-top:10px;">
-          <a href="./admin.html" class="switch-link" style="font-size:12px;color:var(--muted);font-weight:600;">Admin Portal Login</a>
+      <!-- Prominent PW-Style New Student CTA -->
+      <div class="new-stu-box">
+        <div>
+          <div class="fh" style="font-size:13.5px;font-weight:800;color:var(--navy);">New Student?</div>
+          <div style="font-size:11.8px;color:var(--muted);">Create your Parinaam account first</div>
         </div>
+        <button type="button" class="btn btn-dark" style="padding:9px 15px;font-size:12.5px;" onclick="showView('register')">
+          Register Here First
+        </button>
       </div>
-    </div>
+    </section>
 
-    <!-- New Student Registration View -->
-    <div id="registerView" class="auth-body" style="display:none;">
-      <h1 class="title">New Student Registration</h1>
-      <p class="subtitle">Create your Parinaam Education student account</p>
+    <!-- ============================================================
+         VIEW 2: NEW STUDENT REGISTRATION (Clean 3-Step App Wizard)
+         ============================================================ -->
+    <section id="viewRegister" class="auth-body" style="display:none;">
+      <h1 class="page-title">Create Student Account</h1>
+      <p class="page-sub">Complete your student profile to join Parinaam Education</p>
+
+      <div class="stepper">
+        <div class="step-pill active" id="sp1">1. Account</div>
+        <div class="step-pill" id="sp2">2. Personal</div>
+        <div class="step-pill" id="sp3">3. Academic</div>
+      </div>
+
       <div id="regAlert" class="alert"></div>
 
       <form onsubmit="handleRegister(event)">
-        <div class="field">
-          <label class="label" for="regMobile">Mobile Number *</label>
-          <input class="input" id="regMobile" type="tel" autocomplete="tel" inputmode="numeric" maxlength="15" placeholder="10-digit mobile number" required />
-        </div>
-
-        <div class="field">
-          <label class="label" for="regName">Full Name *</label>
-          <input class="input" id="regName" type="text" autocomplete="name" placeholder="Enter your full name" required />
-        </div>
-
-        <div class="field">
-          <label class="label" for="regEmail">Email ID (Verify via OTP) *</label>
-          <div class="inline-group">
-            <input class="input" id="regEmail" type="email" autocomplete="email" placeholder="yourname@gmail.com" required />
-            <button type="button" class="btn btn-secondary" id="sendOtpBtn" onclick="sendOtp()">Send OTP</button>
-          </div>
-        </div>
-
-        <div class="field" id="otpRow" style="display:none;">
-          <label class="label" for="regOtp">Enter 6-Digit Email OTP *</label>
-          <div class="inline-group">
-            <input class="input" id="regOtp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP from Gmail" />
-            <button type="button" class="btn btn-secondary" id="verifyOtpBtn" onclick="verifyOtp()">Verify</button>
-          </div>
-        </div>
-
-        <div class="grid-2">
+        <!-- STEP 1: Name, Username, 10-Digit Mobile, Email + OTP -->
+        <div id="regStep1">
           <div class="field">
-            <label class="label" for="regBoard">Board *</label>
-            <select class="select" id="regBoard" required><option value="">Loading...</option></select>
+            <label class="label" for="regName">Full Name *</label>
+            <input class="input" id="regName" type="text" autocomplete="name" placeholder="Enter your full name" oninput="autoSuggestUsername()" required />
           </div>
+
           <div class="field">
-            <label class="label" for="regClass">Class / Level *</label>
-            <select class="select" id="regClass" required><option value="">Loading...</option></select>
+            <label class="label" for="regUsername">Username *</label>
+            <input class="input" id="regUsername" type="text" placeholder="e.g., rohit_sharma27" oninput="cleanUsername(this)" required />
+          </div>
+
+          <div class="field">
+            <label class="label" for="regMobile">Mobile Number (10 Digits) *</label>
+            <div class="phone-wrap">
+              <span class="phone-prefix">+91</span>
+              <input class="phone-input" id="regMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" oninput="enforce10Digits(this, 'regDigitCount')" required />
+              <span class="digit-count" id="regDigitCount">0/10</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="regEmail">Email ID (Verify with OTP) *</label>
+            <div class="inline-row">
+              <input class="input" id="regEmail" type="email" autocomplete="email" placeholder="yourname@gmail.com" required />
+              <button type="button" class="btn btn-soft" id="sendRegOtpBtn" onclick="sendRegOtp()">Send OTP</button>
+            </div>
+          </div>
+
+          <div class="field" id="regOtpRow" style="display:none;">
+            <label class="label" for="regOtp">Enter 6-Digit Email OTP *</label>
+            <div class="inline-row">
+              <input class="input" id="regOtp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" />
+              <button type="button" class="btn btn-soft" id="verifyRegOtpBtn" onclick="verifyRegOtp()">Verify</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" style="margin-top:4px;" onclick="nextRegStep(2)">Continue to Personal Info &rarr;</button>
+        </div>
+
+        <!-- STEP 2: Profile Photo, DOB, Gender, Language, State, District -->
+        <div id="regStep2" style="display:none;">
+          <label class="photo-picker" for="regPhotoFile">
+            <div class="photo-ring" id="regPhotoPreview">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div class="fh" style="font-size:13.5px;font-weight:800;color:var(--navy);">Profile Photo (Optional)</div>
+              <div style="font-size:11.5px;color:var(--muted);" id="regPhotoLabel">Tap to choose a photo from gallery</div>
+            </div>
+            <input id="regPhotoFile" type="file" accept="image/*" style="display:none;" onchange="previewRegPhoto(this)" />
+          </label>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="label" for="regDob">Date of Birth *</label>
+              <input class="input" id="regDob" type="date" required />
+            </div>
+            <div class="field">
+              <label class="label" for="regGender">Gender *</label>
+              <select class="select" id="regGender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="regLang">Preferred Language *</label>
+            <select class="select" id="regLang" required>
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Hinglish">English + Hindi (Hinglish)</option>
+            </select>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="label" for="regState">State *</label>
+              <select class="select" id="regState" required>
+                <option value="">Select State</option>
+                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                <option value="Assam">Assam</option>
+                <option value="Bihar">Bihar</option>
+                <option value="Chandigarh">Chandigarh</option>
+                <option value="Chhattisgarh">Chhattisgarh</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Goa">Goa</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                <option value="Jharkhand">Jharkhand</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Odisha">Odisha</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="West Bengal">West Bengal</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="regDistrict">District *</label>
+              <input class="input" id="regDistrict" type="text" placeholder="e.g., Chamba" required />
+            </div>
+          </div>
+
+          <div class="inline-row" style="margin-top:4px;">
+            <button type="button" class="btn btn-outline" style="flex:1;" onclick="setRegStep(1)">&larr; Back</button>
+            <button type="button" class="btn btn-primary" style="flex:1.7;" onclick="nextRegStep(3)">Continue to Academic &rarr;</button>
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="field">
-            <label class="label" for="regStream">Stream *</label>
-            <select class="select" id="regStream" required><option value="">Loading...</option></select>
+        <!-- STEP 3: Board, Class, Stream, School & Password -->
+        <div id="regStep3" style="display:none;">
+          <div class="grid-2">
+            <div class="field">
+              <label class="label" for="regBoard">Board *</label>
+              <select class="select" id="regBoard" required><option value="">Loading...</option></select>
+            </div>
+            <div class="field">
+              <label class="label" for="regClass">Class / Level *</label>
+              <select class="select" id="regClass" required><option value="">Loading...</option></select>
+            </div>
           </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="label" for="regStream">Stream *</label>
+              <select class="select" id="regStream" required><option value="">Loading...</option></select>
+            </div>
+            <div class="field">
+              <label class="label" for="regSchool">School / Institute *</label>
+              <input class="input" id="regSchool" type="text" placeholder="Your school name" required />
+            </div>
+          </div>
+
           <div class="field">
-            <label class="label" for="regSchool">School / Institute *</label>
-            <input class="input" id="regSchool" type="text" placeholder="School name" required />
+            <label class="label" for="regPassword">Create Password *</label>
+            <div class="pwd-wrap">
+              <input class="input" id="regPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Min 6 characters or digits" required />
+              <button type="button" class="eye-btn" onclick="toggleEye('regPassword', this)" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="regPasswordConfirm">Confirm Password *</label>
+            <div class="pwd-wrap">
+              <input class="input" id="regPasswordConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="Re-enter password" required />
+              <button type="button" class="eye-btn" onclick="toggleEye('regPasswordConfirm', this)" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="inline-row" style="margin-top:6px;">
+            <button type="button" class="btn btn-outline" style="flex:1;" onclick="setRegStep(2)">&larr; Back</button>
+            <button type="submit" class="btn btn-primary" style="flex:1.8;">Complete Registration</button>
           </div>
         </div>
-
-        <div class="grid-2">
-          <div class="field">
-            <label class="label" for="regPin">Set 6-Digit PIN *</label>
-            <input class="input" id="regPin" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="6 digits" required />
-          </div>
-          <div class="field">
-            <label class="label" for="regPinConfirm">Confirm PIN *</label>
-            <input class="input" id="regPinConfirm" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="Re-enter PIN" required />
-          </div>
-        </div>
-
-        <button class="btn btn-primary" id="regBtn" type="submit">Complete Registration</button>
       </form>
 
-      <div class="device-chip">
-        <span>Device &amp; Network</span>
-        <span id="deviceSummary" style="font-weight:600;color:var(--navy);">Detecting...</span>
+      <div style="text-align:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:12.8px;color:var(--muted);">
+        Already have an account? <button type="button" class="forgot-link" style="font-size:13px;" onclick="showView('login')">Login Here</button>
       </div>
+    </section>
 
-      <div class="switch-box">
-        Already registered? <a class="switch-link" onclick="toggleMode('login')">Back to Login</a>
+    <!-- ============================================================
+         VIEW 3: FORGOT / RESET PASSWORD VIA EMAIL OTP
+         ============================================================ -->
+    <section id="viewForgot" class="auth-body" style="display:none;">
+      <h1 class="page-title">Reset Password</h1>
+      <p class="page-sub">Verify your registered Email ID via OTP to set a new password</p>
+
+      <div id="forgotAlert" class="alert"></div>
+
+      <form onsubmit="handlePasswordReset(event)">
+        <div class="field">
+          <label class="label" for="fpEmail">Registered Email ID *</label>
+          <div class="inline-row">
+            <input class="input" id="fpEmail" type="email" placeholder="yourname@gmail.com" required />
+            <button type="button" class="btn btn-soft" id="sendFpOtpBtn" onclick="sendResetOtp()">Send OTP</button>
+          </div>
+        </div>
+
+        <div id="fpOtpBlock" style="display:none;">
+          <div class="field">
+            <label class="label" for="fpOtp">Enter 6-Digit Reset OTP *</label>
+            <input class="input" id="fpOtp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP from Gmail" required />
+          </div>
+
+          <div class="field">
+            <label class="label" for="fpNewPwd">New Password *</label>
+            <div class="pwd-wrap">
+              <input class="input" id="fpNewPwd" type="password" minlength="6" placeholder="Enter new password" required />
+              <button type="button" class="eye-btn" onclick="toggleEye('fpNewPwd', this)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="fpConfirmPwd">Confirm New Password *</label>
+            <div class="pwd-wrap">
+              <input class="input" id="fpConfirmPwd" type="password" minlength="6" placeholder="Re-enter new password" required />
+              <button type="button" class="eye-btn" onclick="toggleEye('fpConfirmPwd', this)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" style="padding:12px;">Reset Password &amp; Login</button>
+        </div>
+      </form>
+
+      <div style="text-align:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:12.8px;color:var(--muted);">
+        Remembered your password? <button type="button" class="forgot-link" style="font-size:13px;" onclick="showView('login')">Back to Login</button>
       </div>
-    </div>
+    </section>
   </div>
 
   <script>
     const CONFIG = {
-      API_URL: 'https://script.google.com/macros/s/AKfycbyS5CQL-zaJ7boEEG1lKyWjbdKrkt3Ac9LZANs1qY_EV-Otp5d_az57vz-JWORKuso/exec',
-      PAGES: {
-        home: './index.html',
-        login: './login.html',
-        study: './study.html',
-        tests: './tests.html',
-        doubts: './doubts.html',
-        admin: './admin.html'
-      }
+      API_URL: 'https://script.google.com/macros/s/AKfycbyS5CQL-zaJ7boEEG1lKyWjbdKrkt3Ac9LZANs1qY_EV-Otp5d_az57vz-JWORKuso/exec'
     };
 
-    let emailVerified = false;
-    let verifiedEmailValue = '';
-    let deviceInfo = {};
+    const st = {
+      view: 'checking',
+      regStep: 1,
+      emailVerified: false,
+      verifiedEmail: '',
+      usernameTouched: false,
+      deviceInfo: {}
+    };
+
+    function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+    function showLoader(title, sub = 'Please wait...') {
+      document.getElementById('statusBox').innerHTML = `
+        <div class="spin"></div>
+        <div class="fh" style="font-size:15px;font-weight:800;color:var(--navy);">${esc(title)}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(sub)}</div>`;
+      document.getElementById('lockOverlay').classList.add('active');
+    }
+
+    function hideLoader() {
+      document.getElementById('lockOverlay').classList.remove('active');
+    }
+
+    /* Full Luxury Notification inside the Loader Area (e.g. Already Registered!) */
+    function showStatusCard({ iconType, title, message, primaryLabel, onPrimary, secondaryLabel, onSecondary }) {
+      const icoHtml = iconType === 'warn'
+        ? `<div style="width:52px;height:52px;border-radius:15px;background:var(--amber-bg);color:var(--amber);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg></div>`
+        : `<div style="width:52px;height:52px;border-radius:15px;background:var(--green-bg);color:var(--green);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.2 14.2L6.6 12l1.4-1.4 2.8 2.8 5.6-5.6 1.4 1.4-7 7z"/></svg></div>`;
+
+      document.getElementById('statusBox').innerHTML = `
+        ${icoHtml}
+        <div class="fh" style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:5px;">${esc(title)}</div>
+        <p style="font-size:12.8px;color:var(--muted);margin-bottom:16px;line-height:1.5;">${esc(message)}</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button type="button" class="btn btn-primary btn-full" id="scPrimaryBtn">${esc(primaryLabel)}</button>
+          ${secondaryLabel ? `<button type="button" class="btn btn-outline btn-full" id="scSecondaryBtn">${esc(secondaryLabel)}</button>` : ''}
+        </div>`;
+      document.getElementById('scPrimaryBtn').onclick = () => { hideLoader(); if (onPrimary) onPrimary(); };
+      if (secondaryLabel) {
+        document.getElementById('scSecondaryBtn').onclick = () => { hideLoader(); if (onSecondary) onSecondary(); };
+      }
+      document.getElementById('lockOverlay').classList.add('active');
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function showAlert(id, msg, type) {
+      const el = document.getElementById(id);
+      if (!msg) { el.className = 'alert'; el.textContent = ''; return; }
+      el.className = 'alert ' + type;
+      el.textContent = msg;
+    }
+
+    function enforce10Digits(input, counterId) {
+      input.value = input.value.replace(/\D/g, '').slice(0, 10);
+      const len = input.value.length;
+      const el = document.getElementById(counterId);
+      if (el) {
+        el.textContent = `${len}/10`;
+        el.classList.toggle('ok', len === 10);
+      }
+    }
+
+    function toggleEye(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const showing = inp.type === 'text';
+      inp.type = showing ? 'password' : 'text';
+      btn.style.color = showing ? 'var(--muted)' : 'var(--indigo)';
+    }
+
+    function showView(viewName) {
+      st.view = viewName;
+      document.getElementById('viewChecking').style.display = viewName === 'checking' ? 'block' : 'none';
+      document.getElementById('viewLogin').style.display = viewName === 'login' ? 'block' : 'none';
+      document.getElementById('viewRegister').style.display = viewName === 'register' ? 'block' : 'none';
+      document.getElementById('viewForgot').style.display = viewName === 'forgot' ? 'block' : 'none';
+
+      showAlert('loginAlert', '');
+      showAlert('regAlert', '');
+      showAlert('forgotAlert', '');
+      document.getElementById('unregBanner').classList.remove('open');
+
+      if (viewName === 'register') {
+        setRegStep(1);
+        loadCatalogs();
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function handleBackNav() {
+      if (st.view === 'register' && st.regStep > 1) {
+        setRegStep(st.regStep - 1);
+        return;
+      }
+      if (st.view === 'register' || st.view === 'forgot') {
+        showView('login');
+        return;
+      }
+      if (document.referrer && document.referrer.startsWith(window.location.origin) && !document.referrer.includes('login.html')) {
+        window.history.back();
+        return;
+      }
+      window.location.href = './index.html';
+    }
 
     async function apiCall(action, data = {}) {
       const res = await fetch(CONFIG.API_URL, {
@@ -360,23 +851,14 @@
       return json.data;
     }
 
-    function redirectAfterAuth(token) {
-      localStorage.setItem('pe_session_token', token);
-      const shareCode = new URLSearchParams(window.location.search).get('share');
-      const target = shareCode
-        ? `./study.html?share=${encodeURIComponent(shareCode)}`
-        : './study.html';
-      window.location.replace(target);
+    function redirectToClassroom(token) {
+      lsSet('pe_session_token', token);
+      const share = new URLSearchParams(window.location.search).get('share');
+      window.location.replace(share ? `./study.html?share=${encodeURIComponent(share)}` : './study.html');
     }
 
     async function collectDeviceTelemetry() {
-      const info = {
-        platform: navigator.platform || 'Web',
-        screen: window.screen ? `${window.screen.width}x${window.screen.height}` : '',
-        network: 'Online',
-        battery: 'N/A',
-        model: ''
-      };
+      const info = { platform: navigator.platform || 'Web', screen: window.screen ? `${screen.width}x${screen.height}` : '', network: 'Online', battery: 'N/A', model: '' };
       try {
         if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
           const hd = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion']);
@@ -385,186 +867,386 @@
         }
       } catch (e) {}
       try {
-        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-        if (conn) info.network = (conn.type || conn.effectiveType || 'online').toUpperCase();
+        const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (c) info.network = (c.type || c.effectiveType || 'online').toUpperCase();
       } catch (e) {}
       try {
         if (navigator.getBattery) {
-          const bat = await navigator.getBattery();
-          info.battery = Math.round(bat.level * 100) + '%' + (bat.charging ? ' (Charging)' : '');
+          const b = await navigator.getBattery();
+          info.battery = Math.round(b.level * 100) + '%' + (b.charging ? ' (Charging)' : '');
         }
       } catch (e) {}
-      deviceInfo = info;
-      const summary = [
-        info.model || info.platform,
-        info.network,
-        info.battery !== 'N/A' ? 'Bat ' + info.battery : ''
-      ].filter(Boolean).join(' • ');
-      document.getElementById('deviceSummary').textContent = summary || 'Ready';
+      st.deviceInfo = info;
     }
 
-    function showAlert(id, msg, type) {
-      const el = document.getElementById(id);
-      el.className = 'alert ' + type;
-      el.textContent = msg;
+    /* ============================================================
+       LOGIN FLOW + UNREGISTERED STUDENT HIGHLIGHT
+       ============================================================ */
+    async function handleLogin(e) {
+      e.preventDefault();
+      showAlert('loginAlert', '');
+      document.getElementById('unregBanner').classList.remove('open');
+
+      const mobile = document.getElementById('loginMobile').value.trim();
+      const pwd = document.getElementById('loginPassword').value.trim();
+
+      if (!/^\d{10}$/.test(mobile)) {
+        showAlert('loginAlert', 'Please enter an exact 10-digit mobile number.', 'error');
+        return;
+      }
+      if (pwd.length < 6) {
+        showAlert('loginAlert', 'Please enter your valid password (at least 6 characters).', 'error');
+        return;
+      }
+
+      showLoader('Signing You In...', 'Opening Parinaam Classroom');
+      try {
+        const res = await apiCall('loginStudent', {
+          mobile_number: mobile,
+          pin: pwd,
+          password: pwd,
+          device_telemetry: JSON.stringify(st.deviceInfo)
+        });
+        redirectToClassroom(res.token);
+      } catch (err) {
+        hideLoader();
+        const msg = String(err.message || 'Login failed');
+        if (/not found|not registered|no account|register|invalid mobile|does not exist/i.test(msg)) {
+          document.getElementById('unregBanner').classList.add('open');
+        } else {
+          showAlert('loginAlert', msg, 'error');
+        }
+      }
     }
 
-    function toggleMode(mode) {
-      document.getElementById('checkingView').style.display = 'none';
-      document.getElementById('loginView').style.display = mode === 'register' ? 'none' : 'block';
-      document.getElementById('registerView').style.display = mode === 'register' ? 'block' : 'none';
-      if (mode === 'register') loadCatalogs();
+    function jumpToRegisterWithMobile() {
+      const m = document.getElementById('loginMobile').value.trim();
+      showView('register');
+      if (m) {
+        const rm = document.getElementById('regMobile');
+        rm.value = m;
+        enforce10Digits(rm, 'regDigitCount');
+      }
+    }
+
+    /* ============================================================
+       3-STEP REGISTRATION FLOW
+       ============================================================ */
+    function setRegStep(step) {
+      st.regStep = step;
+      [1, 2, 3].forEach(n => {
+        document.getElementById('regStep' + n).style.display = (n === step) ? 'block' : 'none';
+        const pill = document.getElementById('sp' + n);
+        pill.classList.remove('active', 'done');
+        if (n < step) pill.classList.add('done');
+        if (n === step) pill.classList.add('active');
+      });
+      showAlert('regAlert', '');
+      window.scrollTo(0, 0);
+    }
+
+    function autoSuggestUsername() {
+      if (st.usernameTouched) return;
+      const name = document.getElementById('regName').value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+      document.getElementById('regUsername').value = name ? name.slice(0, 18) : '';
+    }
+    function cleanUsername(inp) {
+      st.usernameTouched = true;
+      inp.value = inp.value.toLowerCase().replace(/[^a-z0-9_.]/g, '').slice(0, 24);
+    }
+
+    function previewRegPhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (file.size > 4 * 1024 * 1024) {
+        showAlert('regAlert', 'Profile photo must be under 4 MB.', 'error');
+        input.value = '';
+        return;
+      }
+      document.getElementById('regPhotoLabel').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('regPhotoPreview').innerHTML = `<img src="${reader.result}" alt="Preview" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function nextRegStep(target) {
+      showAlert('regAlert', '');
+      if (target === 2) {
+        const name = document.getElementById('regName').value.trim();
+        const uname = document.getElementById('regUsername').value.trim();
+        const mobile = document.getElementById('regMobile').value.trim();
+        const email = document.getElementById('regEmail').value.trim().toLowerCase();
+
+        if (name.length < 2) { showAlert('regAlert', 'Please enter your full name.', 'error'); return; }
+        if (uname.length < 3) { showAlert('regAlert', 'Please choose a username (at least 3 characters).', 'error'); return; }
+        if (!/^\d{10}$/.test(mobile)) { showAlert('regAlert', 'Mobile number must be exactly 10 digits.', 'error'); return; }
+        if (!st.emailVerified || email !== st.verifiedEmail) {
+          showAlert('regAlert', 'Please verify your Email ID via OTP before continuing.', 'error');
+          return;
+        }
+      }
+      if (target === 3) {
+        if (!document.getElementById('regDob').value) { showAlert('regAlert', 'Please select your Date of Birth.', 'error'); return; }
+        if (!document.getElementById('regGender').value) { showAlert('regAlert', 'Please select your Gender.', 'error'); return; }
+        if (!document.getElementById('regState').value) { showAlert('regAlert', 'Please select your State.', 'error'); return; }
+        if (!document.getElementById('regDistrict').value.trim()) { showAlert('regAlert', 'Please enter your District.', 'error'); return; }
+      }
+      setRegStep(target);
     }
 
     async function loadCatalogs() {
-      const boardEl = document.getElementById('regBoard');
-      if (boardEl.options.length > 1) return;
+      const bEl = document.getElementById('regBoard');
+      if (bEl.options.length > 1) return;
       try {
         const cat = await apiCall('getRegistrationCatalogs');
-        boardEl.innerHTML = '<option value="">Select Board</option>' +
-          (cat.boards || []).map(b => `<option value="${b.board_id}">${b.board_name}</option>`).join('');
+        bEl.innerHTML = '<option value="">Select Board</option>' +
+          (cat.boards || []).map(b => `<option value="${esc(b.board_id)}">${esc(b.board_name)}</option>`).join('');
         document.getElementById('regClass').innerHTML = '<option value="">Select Class</option>' +
-          (cat.classes || []).map(c => `<option value="${c.class_level_id}">${c.level_name}</option>`).join('');
+          (cat.classes || []).map(c => `<option value="${esc(c.class_level_id)}">${esc(c.level_name)}</option>`).join('');
         document.getElementById('regStream').innerHTML = '<option value="">Select Stream</option>' +
-          (cat.streams || []).map(s => `<option value="${s.stream_id}">${s.stream_name}</option>`).join('');
+          (cat.streams || []).map(s => `<option value="${esc(s.stream_id)}">${esc(s.stream_name)}</option>`).join('');
       } catch (e) {
-        showAlert('regAlert', 'Could not load dropdowns: ' + e.message, 'error');
+        showAlert('regAlert', 'Could not load class/board list: ' + e.message, 'error');
       }
     }
 
-    async function sendOtp() {
+    async function sendRegOtp() {
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
       if (!email || !email.includes('@')) {
-        showAlert('regAlert', 'Please enter a valid Email ID first.', 'error');
+        showAlert('regAlert', 'Enter a valid Email ID first.', 'error');
         return;
       }
-      const btn = document.getElementById('sendOtpBtn');
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
+      showLoader('Sending Verification OTP...', `Sending to ${email}`);
       try {
         await apiCall('sendEmailOtp', { email });
-        document.getElementById('otpRow').style.display = 'block';
+        hideLoader();
+        document.getElementById('regOtpRow').style.display = 'block';
+        document.getElementById('sendRegOtpBtn').textContent = 'Resend';
         showAlert('regAlert', '6-digit OTP sent to ' + email + '. Check your Gmail inbox.', 'success');
-        btn.textContent = 'Resend OTP';
       } catch (e) {
-        showAlert('regAlert', e.message, 'error');
-        btn.textContent = 'Send OTP';
-      } finally {
-        btn.disabled = false;
+        hideLoader();
+        const msg = String(e.message || '');
+        if (/already|exist|registered/i.test(msg)) {
+          showAlreadyRegisteredCard(document.getElementById('regMobile').value.trim(), email);
+        } else {
+          showAlert('regAlert', msg, 'error');
+        }
       }
     }
 
-    async function verifyOtp() {
+    async function verifyRegOtp() {
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
       const otp = document.getElementById('regOtp').value.trim();
       if (!/^\d{6}$/.test(otp)) {
         showAlert('regAlert', 'Enter the 6-digit OTP sent to your email.', 'error');
         return;
       }
-      const btn = document.getElementById('verifyOtpBtn');
-      btn.disabled = true;
-      btn.textContent = 'Checking...';
+      showLoader('Verifying OTP...');
       try {
         await apiCall('verifyEmailOtp', { email, otp });
-        emailVerified = true;
-        verifiedEmailValue = email;
-        btn.textContent = 'Verified';
-        btn.classList.add('verified');
+        hideLoader();
+        st.emailVerified = true;
+        st.verifiedEmail = email;
         document.getElementById('regEmail').readOnly = true;
+        const vBtn = document.getElementById('verifyRegOtpBtn');
+        vBtn.textContent = 'Verified';
+        vBtn.classList.add('verified');
+        vBtn.disabled = true;
         showAlert('regAlert', 'Email verified successfully!', 'success');
       } catch (e) {
+        hideLoader();
         showAlert('regAlert', e.message, 'error');
-        btn.disabled = false;
-        btn.textContent = 'Verify';
       }
     }
 
-    async function handleLogin(e) {
-      e.preventDefault();
-      const mobile = document.getElementById('loginMobile').value.trim();
-      const pin = document.getElementById('loginPin').value.trim();
-      if (!/^\d{6}$/.test(pin)) {
-        showAlert('loginAlert', 'PIN must be 6 numeric digits.', 'error');
-        return;
-      }
-      const btn = document.getElementById('loginBtn');
-      btn.disabled = true;
-      btn.textContent = 'Signing in...';
-      try {
-        const res = await apiCall('loginStudent', {
-          mobile_number: mobile,
-          pin: pin,
-          device_telemetry: JSON.stringify(deviceInfo)
-        });
-        redirectAfterAuth(res.token);
-      } catch (err) {
-        showAlert('loginAlert', err.message, 'error');
-        btn.disabled = false;
-        btn.textContent = 'Login to Classroom';
-      }
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result).split(',')[1]);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    function showAlreadyRegisteredCard(mobile, email) {
+      showStatusCard({
+        iconType: 'warn',
+        title: 'Already Registered!',
+        message: 'An account with this Mobile Number or Email ID already exists on Parinaam Education. Please login to continue.',
+        primaryLabel: 'Go to Login →',
+        onPrimary: () => {
+          showView('login');
+          if (mobile) {
+            const lm = document.getElementById('loginMobile');
+            lm.value = mobile;
+            enforce10Digits(lm, 'loginDigitCount');
+          }
+        },
+        secondaryLabel: 'Forgot Password? Reset via Email',
+        onSecondary: () => {
+          showView('forgot');
+          if (email) document.getElementById('fpEmail').value = email;
+        }
+      });
     }
 
     async function handleRegister(e) {
       e.preventDefault();
+      showAlert('regAlert', '');
+
+      const mobile = document.getElementById('regMobile').value.trim();
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const pin = document.getElementById('regPin').value.trim();
-      const confirmPin = document.getElementById('regPinConfirm').value.trim();
+      const pwd = document.getElementById('regPassword').value.trim();
+      const confirmPwd = document.getElementById('regPasswordConfirm').value.trim();
 
-      if (!emailVerified || email !== verifiedEmailValue) {
-        showAlert('regAlert', 'Please verify your Email ID with OTP before registering.', 'error');
-        return;
-      }
-      if (!/^\d{6}$/.test(pin)) {
-        showAlert('regAlert', 'PIN must be exactly 6 numeric digits.', 'error');
-        return;
-      }
-      if (pin !== confirmPin) {
-        showAlert('regAlert', 'PIN and Confirm PIN do not match.', 'error');
-        return;
-      }
+      if (!/^\d{10}$/.test(mobile)) { setRegStep(1); showAlert('regAlert', 'Mobile number must be exactly 10 digits.', 'error'); return; }
+      if (!st.emailVerified || email !== st.verifiedEmail) { setRegStep(1); showAlert('regAlert', 'Please verify your Email OTP first.', 'error'); return; }
+      if (pwd.length < 6) { showAlert('regAlert', 'Password must be at least 6 characters.', 'error'); return; }
+      if (pwd !== confirmPwd) { showAlert('regAlert', 'Password and Confirm Password do not match.', 'error'); return; }
 
-      const btn = document.getElementById('regBtn');
-      btn.disabled = true;
-      btn.textContent = 'Creating Account...';
+      const extraProfile = {
+        full_name: document.getElementById('regName').value.trim(),
+        username: document.getElementById('regUsername').value.trim(),
+        date_of_birth: document.getElementById('regDob').value,
+        gender: document.getElementById('regGender').value,
+        preferred_language: document.getElementById('regLang').value,
+        state: document.getElementById('regState').value,
+        district: document.getElementById('regDistrict').value.trim(),
+        school_name: document.getElementById('regSchool').value.trim()
+      };
+
+      showLoader('Creating Your Account...', 'Setting up your Parinaam classroom');
       try {
         const res = await apiCall('registerStudent', {
-          mobile_number: document.getElementById('regMobile').value.trim(),
-          full_name: document.getElementById('regName').value.trim(),
+          mobile_number: mobile,
           email: email,
           board_id: document.getElementById('regBoard').value,
           class_level_id: document.getElementById('regClass').value,
           stream_id: document.getElementById('regStream').value,
-          school_name: document.getElementById('regSchool').value.trim(),
-          pin: pin,
-          device_telemetry: JSON.stringify(deviceInfo)
+          pin: pwd,
+          password: pwd,
+          device_telemetry: JSON.stringify(st.deviceInfo),
+          ...extraProfile
         });
-        showAlert('regAlert', 'Account created! Redirecting to classroom...', 'success');
-        redirectAfterAuth(res.token);
+
+        const token = res.token;
+
+        // Upload optional Profile Photo + sync complete personal details to Students sheet
+        const photoFile = document.getElementById('regPhotoFile').files[0];
+        if (photoFile) {
+          try {
+            showLoader('Uploading Profile Photo...', 'Almost ready');
+            const b64 = await fileToBase64(photoFile);
+            const up = await apiCall('uploadFileToDrive', {
+              token,
+              fileName: 'profile_' + mobile + '_' + photoFile.name,
+              mimeType: photoFile.type || 'image/jpeg',
+              base64Data: b64,
+              folderCategory: 'banner'
+            });
+            extraProfile.profile_image_drive_file_id = up.drive_file_id;
+          } catch (photoErr) {}
+        }
+
+        try {
+          showLoader('Saving Student Profile...', 'Opening Classroom');
+          await apiCall('updateStudentProfile', { token, ...extraProfile });
+        } catch (profErr) {}
+
+        redirectToClassroom(token);
       } catch (err) {
-        showAlert('regAlert', err.message, 'error');
-        btn.disabled = false;
-        btn.textContent = 'Complete Registration';
+        hideLoader();
+        const msg = String(err.message || '');
+        if (/already|exist|duplicate|registered/i.test(msg)) {
+          showAlreadyRegisteredCard(mobile, email);
+        } else {
+          showAlert('regAlert', msg, 'error');
+        }
       }
     }
 
+    /* ============================================================
+       FORGOT / RESET PASSWORD VIA EMAIL OTP
+       ============================================================ */
+    async function sendResetOtp() {
+      const email = document.getElementById('fpEmail').value.trim().toLowerCase();
+      if (!email || !email.includes('@')) {
+        showAlert('forgotAlert', 'Enter your registered Email ID first.', 'error');
+        return;
+      }
+      showLoader('Sending Reset OTP...', `Sending to ${email}`);
+      try {
+        await apiCall('sendPasswordResetOtp', { email });
+        hideLoader();
+        document.getElementById('fpEmail').readOnly = true;
+        document.getElementById('fpOtpBlock').style.display = 'block';
+        document.getElementById('sendFpOtpBtn').textContent = 'Resend';
+        showAlert('forgotAlert', '6-digit Password Reset OTP sent to ' + email + '. Check your inbox.', 'success');
+      } catch (err) {
+        hideLoader();
+        showAlert('forgotAlert', err.message, 'error');
+      }
+    }
+
+    async function handlePasswordReset(e) {
+      e.preventDefault();
+      showAlert('forgotAlert', '');
+
+      const email = document.getElementById('fpEmail').value.trim().toLowerCase();
+      const otp = document.getElementById('fpOtp').value.trim();
+      const newPwd = document.getElementById('fpNewPwd').value.trim();
+      const cPwd = document.getElementById('fpConfirmPwd').value.trim();
+
+      if (!/^\d{6}$/.test(otp)) { showAlert('forgotAlert', 'Enter the valid 6-digit OTP from your email.', 'error'); return; }
+      if (newPwd.length < 6) { showAlert('forgotAlert', 'New password must be at least 6 characters.', 'error'); return; }
+      if (newPwd !== cPwd) { showAlert('forgotAlert', 'Passwords do not match.', 'error'); return; }
+
+      showLoader('Resetting Password...', 'Securing your account');
+      try {
+        await apiCall('resetPasswordWithOtp', { email, otp, new_password: newPwd });
+        showStatusCard({
+          iconType: 'success',
+          title: 'Password Reset Successful!',
+          message: 'Your new password has been saved. You can now sign in with your 10-digit mobile number and new password.',
+          primaryLabel: 'Login Now →',
+          onPrimary: () => {
+            document.getElementById('fpEmail').readOnly = false;
+            document.getElementById('fpOtpBlock').style.display = 'none';
+            document.getElementById('fpOtp').value = '';
+            document.getElementById('fpNewPwd').value = '';
+            document.getElementById('fpConfirmPwd').value = '';
+            showView('login');
+          }
+        });
+      } catch (err) {
+        hideLoader();
+        showAlert('forgotAlert', err.message, 'error');
+      }
+    }
+
+    /* ============================================================
+       FAST 30-DAY AUTO-LOGIN BOOTSTRAP
+       ============================================================ */
     async function init() {
       collectDeviceTelemetry();
       const params = new URLSearchParams(window.location.search);
-      const requestedMode = params.get('mode') || 'login';
-      const token = localStorage.getItem('pe_session_token') || '';
+      const reqMode = params.get('mode') || 'login';
+      const token = lsGet('pe_session_token');
 
       if (token) {
         try {
           const val = await apiCall('validateSession', { token });
           if (val && val.valid) {
-            redirectAfterAuth(token);
+            redirectToClassroom(token);
             return;
           }
         } catch (e) {
-          localStorage.removeItem('pe_session_token');
+          lsDel('pe_session_token');
         }
       }
-      toggleMode(requestedMode);
+      showView(reqMode === 'register' ? 'register' : (reqMode === 'forgot' ? 'forgot' : 'login'));
     }
 
     init();
