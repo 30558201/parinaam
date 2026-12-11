@@ -1141,7 +1141,7 @@ D"></textarea>
     </div>
   </div>
 
-  <!-- I. Create Coupon Sheet -->
+ <!-- I. Create Coupon Sheet -->
   <div class="sheet-mask" id="createCouponSheet" onclick="if(event.target===this)closeSheet('createCouponSheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1150,11 +1150,37 @@ D"></textarea>
         <button class="x-btn" onclick="closeSheet('createCouponSheet')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <form onsubmit="submitNewCoupon(event)">
-        <div class="field"><label class="label">Coupon Code *</label><input class="input" id="cpCode" placeholder="e.g., PARINAAM100" style="text-transform:uppercase;" required /></div>
-        <div class="grid-2">
-          <div class="field"><label class="label">Discount (₹) *</label><input class="input" id="cpDiscount" type="number" min="1" placeholder="100" required /></div>
-          <div class="field"><label class="label">Max Uses (0 = Unlimited)</label><input class="input" id="cpMaxUses" type="number" min="0" value="0" required /></div>
+        <div class="field">
+          <label class="label">Coupon Code *</label>
+          <input class="input" id="cpCode" placeholder="e.g., PARINAAM1000" style="text-transform:uppercase;" required />
         </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="label">Discount Type *</label>
+            <select class="select" id="cpType" onchange="document.getElementById('cpValLabel').textContent = this.value === 'PCT' ? 'Discount (%) *' : 'Discount Amount (₹) *'">
+              <option value="FLAT">Flat Rupees (₹)</option>
+              <option value="PCT">Percentage (%)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" id="cpValLabel">Discount Amount (₹) *</label>
+            <input class="input" id="cpDiscount" type="number" min="1" placeholder="1000" required />
+          </div>
+        </div>
+        <div class="field">
+          <label class="label">Usage Limit *</label>
+          <select class="select" id="cpMaxUses">
+            <option value="1" selected>1 Time Use Only (Default — One-Time Coupon)</option>
+            <option value="2">2 Times</option>
+            <option value="5">5 Times</option>
+            <option value="10">10 Times</option>
+            <option value="50">50 Times</option>
+            <option value="0">Unlimited (Until Admin Blocks)</option>
+          </select>
+        </div>
+        <p style="font-size:11.5px;color:var(--muted);margin-bottom:12px;">
+          If coupon value covers full batch price (₹0 payable), the batch activates automatically. Unused balance is non-refundable.
+        </p>
         <button class="btn btn-primary btn-full" style="padding:11px;" type="submit">Activate Coupon</button>
       </form>
     </div>
@@ -2473,17 +2499,24 @@ D"></textarea>
       const coupons = adm.banners.filter(b => String(b.message_text || '').includes('[COUPON:'));
       document.getElementById('couponsListBox').innerHTML = coupons.length
         ? coupons.slice().reverse().map(b => {
-            const m = String(b.message_text).match(/\[COUPON:([A-Z0-9_-]+):(\d+):(\d+):(\d+)\]/i);
+            const m = String(b.message_text).match(/\[COUPON:([A-Z0-9_-]+)(?::(FLAT|PCT))?:(\d+):(\d+):(\d+)\]/i);
             if (!m) return '';
+            const code = m[1], type = (m[2] || 'FLAT').toUpperCase(), val = Number(m[3]), maxU = Number(m[4]), used = Number(m[5]);
             const active = b.status === 'visible';
+            const exhausted = maxU > 0 && used >= maxU;
+            const statusCls = !active ? 'b-red' : (exhausted ? 'b-amber' : 'b-green');
+            const statusTxt = !active ? 'Blocked' : (exhausted ? 'Used / Exhausted' : 'Live & Active');
+            const valLabel = type === 'PCT' ? `${val}% OFF` : `₹${val} OFF`;
+            const useLabel = maxU === 0 ? `Used ${used} • Unlimited` : `Used ${used} / ${maxU}`;
+
             return `<div class="row-card" style="cursor:default;">
               <div>
-                <span class="badge ${active ? 'b-green' : 'b-red'}">${active ? 'Live & Active' : 'Blocked'}</span>
-                <div class="fh" style="font-size:15.5px;font-weight:800;margin-top:3px;">${esc(m[1])} — ₹${esc(m[2])} OFF</div>
-                <div style="font-size:11.5px;color:var(--muted);">Max Uses: ${Number(m[3]) === 0 ? 'Unlimited (until blocked)' : m[3] + ' times'}</div>
+                <span class="badge ${statusCls}">${statusTxt}</span>
+                <div class="fh" style="font-size:15.5px;font-weight:800;margin-top:3px;">${esc(code)} — ${valLabel}</div>
+                <div style="font-size:11.5px;color:var(--muted);">${useLabel}</div>
               </div>
               <div style="display:flex;gap:6px;">
-                <button class="btn btn-outline btn-sm" onclick="navigator.clipboard?.writeText('${escAttr(m[1])}');showToast('Code copied!');">Copy</button>
+                <button class="btn btn-outline btn-sm" onclick="navigator.clipboard?.writeText('${escAttr(code)}');showToast('Code copied!');">Copy</button>
                 <button class="btn btn-sm ${active ? 'btn-danger' : 'btn-green'}" onclick="toggleBannerStatus('${escAttr(b.discussion_id)}', '${active ? 'hidden' : 'visible'}')">${active ? 'Block' : 'Unblock'}</button>
               </div>
             </div>`;
@@ -2494,17 +2527,23 @@ D"></textarea>
     async function submitNewCoupon(e) {
       e.preventDefault();
       const code = document.getElementById('cpCode').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-      const disc = Number(document.getElementById('cpDiscount').value || 0);
+      const type = document.getElementById('cpType').value;
+      const val = Number(document.getElementById('cpDiscount').value || 0);
       const maxU = Number(document.getElementById('cpMaxUses').value || 0);
-      if (!code || disc <= 0) { showToast('Enter valid code and discount.'); return; }
-      setLock(true, 'Activating Coupon...');
+      if (!code || val <= 0) { showToast('Enter valid code and discount.'); return; }
+      setLock(true, 'Creating Coupon...');
       try {
-        await apiCall('adminSendNotice', { title: `[COUPON:${code}:${disc}:${maxU}:0]`, message: `Coupon ${code} for ₹${disc} OFF`, target: 'PUBLIC' });
-        closeSheet('createCouponSheet'); document.getElementById('cpCode').value = '';
-        showToast(`Coupon ${code} is now LIVE!`); await syncAll(false); renderCouponsList();
-      } catch (err) { showToast(err.message); } finally { setLock(false); }
+        await apiCall('adminCreateCoupon', { code, type, value: val, max_uses: maxU });
+        closeSheet('createCouponSheet');
+        document.getElementById('cpCode').value = '';
+        document.getElementById('cpDiscount').value = '';
+        showToast(`Coupon ${code} is now LIVE!`);
+        await syncAll(false);
+        renderCouponsList();
+      } catch (err) { showToast(err.message); }
+      finally { setLock(false); }
     }
-
+    
     function switchNoticeTab(tab) {
       document.getElementById('ncNoticeTab').classList.toggle('active', tab === 'notices');
       document.getElementById('ncCommentTab').classList.toggle('active', tab === 'comments');
