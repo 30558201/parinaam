@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Study Classroom — Parinaam Education</title>
   <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/pw/AP1GczNjZIXoQzYIa0gdIVxRRN8MeFua_nRs9yyPZtEw1xmF-5OSq_-x8r9tt0KJ9creWG4Ue5G9OIrdp-nsaEocxqQvd1OlSa_NbPQRjvOJPM__i0s1xJcZv9slN4B4kP9sGPEnqTAAb_ChGJUitg3zhsQ=w613-h620-s-no-gm?authuser=0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,19 +11,19 @@
   <style>
     :root {
       --navy: #0D121F;
-      --navy-2: #172035;
+      --navy-2: #161E31;
       --indigo: #5A4BDA;
-      --indigo-dark: #4738C7;
+      --indigo-dark: #4637C4;
       --indigo-soft: #EEF0FF;
       --blue: #1B5CE6;
       --blue-soft: #EFF5FF;
       --bg: #F5F7FB;
       --card: #FFFFFF;
       --border: #E5E9F2;
-      --border-2: #D4DCEB;
-      --text: #111827;
-      --text-2: #374151;
-      --muted: #6B7280;
+      --border-2: #D3DCEB;
+      --text: #0F172A;
+      --text-2: #334155;
+      --muted: #64748B;
       --green: #15803D;
       --green-bg: #DCFCE7;
       --amber: #B45309;
@@ -31,32 +31,30 @@
       --red: #DC2626;
       --red-bg: #FEE2E2;
       --shadow-xs: 0 1px 3px rgba(13, 18, 31, 0.05);
-      --shadow-sm: 0 4px 14px rgba(13, 18, 31, 0.07);
-      --shadow-lg: 0 20px 44px rgba(13, 18, 31, 0.22);
+      --shadow-sm: 0 6px 18px rgba(13, 18, 31, 0.08);
+      --shadow-lg: 0 22px 48px rgba(13, 18, 31, 0.24);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body { height: 100%; }
+    html, body { min-height: 100%; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 72px;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       line-height: 1.42;
+      overflow-x: hidden;
     }
     h1, h2, h3, h4, .fh { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
 
-    /* Silent Top Sync Progress Bar (No intrusive popup on background sync) */
+    /* Silent Background Sync Progress Line */
     .top-progress {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 2.5px;
-      z-index: 950;
-      background: transparent;
+      z-index: 960;
       overflow: hidden;
       pointer-events: none;
       display: none;
@@ -66,22 +64,22 @@
       content: '';
       position: absolute;
       inset: 0;
-      width: 40%;
+      width: 38%;
       background: linear-gradient(90deg, transparent, #60A5FA, #818CF8, transparent);
-      animation: slideBar 1s infinite ease-in-out;
+      animation: slideBar 0.95s infinite ease-in-out;
     }
-    @keyframes slideBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
+    @keyframes slideBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(360%); } }
 
-    /* Blocking Action Loader (Disables all buttons only during real user actions) */
+    /* Screen-Lock Loader (Only for active user actions) */
     .lock-loader {
       position: fixed;
       inset: 0;
-      background: rgba(13, 18, 31, 0.42);
-      backdrop-filter: blur(2px);
+      background: rgba(13, 18, 31, 0.44);
+      backdrop-filter: blur(2.5px);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 920;
+      z-index: 940;
       pointer-events: all;
     }
     .lock-loader.active { display: flex; }
@@ -99,14 +97,51 @@
       color: var(--navy);
     }
     .spin {
-      width: 20px;
-      height: 20px;
+      width: 20px; height: 20px;
       border: 2.5px solid #E2E8F0;
       border-top-color: var(--indigo);
       border-radius: 50%;
       animation: spin 0.65s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Flying Notification Peek Banner (Drops in -> Flies into Bell Icon in ~1.3s) */
+    .notif-fly {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translate(-50%, -18px) scale(0.95);
+      opacity: 0;
+      z-index: 910;
+      width: min(92vw, 390px);
+      background: #FFFFFF;
+      border: 1px solid #C7CEFA;
+      border-radius: 14px;
+      padding: 10px 13px;
+      box-shadow: 0 14px 32px rgba(13, 18, 31, 0.18);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
+    }
+    .notif-fly.show {
+      display: flex;
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+    .notif-fly.flying {
+      transition: transform 0.56s cubic-bezier(0.55, 0.05, 0.67, 0.19), opacity 0.52s ease;
+      opacity: 0;
+    }
+    @keyframes bellShake {
+      0%, 100% { transform: rotate(0); }
+      20% { transform: rotate(18deg); }
+      45% { transform: rotate(-16deg); }
+      70% { transform: rotate(10deg); }
+      85% { transform: rotate(-6deg); }
+    }
+    .bell-ring { animation: bellShake 0.55s ease; }
 
     /* Global Admin Block Overlay */
     .blocked-overlay {
@@ -124,14 +159,16 @@
     }
     .blocked-overlay.open { display: flex; }
 
-    /* Persistent App Header (Always visible on every screen, ≡ never disappears) */
+    /* ============================================================
+       PERSISTENT TOP HEADER (≡ + Square PE Logo + Bell + Avatar)
+       ============================================================ */
     .app-header {
       background: var(--navy);
       color: #FFFFFF;
       position: sticky;
       top: 0;
-      z-index: 60;
-      box-shadow: 0 3px 14px rgba(13, 18, 31, 0.14);
+      z-index: 70;
+      box-shadow: 0 3px 14px rgba(13, 18, 31, 0.15);
     }
     .h-top {
       max-width: 1000px;
@@ -144,8 +181,7 @@
     }
     .h-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .h-icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 36px; height: 36px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -156,13 +192,12 @@
       cursor: pointer;
       position: relative;
       flex-shrink: 0;
-      transition: background 0.15s;
+      transition: background 0.14s;
     }
     .h-icon-btn:hover { background: rgba(255, 255, 255, 0.15); }
     .brand-box { display: flex; align-items: center; gap: 9px; cursor: pointer; min-width: 0; }
     .pe-logo {
-      width: 33px;
-      height: 33px;
+      width: 34px; height: 34px;
       border-radius: 9px;
       object-fit: cover;
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -188,22 +223,19 @@
     .h-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .notif-dot {
       position: absolute;
-      top: 7px;
-      right: 7px;
-      width: 7px;
-      height: 7px;
+      top: 6px; right: 6px;
+      width: 8px; height: 8px;
       border-radius: 50%;
       background: #EF4444;
       border: 1.5px solid var(--navy);
       display: none;
     }
     .avatar-chip {
-      width: 34px;
-      height: 34px;
+      width: 35px; height: 35px;
       border-radius: 50%;
       background: linear-gradient(135deg, #2563EB, #5A4BDA);
       color: #FFFFFF;
-      border: 2px solid rgba(255, 255, 255, 0.26);
+      border: 2px solid rgba(255, 255, 255, 0.28);
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
       font-size: 13px;
@@ -211,18 +243,26 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+      padding: 0;
     }
+    .avatar-chip img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* PW-Style Active Batch Selector Strip */
-    .batch-strip {
+    /* Sleek Redesigned Active Batch Bar (Shown ONLY on Home screen) */
+    .batch-strip-wrap {
       max-width: 1000px;
       margin: 0 auto;
-      padding: 5px 13px 10px;
+      padding: 2px 13px 11px;
+    }
+    .batch-strip-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 13px;
+      padding: 8px 10px 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
     .batch-trigger {
       flex: 1;
@@ -233,20 +273,32 @@
       color: #FFFFFF;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
-      gap: 1px;
+      align-items: center;
+      gap: 10px;
     }
+    .batch-trigger-ico {
+      width: 32px; height: 32px;
+      border-radius: 9px;
+      background: rgba(96, 165, 250, 0.18);
+      color: #93C5FD;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .batch-trigger-text { min-width: 0; flex: 1; }
     .batch-kicker {
       font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       color: #94A3B8;
       text-transform: uppercase;
+      display: block;
     }
-    .batch-name-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .batch-name-row { display: flex; align-items: center; gap: 5px; min-width: 0; margin-top: 1px; }
     .batch-active-name {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14.5px;
+      font-size: 13.8px;
       font-weight: 800;
       color: #FFFFFF;
       white-space: nowrap;
@@ -254,28 +306,33 @@
       text-overflow: ellipsis;
     }
     .all-batch-pill {
-      background: #FEF3C7;
-      color: #92400E;
+      background: linear-gradient(135deg, #FDE68A, #FCD34D);
+      color: #78350F;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.03em;
-      padding: 6px 11px;
-      border-radius: 999px;
+      padding: 7px 11px;
+      border-radius: 9px;
       border: none;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(252, 211, 77, 0.25);
     }
 
-    /* Main Content Container */
+    /* ============================================================
+       MAIN SHELL (Generous bottom padding — ZERO overlap with bottom nav!)
+       ============================================================ */
     .shell {
       max-width: 1000px;
       margin: 0 auto;
-      padding: 11px 12px 22px;
+      padding: 11px 12px calc(92px + var(--safe-bottom));
+    }
+    .shell.has-sticky-cta {
+      padding-bottom: calc(158px + var(--safe-bottom));
     }
 
-    /* Official Slim Wide Banner (Exact 613x76 ratio, zero distortion) */
+    /* Official Wide Banner (Exact 613x76 ratio) */
     .wide-banner {
       background: #FFFFFF;
       border: 1px solid var(--border);
@@ -294,40 +351,7 @@
       background: #FFFFFF;
     }
 
-    /* Single-Line Announcement Bar */
-    .notice-bar {
-      background: linear-gradient(90deg, #EEF0FF 0%, #FFFFFF 100%);
-      border: 1px solid #D9DDFD;
-      border-radius: 10px;
-      padding: 7px 11px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-    }
-    .notice-pill {
-      background: var(--indigo);
-      color: #FFFFFF;
-      font-size: 9px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 5px;
-      text-transform: uppercase;
-      flex-shrink: 0;
-    }
-    .notice-txt {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--navy);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      flex: 1;
-    }
-
-    /* Compact PW-Style 4x2 Quick Grid (Duotone Filled Icons) */
+    /* 4x2 Compact PW Quick Grid */
     .pw-grid {
       background: #FFFFFF;
       border: 1px solid var(--border);
@@ -355,15 +379,14 @@
       color: var(--text);
     }
     .q-ico {
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: transform 0.14s ease;
     }
-    .q-tile:active .q-ico { transform: scale(0.93); }
+    .q-tile:active .q-ico { transform: scale(0.92); }
     .ic-indigo { background: #EEF0FF; color: #5A4BDA; }
     .ic-blue { background: #EBF3FF; color: #1B5CE6; }
     .ic-green { background: #E7F8EE; color: #15803D; }
@@ -383,9 +406,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 13px 0 8px;
+      margin: 14px 0 9px;
       gap: 8px;
     }
+    .sec-h-wrap { display: flex; align-items: center; gap: 7px; }
     .sec-h {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 15px;
@@ -406,68 +430,104 @@
       gap: 2px;
     }
 
-    /* PW-Style Today's Uploads Cards (Compact) */
-    .today-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
-    .today-card {
+    /* Trending Animated Live Badge */
+    .trend-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(90deg, #FEF3C7, #FFEDD5);
+      color: #C2410C;
+      border: 1px solid #FDBA74;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .pulse-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #EA580C;
+      animation: pulseRing 1.5s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(234, 88, 12, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0); }
+    }
+
+    /* 2-Column Compact Today's Uploads Grid (Saves vertical space!) */
+    .today-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 760px) {
+      .today-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .today-box {
       background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 9px 11px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      box-shadow: var(--shadow-xs);
-      transition: border-color 0.14s;
-    }
-    .today-card:hover { border-color: #C7CEFA; }
-    .t-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
+      padding: 10px 10px 11px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .today-box:hover { border-color: #C7CEFA; transform: translateY(-2px); }
+    .today-box:active { transform: scale(0.98); }
+    .today-box-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .t-chip {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 800;
-      gap: 1px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
     }
-    .tb-pdf { background: #FEF2F2; color: #DC2626; }
-    .tb-html { background: #EFF6FF; color: #2563EB; }
-    .tb-video { background: #F3E8FF; color: #7C3AED; }
-    .tb-quiz { background: #ECFDF5; color: #059669; }
-    .t-body { flex: 1; min-width: 0; }
-    .t-meta {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
+    .tc-pdf { background: #FEF2F2; color: #DC2626; }
+    .tc-html { background: #EFF6FF; color: #2563EB; }
+    .tc-video { background: #F3E8FF; color: #7C3AED; }
+    .tc-quiz { background: #ECFDF5; color: #059669; }
     .new-dot {
       background: var(--green-bg);
       color: var(--green);
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 800;
-      padding: 1px 5px;
+      padding: 2px 5px;
       border-radius: 4px;
     }
-    .t-title {
+    .today-box-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--navy);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 32px;
+    }
+    .today-box-meta {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* PW-Style Batch Cards (Matches Reference Batch Catalog) */
+    /* Animated PW-Style Batch Cards */
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .batch-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -481,10 +541,13 @@
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow-xs);
+      animation: cardRise 0.32s ease both;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
+    .b-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: #C7CEFA; }
     .b-cover {
       height: 112px;
-      background: linear-gradient(135deg, #0D121F 0%, #1E3A8A 62%, #4338CA 100%);
+      background: linear-gradient(135deg, #0D121F 0%, #1E3A8A 58%, #4F46E5 100%);
       position: relative;
       display: flex;
       align-items: center;
@@ -492,6 +555,20 @@
       padding: 14px;
       text-align: center;
       cursor: pointer;
+      overflow: hidden;
+    }
+    .b-cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.12) 50%, transparent 65%);
+      transform: translateX(-100%);
+      animation: sheen 4.2s infinite;
+      pointer-events: none;
+    }
+    @keyframes sheen {
+      0%, 72% { transform: translateX(-100%); }
+      100% { transform: translateX(130%); }
     }
     .b-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .b-cover-txt {
@@ -501,12 +578,11 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
       font-size: 15.5px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
     }
     .b-pill {
       position: absolute;
-      top: 9px;
-      left: 9px;
+      top: 9px; left: 9px;
       z-index: 2;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 9.5px;
@@ -521,30 +597,10 @@
     .bp-blk { background: var(--red-bg); color: var(--red); }
 
     .b-body { padding: 11px 13px 12px; flex: 1; display: flex; flex-direction: column; }
-    .b-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 3px;
-    }
+    .b-top-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
     .b-cat { font-size: 10.8px; font-weight: 700; color: #C2410C; }
-    .b-mode {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 1px 6px;
-      border-radius: 5px;
-    }
-    .b-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 3px;
-      cursor: pointer;
-    }
+    .b-mode { font-size: 10px; font-weight: 700; color: var(--muted); border: 1px solid var(--border); padding: 1px 6px; border-radius: 5px; }
+    .b-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; font-weight: 800; color: var(--navy); margin-bottom: 3px; cursor: pointer; }
     .b-desc {
       font-size: 11.8px;
       color: var(--muted);
@@ -555,19 +611,53 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .b-foot {
-      padding-top: 9px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .b-foot { padding-top: 9px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .p-wrap { display: flex; flex-direction: column; }
     .p-row { display: flex; align-items: baseline; gap: 5px; }
     .p-now { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; font-weight: 800; color: var(--navy); }
     .p-mrp { font-size: 11px; color: var(--muted); text-decoration: line-through; }
     .p-off { font-size: 10px; font-weight: 700; color: var(--green); }
+
+    /* Search Batch Box */
+    .search-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .search-ico {
+      position: absolute;
+      left: 12px;
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 36px;
+      border: 1px solid var(--border-2);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #FFFFFF;
+      color: var(--text);
+      outline: none;
+      box-shadow: var(--shadow-xs);
+    }
+    .search-input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(90, 75, 218, 0.12); }
+    .search-clear {
+      position: absolute;
+      right: 9px;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: #F1F5F9;
+      color: var(--muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
 
     /* Buttons & Inputs */
     .btn {
@@ -594,7 +684,22 @@
     .btn-sm { padding: 6px 11px; font-size: 11.8px; border-radius: 8px; }
     .btn-full { width: 100%; }
 
-    .input, .textarea {
+    /* Circular Cross (×) Icon Button (Replaces plain "Close" text everywhere) */
+    .x-btn {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .x-btn:hover { background: #EEF2F7; }
+
+    .input, .textarea, .select {
       width: 100%;
       padding: 9px 11px;
       border: 1px solid var(--border-2);
@@ -605,33 +710,37 @@
       background: #FFFFFF;
       outline: none;
     }
-    .input:focus, .textarea:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(90, 75, 218, 0.12); }
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(90, 75, 218, 0.12); }
 
-    /* Sub-Page Top Bar */
+    /* Clean Focused Sub-Page Header Bar */
     .sub-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 11px;
-    }
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      margin-bottom: 12px;
       background: #FFFFFF;
       border: 1px solid var(--border);
-      color: var(--navy);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 11px;
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow-xs);
+    }
+    .sub-bar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .back-icon-btn {
+      width: 32px; height: 32px;
       border-radius: 9px;
+      background: #F1F5F9;
+      border: none;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .sub-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--navy);
       white-space: nowrap;
@@ -639,7 +748,7 @@
       text-overflow: ellipsis;
     }
 
-    /* Systematic List Cards (Subjects, Chapters, Content, Syllabus) */
+    /* Systematic List Cards */
     .row-card {
       background: #FFFFFF;
       border: 1px solid var(--border);
@@ -655,8 +764,7 @@
     }
     .row-card:hover { border-color: #C7CEFA; }
     .mono {
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       border-radius: 11px;
       background: var(--indigo-soft);
       color: var(--indigo);
@@ -695,7 +803,7 @@
       flex-shrink: 0;
     }
 
-    /* Filter Pills & PW Detail Tabs */
+    /* Pills & Tabs */
     .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 11px; scrollbar-width: none; }
     .pills::-webkit-scrollbar { display: none; }
     .pill {
@@ -734,57 +842,27 @@
     }
     .pw-tab.active { color: var(--indigo); border-bottom-color: var(--indigo); background: #FAFBFF; }
 
-    /* Sticky Batch CTA Bar */
+    /* Sticky Batch CTA Bar (Positioned cleanly above fixed bottom nav) */
     .sticky-cta {
       position: fixed;
-      bottom: 58px;
-      left: 0;
-      right: 0;
+      bottom: calc(60px + var(--safe-bottom));
+      left: 0; right: 0;
       background: #FFFFFF;
       border-top: 1px solid var(--border);
-      padding: 8px 13px;
-      z-index: 52;
+      padding: 9px 14px;
+      z-index: 62;
       box-shadow: 0 -6px 18px rgba(13, 18, 31, 0.08);
       display: none;
     }
-    .sticky-cta-in {
-      max-width: 1000px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .sticky-cta-in { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
-    /* Viewer & Modern 2026 Comment Section */
-    .viewer-box {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-xs);
-    }
+    /* Viewer & 2026 Comments */
+    .viewer-box { background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 12px; box-shadow: var(--shadow-xs); }
     .viewer-frame { width: 100%; height: 67vh; border: none; display: block; background: #FFFFFF; }
-    .panel-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-xs);
-    }
-    .composer {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-bottom: 11px;
-      border-bottom: 1px solid var(--border);
-    }
+    .panel-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 13px; margin-bottom: 12px; box-shadow: var(--shadow-xs); }
+    .composer { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding-bottom: 11px; border-bottom: 1px solid var(--border); }
     .c-av {
-      width: 30px;
-      height: 30px;
+      width: 30px; height: 30px;
       border-radius: 50%;
       background: var(--indigo-soft);
       color: var(--indigo);
@@ -802,24 +880,88 @@
     .c-time { font-size: 10.5px; color: var(--muted); margin-left: 6px; }
     .c-txt { font-size: 12.8px; color: var(--text-2); margin-top: 2px; line-height: 1.45; word-break: break-word; }
 
-    /* Slide-Out Persistent Drawer */
-    .drawer-mask {
+    /* ============================================================
+       FULL-SCREEN APP OVERLAYS (Profile Page & Notifications Page)
+       ============================================================ */
+    .full-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(13, 18, 31, 0.55);
+      background: var(--bg);
+      z-index: 200;
       display: none;
-      z-index: 120;
+      flex-direction: column;
+      animation: fadeSlide 0.18s ease-out;
     }
+    .full-overlay.open { display: flex; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .fo-header {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .fo-left { display: flex; align-items: center; gap: 10px; }
+    .fo-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px calc(32px + var(--safe-bottom));
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Profile Read-Only Card & Photo */
+    .prof-hero {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+    .prof-photo-ring {
+      width: 86px; height: 86px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      background: linear-gradient(135deg, #2563EB, #5A4BDA);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 3px solid #EEF0FF;
+      box-shadow: 0 8px 20px rgba(90, 75, 218, 0.22);
+    }
+    .prof-photo-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .info-k { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .info-v { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 700; color: var(--navy); text-align: right; word-break: break-word; }
+
+    /* Persistent Drawer */
+    .drawer-mask { position: fixed; inset: 0; background: rgba(13, 18, 31, 0.55); display: none; z-index: 150; }
     .drawer-mask.open { display: block; }
     .drawer {
       position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 280px;
-      max-width: 84vw;
+      top: 0; left: 0; bottom: 0;
+      width: 280px; max-width: 84vw;
       background: #FFFFFF;
-      z-index: 125;
+      z-index: 155;
       transform: translateX(-100%);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
@@ -827,42 +969,19 @@
       box-shadow: 12px 0 36px rgba(0, 0, 0, 0.22);
     }
     .drawer.open { transform: translateX(0); }
-    .drawer-head {
-      background: var(--navy);
-      color: #FFFFFF;
-      padding: 16px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .drawer-list {
-      padding: 9px;
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .drawer-head { background: var(--navy); color: #FFFFFF; padding: 16px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .drawer-list { padding: 9px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
     .d-item {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 10px 11px;
-      border-radius: 10px;
+      display: flex; align-items: center; gap: 11px;
+      padding: 10px 11px; border-radius: 10px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-      background: none;
-      border: none;
-      text-align: left;
-      cursor: pointer;
-      width: 100%;
-      text-decoration: none;
+      font-size: 13px; font-weight: 700;
+      color: var(--navy); background: none; border: none;
+      text-align: left; cursor: pointer; width: 100%; text-decoration: none;
     }
     .d-item:hover { background: var(--indigo-soft); color: var(--indigo); }
 
-    /* Bottom Sheets / Full-Overlap Modals */
+    /* Bottom Sheets */
     .sheet-mask {
       position: fixed;
       inset: 0;
@@ -870,18 +989,17 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
-      z-index: 140;
+      z-index: 180;
     }
     .sheet-mask.open { display: flex; }
     @media (min-width: 640px) { .sheet-mask { align-items: center; padding: 18px; } }
     .sheet-panel {
       background: #FFFFFF;
-      width: 100%;
-      max-width: 480px;
+      width: 100%; max-width: 480px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 20px 20px 0 0;
-      padding: 14px 16px 20px;
+      padding: 14px 16px calc(20px + var(--safe-bottom));
       box-shadow: var(--shadow-lg);
       animation: upIn 0.18s ease-out;
     }
@@ -890,31 +1008,34 @@
     .sheet-handle { width: 38px; height: 4px; border-radius: 99px; background: #CBD5E1; margin: 0 auto 10px; }
     .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .pick-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 8px;
-      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 12px; border: 1.5px solid var(--border);
+      border-radius: 12px; margin-bottom: 8px; cursor: pointer;
     }
-    .pick-row.active { border-color: var(--indigo); background: var(--indigo-soft); }
+    .pick-row.selected { border-color: var(--indigo); background: var(--indigo-soft); }
+    .radio-ring {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .pick-row.selected .radio-ring { border-color: var(--indigo); }
+    .pick-row.selected .radio-ring::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--indigo); }
     .sum-row { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; color: var(--text-2); }
 
-    /* Fixed 4-Tab Bottom Navigation */
+    /* Fixed 4-Tab Bottom Navigation Bar (With safe-area inset) */
     .bottom-nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 58px;
+      bottom: 0; left: 0; right: 0;
+      height: calc(60px + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
       background: #FFFFFF;
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      z-index: 55;
+      z-index: 65;
+      box-shadow: 0 -2px 12px rgba(13, 18, 31, 0.05);
     }
     .b-tab {
       display: flex;
@@ -937,15 +1058,14 @@
       content: '';
       position: absolute;
       top: 0;
-      width: 30px;
-      height: 2.5px;
+      width: 30px; height: 2.5px;
       border-radius: 0 0 4px 4px;
       background: var(--indigo);
     }
 
     .toast {
       position: fixed;
-      bottom: 68px;
+      bottom: calc(70px + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%);
       background: var(--navy);
@@ -955,7 +1075,7 @@
       font-size: 12px;
       font-weight: 600;
       display: none;
-      z-index: 300;
+      z-index: 350;
       max-width: 92vw;
       white-space: nowrap;
       overflow: hidden;
@@ -966,14 +1086,25 @@
 </head>
 <body>
 
-  <!-- Silent Background Sync Progress Line -->
+  <!-- Silent Background Sync Bar -->
   <div class="top-progress" id="topProgress"></div>
 
-  <!-- Screen-Lock Loader (Only for real blocking user actions) -->
+  <!-- Screen-Lock Loader -->
   <div class="lock-loader" id="lockLoader">
     <div class="loader-pill">
       <div class="spin"></div>
       <span id="loaderLabel">Please wait...</span>
+    </div>
+  </div>
+
+  <!-- Animated Notification Peek Banner (Drops in -> Flies into Bell Icon) -->
+  <div class="notif-fly" id="notifFlyToast" onclick="openNotificationsOverlay()">
+    <div style="width:34px;height:34px;border-radius:10px;background:var(--indigo-soft);color:var(--indigo);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6v-5a7 7 0 0 0-5.5-6.83V3a1.5 1.5 0 0 0-3 0v1.17A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="font-size:10px;font-weight:800;color:var(--indigo);text-transform:uppercase;letter-spacing:0.05em;">New Notification</div>
+      <div class="fh" id="notifFlyTitle" style="font-size:12.5px;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
     </div>
   </div>
 
@@ -983,14 +1114,14 @@
       <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8 0-1.85.63-3.55 1.69-4.9L16.9 18.31A7.902 7.902 0 0 1 12 20zm6.31-3.1L7.1 5.69A7.902 7.902 0 0 1 12 4c4.42 0 8 3.58 8 8 0 1.85-.63 3.55-1.69 4.9z"/></svg>
     </div>
     <h2 style="font-size:20px;margin-bottom:8px;">You Are Blocked by Admin</h2>
-    <p style="color:#CBD5E1;max-width:340px;font-size:13px;margin-bottom:18px;">Your classroom account has been restricted by Admin. Please contact support for help.</p>
+    <p style="color:#CBD5E1;max-width:340px;font-size:13px;margin-bottom:18px;">Your classroom account has been restricted by Admin. Contact support for review.</p>
     <div style="display:flex;gap:10px;">
       <a href="./doubts.html?tab=tickets" class="btn btn-outline">Contact Support</a>
       <button class="btn btn-primary" onclick="doLogout()">Logout</button>
     </div>
   </div>
 
-  <!-- Persistent App Header (Square PE Logo + Persistent ≡ Menu) -->
+  <!-- Persistent App Header (Always visible on every screen, ≡ never disappears) -->
   <header class="app-header">
     <div class="h-top">
       <div class="h-left">
@@ -1005,42 +1136,50 @@
           </div>
         </div>
       </div>
+
       <div class="h-right">
-        <button class="h-icon-btn" onclick="openSheet('noticesSheet')" aria-label="Notifications">
+        <button class="h-icon-btn" onclick="openAllBatches(true)" aria-label="Search Batches" title="Search Batches">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="h-icon-btn" id="notifBellBtn" onclick="openNotificationsOverlay()" aria-label="Notifications">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6v-5a7 7 0 0 0-5.5-6.83V3a1.5 1.5 0 0 0-3 0v1.17A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>
           <span class="notif-dot" id="notifDot"></span>
         </button>
-        <button class="avatar-chip" id="avatarInitial" onclick="openProfileSheet()">S</button>
+        <button class="avatar-chip" id="headerAvatarBtn" onclick="openProfileOverlay()" aria-label="Profile">S</button>
       </div>
     </div>
 
-    <!-- PW-Style Active Enrolled Batch Strip -->
-    <div class="batch-strip" id="batchStrip">
-      <button class="batch-trigger" onclick="openBatchPicker()">
-        <span class="batch-kicker">YOUR BATCH</span>
-        <span class="batch-name-row">
-          <span class="batch-active-name" id="activeBatchLabel">Select or Enroll a Batch</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.5" style="flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
-        </span>
-      </button>
-      <button class="all-batch-pill" onclick="openAllBatches()">ALL BATCHES</button>
+    <!-- Sleek Active Batch Selector Bar (Visible ONLY on Home Screen) -->
+    <div class="batch-strip-wrap" id="batchStrip">
+      <div class="batch-strip-card">
+        <button class="batch-trigger" onclick="openBatchPicker()">
+          <div class="batch-trigger-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V16l7 3.82L19 16v-3.82l-7 3.82-7-3.82z"/></svg>
+          </div>
+          <div class="batch-trigger-text">
+            <span class="batch-kicker">Active Classroom Batch</span>
+            <span class="batch-name-row">
+              <span class="batch-active-name" id="activeBatchLabel">Select or Enroll a Batch</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.5" style="flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </div>
+        </button>
+        <button class="all-batch-pill" onclick="openAllBatches()">ALL BATCHES</button>
+      </div>
     </div>
   </header>
 
-  <main class="shell">
+  <main class="shell" id="mainShell">
     <!-- ============================================================
-         VIEW 1: COMPACT HOME DASHBOARD (Zero subjects dumped here)
+         VIEW 1: HOME DASHBOARD
          ============================================================ -->
     <section id="viewHome">
-      <!-- Official Wide Banner (613x76 exact ratio) -->
+      <!-- Official Slim Wide Banner (613x76 exact ratio) -->
       <div class="wide-banner" onclick="openAllBatches()">
         <img src="https://lh3.googleusercontent.com/pw/AP1GczPzId8e81FmMZdgU6cWvuFKTrujA4xBDjVoy6ojTGdz6g26WMrfAdCSc-cBpfXTVGP7JqJindJm1G5aZXwIU20VS2_QZyfVitzMuqxJ3RxQTuBavLAxZeJ6bXUHfhlJVSSmuhpxAOmzQKYQrIeTnUg=w613-h76-s-no-gm?authuser=0" alt="Parinaam Education" />
       </div>
 
-      <!-- Optional Latest Announcement Strip -->
-      <div id="homeNoticeSlot"></div>
-
-      <!-- 4x2 PW-Style Quick Grid with Rich Filled/Duotone Icons -->
+      <!-- 4x2 Compact PW Quick Actions -->
       <div class="pw-grid">
         <button class="q-tile" onclick="openActiveBatchSubjects()">
           <div class="q-ico ic-indigo">
@@ -1099,29 +1238,51 @@
         </button>
       </div>
 
-      <!-- Today's Uploads (Compact PW Cards) -->
+      <!-- Today's Uploads (2-Column Horizontal Compact Grid) -->
       <div class="sec-bar">
-        <h2 class="sec-h" id="todayHeading">Today's Uploads</h2>
+        <div class="sec-h-wrap">
+          <h2 class="sec-h" id="todayHeading">Today's Uploads</h2>
+        </div>
         <button class="sec-more" onclick="openActiveBatchSubjects()">All Subjects &rsaquo;</button>
       </div>
-      <div class="today-list" id="todayList"></div>
+      <div class="today-grid" id="todayGrid"></div>
 
-      <!-- Trending & New Batches (Bottom of Home — NO subjects here) -->
+      <!-- Trending & New Batches (With Live Pulse Animation) -->
       <div class="sec-bar">
-        <h2 class="sec-h">Trending &amp; New Batches</h2>
+        <div class="sec-h-wrap">
+          <h2 class="sec-h">Trending Batches</h2>
+          <span class="trend-badge"><span class="pulse-dot"></span>NEW</span>
+        </div>
         <button class="sec-more" onclick="openAllBatches()">All Batches &rsaquo;</button>
       </div>
       <div class="batch-grid" id="trendingGrid"></div>
     </section>
 
     <!-- ============================================================
-         VIEW 2: ALL BATCHES CATALOG
+         VIEW 2: ALL BATCHES CATALOG + LIVE SEARCH BAR
          ============================================================ -->
     <section id="viewAllBatches" style="display:none;">
       <div class="sub-bar">
-        <button class="back-btn" onclick="goHome()">&larr; Home</button>
-        <span class="sub-title">All Batches</span>
+        <div class="sub-bar-left">
+          <button class="back-icon-btn" onclick="goHome()" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="sub-title">All Batches</span>
+        </div>
+        <span style="font-size:11.5px;font-weight:700;color:var(--muted);" id="batchCountLabel"></span>
       </div>
+
+      <!-- Search Batch Input -->
+      <div class="search-bar">
+        <span class="search-ico">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input class="search-input" id="batchSearchInput" placeholder="Search batches by name, course or mode..." oninput="onBatchSearchInput()" />
+        <button class="search-clear" id="batchSearchClear" onclick="clearBatchSearch()" aria-label="Clear search">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
       <div class="pills" id="batchFilterPills">
         <button class="pill active" onclick="renderAllBatches('all', this)">All Batches</button>
         <button class="pill" onclick="renderAllBatches('enrolled', this)">My Enrolled</button>
@@ -1134,10 +1295,15 @@
     <!-- ============================================================
          VIEW 3: BATCH DETAIL PAGE (Description | All Subjects | Tests)
          ============================================================ -->
-    <section id="viewBatchDetail" style="display:none;padding-bottom:66px;">
+    <section id="viewBatchDetail" style="display:none;">
       <div class="sub-bar">
-        <button class="back-btn" onclick="openAllBatches()">&larr; Batches</button>
-        <button class="btn btn-outline btn-sm" id="detailShareBtn">Share Batch</button>
+        <div class="sub-bar-left">
+          <button class="back-icon-btn" onclick="openAllBatches()" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="sub-title" id="detailBarTitle">Batch Details</span>
+        </div>
+        <button class="btn btn-outline btn-sm" id="detailShareBtn">Share</button>
       </div>
       <div id="batchDetailHero" style="margin-bottom:10px;"></div>
       <div class="pw-tabs">
@@ -1149,34 +1315,47 @@
     </section>
 
     <!-- ============================================================
-         VIEW 4: BATCH SUBJECTS (Systematic Step 1)
+         VIEW 4: SUBJECTS OF SELECTED BATCH (Focused — only top header!)
          ============================================================ -->
     <section id="viewSubjects" style="display:none;">
       <div class="sub-bar">
-        <button class="back-btn" onclick="goHome()">&larr; Home</button>
-        <span class="sub-title" id="subjectsTitle">All Subjects</span>
+        <div class="sub-bar-left">
+          <button class="back-icon-btn" onclick="goHome()" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="sub-title" id="subjectsTitle">All Subjects</span>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="openBatchPicker()">Switch</button>
       </div>
       <div id="subjectsList"></div>
     </section>
 
     <!-- ============================================================
-         VIEW 5: CHAPTERS OF A SUBJECT (Systematic Step 2)
+         VIEW 5: CHAPTERS OF A SUBJECT
          ============================================================ -->
     <section id="viewChapters" style="display:none;">
       <div class="sub-bar">
-        <button class="back-btn" onclick="backFromChapters()">&larr; Subjects</button>
-        <span class="sub-title" id="chaptersTitle">Chapters</span>
+        <div class="sub-bar-left">
+          <button class="back-icon-btn" onclick="backFromChapters()" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="sub-title" id="chaptersTitle">Chapters</span>
+        </div>
       </div>
       <div id="chaptersList"></div>
     </section>
 
     <!-- ============================================================
-         VIEW 6: CHAPTER CONTENT WITH LOCK CHECK (Systematic Step 3)
+         VIEW 6: CHAPTER CONTENT WITH LOCK CHECK
          ============================================================ -->
     <section id="viewContent" style="display:none;">
       <div class="sub-bar">
-        <button class="back-btn" onclick="switchView('viewChapters')">&larr; Chapters</button>
-        <span class="sub-title" id="chapterContentTitle">Chapter Material</span>
+        <div class="sub-bar-left">
+          <button class="back-icon-btn" onclick="switchView('viewChapters')" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="sub-title" id="chapterContentTitle">Chapter Material</span>
+        </div>
       </div>
       <div class="pills" id="chapterTypePills">
         <button class="pill active" onclick="renderChapterContent('all', this)">All</button>
@@ -1192,8 +1371,12 @@
          ============================================================ -->
     <section id="viewFreeHub" style="display:none;">
       <div class="sub-bar">
-        <button class="back-btn" onclick="goHome()">&larr; Home</button>
-        <span class="sub-title" id="freeHubTitle">Free Content</span>
+        <div class="sub-bar-left">
+          <button class="back-icon-btn" onclick="goHome()" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="sub-title" id="freeHubTitle">Free Content</span>
+        </div>
       </div>
       <div class="pills">
         <button class="pill active" id="fpAll" onclick="renderFreeHub('all', this)">All Free</button>
@@ -1205,12 +1388,16 @@
     </section>
 
     <!-- ============================================================
-         VIEW 8: SYLLABUS VIEWER (PDFs, Images & Weightage)
+         VIEW 8: SYLLABUS VIEWER
          ============================================================ -->
     <section id="viewSyllabus" style="display:none;">
       <div class="sub-bar">
-        <button class="back-btn" onclick="goHome()">&larr; Home</button>
-        <span class="sub-title">Syllabus</span>
+        <div class="sub-bar-left">
+          <button class="back-icon-btn" onclick="goHome()" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="sub-title">Syllabus</span>
+        </div>
       </div>
       <div id="syllabusList"></div>
     </section>
@@ -1220,19 +1407,23 @@
          ============================================================ -->
     <section id="viewViewer" style="display:none;">
       <div class="sub-bar">
-        <button class="back-btn" onclick="closeViewer()">&larr; Back</button>
-        <div style="display:flex;gap:7px;">
+        <div class="sub-bar-left">
+          <button class="back-icon-btn" onclick="closeViewer()" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="sub-title" id="viewerBarTitle">Viewer</span>
+        </div>
+        <div style="display:flex;gap:6px;">
           <button class="btn btn-outline btn-sm" id="viewerShareBtn">Share</button>
           <button class="btn btn-primary btn-sm" id="viewerDownloadBtn" style="display:none;">Download</button>
         </div>
       </div>
 
-      <h2 id="viewerTitle" style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:2px;"></h2>
+      <h2 id="viewerTitle" style="font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:2px;"></h2>
       <p id="viewerMeta" style="font-size:11.5px;color:var(--muted);margin-bottom:10px;"></p>
 
       <div class="viewer-box" id="viewerStage"></div>
 
-      <!-- Inline Doubt Box -->
       <div class="panel-card" id="inlineDoubtCard">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <span class="fh" style="font-size:13px;font-weight:700;color:var(--navy);">Have a doubt in this topic?</span>
@@ -1244,7 +1435,6 @@
         </div>
       </div>
 
-      <!-- Modern 2026 Comment Section -->
       <div class="panel-card" id="commentsSection">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
           <h3 class="fh" style="font-size:14px;font-weight:800;color:var(--navy);">
@@ -1261,12 +1451,16 @@
     </section>
 
     <!-- ============================================================
-         VIEW 10: BATCH DISCUSSION CHAT
+         VIEW 10: BATCH CHAT
          ============================================================ -->
     <section id="viewChat" style="display:none;">
       <div class="sub-bar">
-        <button class="back-btn" onclick="goHome()">&larr; Home</button>
-        <span class="sub-title">Batch Chat</span>
+        <div class="sub-bar-left">
+          <button class="back-icon-btn" onclick="goHome()" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="sub-title">Batch Discussion</span>
+        </div>
       </div>
       <div class="panel-card">
         <div class="composer">
@@ -1292,15 +1486,118 @@
     </div>
   </div>
 
+  <!-- ============================================================
+       FULL-SCREEN OVERLAY: MY PROFILE (Read-Only Default + Photo + Edit Mode)
+       ============================================================ -->
+  <div class="full-overlay" id="profileOverlay">
+    <div class="fo-header">
+      <div class="fo-left">
+        <button class="h-icon-btn" onclick="closeProfileOverlay()" aria-label="Back">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="fh" style="font-size:15.5px;font-weight:800;">My Profile</span>
+      </div>
+      <button class="h-icon-btn" onclick="closeProfileOverlay()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="fo-body">
+      <!-- Profile Hero Card -->
+      <div class="prof-hero">
+        <div class="prof-photo-ring" id="profPhotoRing">S</div>
+        <h2 class="fh" id="profDisplayName" style="font-size:18px;font-weight:800;color:var(--navy);">Student</h2>
+        <div id="profDisplayId" style="font-size:12px;color:var(--muted);margin-top:2px;">Student ID</div>
+        <div style="margin-top:12px;display:flex;justify-content:center;gap:8px;">
+          <button class="btn btn-primary btn-sm" id="toggleEditProfBtn" onclick="setProfileEditMode(true)">Edit Details</button>
+          <button class="btn btn-outline btn-sm" onclick="doLogout()" style="color:var(--red);border-color:#FECACA;">Logout</button>
+        </div>
+      </div>
+
+      <!-- Read-Only Professional Details View (Default!) -->
+      <div class="panel-card" id="profileReadCard">
+        <div class="fh" style="font-size:14px;font-weight:800;color:var(--navy);margin-bottom:6px;">Personal &amp; Academic Details</div>
+        <div class="info-row"><span class="info-k">Full Name</span><span class="info-v" id="roName">—</span></div>
+        <div class="info-row"><span class="info-k">Mobile Number</span><span class="info-v" id="roMobile">—</span></div>
+        <div class="info-row"><span class="info-k">Email ID</span><span class="info-v" id="roEmail">—</span></div>
+        <div class="info-row"><span class="info-k">School / Institute</span><span class="info-v" id="roSchool">—</span></div>
+        <div class="info-row"><span class="info-k">District</span><span class="info-v" id="roDistrict">—</span></div>
+        <div class="info-row"><span class="info-k">State</span><span class="info-v" id="roState">—</span></div>
+        <div class="info-row"><span class="info-k">Enrolled Batches</span><span class="info-v" id="roBatchCount">0</span></div>
+      </div>
+
+      <!-- Edit Details Form (Opens ONLY when clicking "Edit Details") -->
+      <div class="panel-card" id="profileEditCard" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <span class="fh" style="font-size:14.5px;font-weight:800;color:var(--navy);">Edit Profile Details</span>
+          <button class="x-btn" type="button" onclick="setProfileEditMode(false)" aria-label="Cancel Edit">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <form onsubmit="saveProfile(event)">
+          <div style="margin-bottom:10px;">
+            <label style="font-size:11.5px;font-weight:700;color:var(--text-2);display:block;margin-bottom:4px;">Profile Photo (Optional, JPG/PNG)</label>
+            <input class="input" id="profPhotoFile" type="file" accept="image/*" />
+          </div>
+          <div style="margin-bottom:10px;">
+            <label style="font-size:11.5px;font-weight:700;color:var(--text-2);display:block;margin-bottom:4px;">Full Name *</label>
+            <input class="input" id="profName" required />
+          </div>
+          <div style="margin-bottom:10px;">
+            <label style="font-size:11.5px;font-weight:700;color:var(--text-2);display:block;margin-bottom:4px;">School / Institute</label>
+            <input class="input" id="profSchool" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+            <div>
+              <label style="font-size:11.5px;font-weight:700;color:var(--text-2);display:block;margin-bottom:4px;">District</label>
+              <input class="input" id="profDistrict" />
+            </div>
+            <div>
+              <label style="font-size:11.5px;font-weight:700;color:var(--text-2);display:block;margin-bottom:4px;">State</label>
+              <input class="input" id="profState" />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-outline" style="flex:1;" onclick="setProfileEditMode(false)">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="flex:1.5;">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FULL-SCREEN OVERLAY: NOTIFICATIONS & ANNOUNCEMENTS
+       ============================================================ -->
+  <div class="full-overlay" id="noticesOverlay">
+    <div class="fo-header">
+      <div class="fo-left">
+        <button class="h-icon-btn" onclick="closeNotificationsOverlay()" aria-label="Back">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="fh" style="font-size:15.5px;font-weight:800;">Notifications</span>
+      </div>
+      <button class="h-icon-btn" onclick="closeNotificationsOverlay()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="fo-body" id="noticesList"></div>
+  </div>
+
   <!-- Persistent Left Slide-Out Drawer (≡ Menu) -->
   <div class="drawer-mask" id="drawerMask" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-head">
-      <img class="pe-logo" src="https://lh3.googleusercontent.com/pw/AP1GczNjZIXoQzYIa0gdIVxRRN8MeFua_nRs9yyPZtEw1xmF-5OSq_-x8r9tt0KJ9creWG4Ue5G9OIrdp-nsaEocxqQvd1OlSa_NbPQRjvOJPM__i0s1xJcZv9slN4B4kP9sGPEnqTAAb_ChGJUitg3zhsQ=w613-h620-s-no-gm?authuser=0" alt="PE" />
-      <div style="min-width:0;">
-        <div class="fh" id="drawerName" style="font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Hi, Student</div>
-        <div id="drawerSub" style="font-size:11px;color:#93C5FD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Parinaam Education</div>
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <img class="pe-logo" src="https://lh3.googleusercontent.com/pw/AP1GczNjZIXoQzYIa0gdIVxRRN8MeFua_nRs9yyPZtEw1xmF-5OSq_-x8r9tt0KJ9creWG4Ue5G9OIrdp-nsaEocxqQvd1OlSa_NbPQRjvOJPM__i0s1xJcZv9slN4B4kP9sGPEnqTAAb_ChGJUitg3zhsQ=w613-h620-s-no-gm?authuser=0" alt="PE" />
+        <div style="min-width:0;">
+          <div class="fh" id="drawerName" style="font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Hi, Student</div>
+          <div id="drawerSub" style="font-size:11px;color:#93C5FD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Parinaam Education</div>
+        </div>
       </div>
+      <button class="h-icon-btn" style="width:32px;height:32px;" onclick="toggleDrawer(false)" aria-label="Close Menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
     <div class="drawer-list">
       <button class="d-item" onclick="toggleDrawer(false); goHome();">
@@ -1339,7 +1636,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
         <span>Help &amp; Support</span>
       </a>
-      <button class="d-item" onclick="toggleDrawer(false); openProfileSheet();">
+      <button class="d-item" onclick="toggleDrawer(false); openProfileOverlay();">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>
         <span>My Profile</span>
       </button>
@@ -1355,18 +1652,21 @@
     </div>
   </aside>
 
-  <!-- PW-Style Active Batch Picker Sheet -->
+  <!-- Batch Picker Sheet (Select Batch -> Press Confirm / OK) -->
   <div class="sheet-mask" id="batchPickerSheet" onclick="if(event.target===this)closeSheet('batchPickerSheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">Switch Your Batch</h3>
-        <button class="btn btn-outline btn-sm" onclick="closeSheet('batchPickerSheet')">Close</button>
+        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">Select Your Batch</h3>
+        <button class="x-btn" onclick="closeSheet('batchPickerSheet')" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div id="batchPickerList"></div>
-      <button class="btn btn-primary btn-full" style="margin-top:8px;" onclick="closeSheet('batchPickerSheet'); openAllBatches();">
-        Explore All Batches
-      </button>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="closeSheet('batchPickerSheet'); openAllBatches();">All Batches</button>
+        <button class="btn btn-primary" id="confirmBatchBtn" style="flex:1.4;" onclick="confirmBatchSelection()">OK / Confirm</button>
+      </div>
     </div>
   </div>
 
@@ -1376,13 +1676,14 @@
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <h3 style="font-size:16.5px;font-weight:800;color:var(--navy);">Order Summary</h3>
-        <button class="btn btn-outline btn-sm" onclick="closeSheet('orderSheet')">Close</button>
+        <button class="x-btn" onclick="closeSheet('orderSheet')" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
 
       <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px;">Items in Cart</div>
       <div id="orderCartCard" style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:11px;"></div>
 
-      <!-- Apply Code / Coupon -->
       <div style="border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:11px;">
         <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:7px;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="#15803D"><path d="M21.41 11.58l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.84zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"/></svg>
@@ -1395,7 +1696,6 @@
         <div id="couponFeedback" style="font-size:11.5px;margin-top:6px;font-weight:600;"></div>
       </div>
 
-      <!-- Payment Summary -->
       <div style="border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:12px;">
         <div class="fh" style="font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:5px;">Payment Summary</div>
         <div class="sum-row"><span>Price (1 item)</span><span id="osMrp">₹0</span></div>
@@ -1407,10 +1707,9 @@
         </div>
       </div>
 
-      <!-- Post-Continue Ticket Instructions -->
       <div id="orderNextStep" style="display:none;background:var(--indigo-soft);border:1px solid #C7CEFA;border-radius:12px;padding:12px;font-size:12.5px;color:var(--navy);margin-bottom:10px;line-height:1.5;">
         <strong>Activation Process:</strong><br />
-        Go to the <strong>Doubts &amp; Support</strong> section and raise a support ticket. Your batch &amp; coupon details are already copied — our team will guide you through activation and unlock this batch immediately.
+        Go to the <strong>Doubts &amp; Support</strong> section and raise a ticket. Your batch &amp; coupon details are copied — our team will share the full activation steps and unlock your batch.
         <a id="orderTicketBtn" href="./doubts.html?tab=tickets" class="btn btn-primary btn-full" style="margin-top:9px;">Go to Support &amp; Raise Ticket &rarr;</a>
       </div>
 
@@ -1422,7 +1721,12 @@
   <div class="sheet-mask" id="lockedSheet" onclick="if(event.target===this)closeSheet('lockedSheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
-      <div style="text-align:center;padding:6px 4px 10px;">
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="x-btn" onclick="closeSheet('lockedSheet')" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div style="text-align:center;padding:2px 4px 10px;">
         <div style="width:46px;height:46px;border-radius:13px;background:var(--amber-bg);color:var(--amber);display:inline-flex;align-items:center;justify-content:center;margin-bottom:9px;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 2-2 2 2 0 0 1-2 2zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2z"/></svg>
         </div>
@@ -1433,51 +1737,6 @@
           <button class="btn btn-primary" style="flex:1.5;" id="lockedCtaBtn">Enroll Now</button>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Notifications & Notices Full Sheet -->
-  <div class="sheet-mask" id="noticesSheet" onclick="if(event.target===this)closeSheet('noticesSheet')">
-    <div class="sheet-panel">
-      <div class="sheet-handle"></div>
-      <div class="sheet-head">
-        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">Notifications &amp; Announcements</h3>
-        <button class="btn btn-outline btn-sm" onclick="closeSheet('noticesSheet')">Close</button>
-      </div>
-      <div id="noticesList"></div>
-    </div>
-  </div>
-
-  <!-- Profile Sheet -->
-  <div class="sheet-mask" id="profileSheet" onclick="if(event.target===this)closeSheet('profileSheet')">
-    <div class="sheet-panel">
-      <div class="sheet-handle"></div>
-      <div class="sheet-head">
-        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">Student Profile</h3>
-        <button class="btn btn-outline btn-sm" onclick="closeSheet('profileSheet')">Close</button>
-      </div>
-      <div id="profileMeta" style="background:var(--bg);padding:10px 12px;border-radius:10px;font-size:12px;color:var(--muted);margin-bottom:11px;"></div>
-      <form onsubmit="saveProfile(event)">
-        <div style="margin-bottom:9px;">
-          <label style="font-size:11.5px;font-weight:600;display:block;margin-bottom:3px;">Full Name</label>
-          <input class="input" id="profName" required />
-        </div>
-        <div style="margin-bottom:9px;">
-          <label style="font-size:11.5px;font-weight:600;display:block;margin-bottom:3px;">School / Institute</label>
-          <input class="input" id="profSchool" />
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
-          <div>
-            <label style="font-size:11.5px;font-weight:600;display:block;margin-bottom:3px;">District</label>
-            <input class="input" id="profDistrict" />
-          </div>
-          <div>
-            <label style="font-size:11.5px;font-weight:600;display:block;margin-bottom:3px;">State</label>
-            <input class="input" id="profState" />
-          </div>
-        </div>
-        <button class="btn btn-primary btn-full" type="submit">Save Profile</button>
-      </form>
     </div>
   </div>
 
@@ -1508,7 +1767,7 @@
       API_URL: 'https://script.google.com/macros/s/AKfycbyS5CQL-zaJ7boEEG1lKyWjbdKrkt3Ac9LZANs1qY_EV-Otp5d_az57vz-JWORKuso/exec',
       SITE_ORIGIN: 'https://edu.vishalsurya.com',
       LOGO_URL: 'https://lh3.googleusercontent.com/pw/AP1GczNjZIXoQzYIa0gdIVxRRN8MeFua_nRs9yyPZtEw1xmF-5OSq_-x8r9tt0KJ9creWG4Ue5G9OIrdp-nsaEocxqQvd1OlSa_NbPQRjvOJPM__i0s1xJcZv9slN4B4kP9sGPEnqTAAb_ChGJUitg3zhsQ=w613-h620-s-no-gm?authuser=0',
-      SNAP_KEY: 'pe_study_snap_v4'
+      SNAP_KEY: 'pe_study_snap_v5'
     };
 
     const app = {
@@ -1523,6 +1782,8 @@
       enrolledIds: [],
       blockedBatches: {},
       currentBatchId: '',
+      pendingBatchId: '',
+      batchFilter: 'all',
       latestFeed: [],
       freePreviews: [],
       syllabus: [],
@@ -1537,6 +1798,7 @@
       prevView: 'viewHome',
       orderBatch: null,
       appliedCoupon: null,
+      notifAnimated: false,
       cache: { classrooms: {}, chapters: {}, comments: {} }
     };
 
@@ -1579,17 +1841,19 @@
       document.getElementById('drawerMask').classList.toggle('open', open);
       document.getElementById('drawer').classList.toggle('open', open);
     }
-    function openSheet(id) {
-      document.getElementById(id).classList.add('open');
-      if (id === 'noticesSheet') document.getElementById('notifDot').style.display = 'none';
-    }
+    function openSheet(id) { document.getElementById(id).classList.add('open'); }
     function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
 
     function switchView(id) {
       const ids = ['viewHome', 'viewAllBatches', 'viewBatchDetail', 'viewSubjects', 'viewChapters', 'viewContent', 'viewFreeHub', 'viewSyllabus', 'viewViewer', 'viewChat'];
       ids.forEach(v => { document.getElementById(v).style.display = (v === id) ? 'block' : 'none'; });
-      document.getElementById('stickyCta').style.display = (id === 'viewBatchDetail') ? 'block' : 'none';
-      document.getElementById('batchStrip').style.display = (id === 'viewHome' || id === 'viewSubjects') ? 'flex' : 'none';
+
+      const isDetail = (id === 'viewBatchDetail');
+      document.getElementById('stickyCta').style.display = isDetail ? 'block' : 'none';
+      document.getElementById('mainShell').classList.toggle('has-sticky-cta', isDetail);
+
+      // Hide active batch strip on ALL sub-views (e.g. All Subjects) — keep ONLY clean top header!
+      document.getElementById('batchStrip').style.display = (id === 'viewHome') ? 'block' : 'none';
 
       const studyViews = ['viewHome', 'viewSubjects', 'viewChapters', 'viewContent', 'viewFreeHub', 'viewSyllabus', 'viewViewer', 'viewChat'];
       document.getElementById('bTabStudy').classList.toggle('active', studyViews.includes(id));
@@ -1651,9 +1915,6 @@
       app.blockedBatches = blocked;
     }
 
-    /* ============================================================
-       SNAPSHOT CACHING (< 20ms Startup)
-       ============================================================ */
     function saveSnap() {
       if (app.guestMode) return;
       try {
@@ -1677,13 +1938,21 @@
     /* ============================================================
        HOME & PERSISTENT SHELL RENDERING
        ============================================================ */
+    function renderAvatarContent(el, fullName, photoId) {
+      if (photoId) {
+        el.innerHTML = `<img src="https://lh3.googleusercontent.com/d/${escAttr(photoId)}" alt="${escAttr(fullName)}" onerror="this.remove();this.parentElement.textContent='${escAttr(fullName.charAt(0).toUpperCase())}';" />`;
+      } else {
+        el.textContent = fullName.charAt(0).toUpperCase();
+      }
+    }
+
     function renderAllHome() {
       parseDirectives(app.banners);
 
       const fullName = app.guestMode ? 'Guest' : ((app.profile && app.profile.full_name) || 'Student');
-      const initChar = fullName.charAt(0).toUpperCase();
-      document.getElementById('avatarInitial').textContent = initChar;
-      document.getElementById('composerAvatar').textContent = initChar;
+      const photoId = (app.profile && app.profile.profile_image_drive_file_id) || '';
+      renderAvatarContent(document.getElementById('headerAvatarBtn'), fullName, photoId);
+      document.getElementById('composerAvatar').textContent = fullName.charAt(0).toUpperCase();
       document.getElementById('drawerName').textContent = app.guestMode ? 'Guest Mode' : ('Hi, ' + fullName);
       document.getElementById('drawerSub').textContent = app.guestMode
         ? 'Login to unlock full access'
@@ -1720,53 +1989,17 @@
       } catch (e) {}
     }
 
-    function openBatchPicker() {
-      const enrolled = app.allBatches.filter(b => isEnrolled(b.batch_id));
-      const box = document.getElementById('batchPickerList');
-      box.innerHTML = enrolled.length
-        ? enrolled.map(b => {
-            const act = b.batch_id === app.currentBatchId;
-            return `
-              <div class="pick-row ${act ? 'active' : ''}" onclick="chooseBatch('${escAttr(b.batch_id)}')">
-                <div style="min-width:0;">
-                  <div class="fh" style="font-size:14px;font-weight:800;color:var(--navy);">${esc(b.batch_name)}</div>
-                  <div style="font-size:11px;color:var(--muted);">${isBatchFree(b) ? 'Free Batch (₹0)' : 'Paid Batch'} • Enrolled</div>
-                </div>
-                <span style="font-size:11.5px;font-weight:800;color:${act ? 'var(--indigo)' : 'var(--muted)'};">${act ? 'Active' : 'Select'}</span>
-              </div>`;
-          }).join('')
-        : `<p style="text-align:center;font-size:12.5px;color:var(--muted);padding:16px 6px;">No batch enrolled yet. Tap below to enroll in a Free (₹0) or Paid batch.</p>`;
-      openSheet('batchPickerSheet');
-    }
-
-    function chooseBatch(batchId) {
-      app.currentBatchId = batchId;
-      lsSet('pe_active_batch', batchId);
-      closeSheet('batchPickerSheet');
-      renderAllHome();
-      showToast('Active batch switched');
-    }
-
+    /* ============================================================
+       NOTIFICATIONS PEEK -> FLY INTO BELL ICON ANIMATION
+       ============================================================ */
     function renderAnnouncements() {
       const visible = (app.banners || []).filter(b => {
         const t = String(b.message_text || '');
         return !t.includes('[COUPON:') && !t.includes('[BATCH_BLOCK:');
       });
-      document.getElementById('notifDot').style.display = visible.length ? 'block' : 'none';
 
-      const slot = document.getElementById('homeNoticeSlot');
-      if (visible.length) {
-        const raw = String(visible[0].message_text || '').replace(/^\[(BANNER|NOTICE)\]\[[^\]]+\]\s*/, '');
-        const clean = raw.replace(/\[IMG:[^\]]+\]/g, '').replace(/\[LINK:[^\]]+\]/g, '').trim();
-        slot.innerHTML = `
-          <div class="notice-bar" onclick="openSheet('noticesSheet')">
-            <span class="notice-pill">Notice</span>
-            <span class="notice-txt">${esc(clean.split('\n')[0] || 'Latest Update')}</span>
-            <span style="font-size:11px;font-weight:700;color:var(--indigo);flex-shrink:0;">View &rsaquo;</span>
-          </div>`;
-      } else {
-        slot.innerHTML = '';
-      }
+      const dot = document.getElementById('notifDot');
+      dot.style.display = visible.length ? 'block' : 'none';
 
       document.getElementById('noticesList').innerHTML = visible.length
         ? visible.map(b => {
@@ -1776,54 +2009,149 @@
             const imgM = cleaned.match(/\[IMG:([^\]]+)\]/);
             const lines = cleaned.replace(/\[IMG:[^\]]+\]/g, '').replace(/\[LINK:[^\]]+\]/g, '').trim().split('\n');
             return `
-              <div style="border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:8px;background:#FAFBFD;">
-                <span class="chip-tag">${isB ? 'Announcement' : 'Notice'}</span>
-                ${imgM ? `<img src="https://lh3.googleusercontent.com/d/${escAttr(imgM[1])}" style="width:100%;max-height:150px;object-fit:cover;border-radius:8px;margin:5px 0;" alt="Banner">` : ''}
-                <div class="fh" style="font-size:13.5px;font-weight:800;color:var(--navy);">${esc(lines[0] || '')}</div>
-                ${lines.length > 1 ? `<div style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(lines.slice(1).join(' '))}</div>` : ''}
+              <div class="panel-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                  <span class="chip-tag">${isB ? 'Announcement' : 'Notice'}</span>
+                  <span style="font-size:11px;color:var(--muted);">${ago(b.created_at)}</span>
+                </div>
+                ${imgM ? `<img src="https://lh3.googleusercontent.com/d/${escAttr(imgM[1])}" style="width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin:6px 0;" alt="Banner">` : ''}
+                <div class="fh" style="font-size:14.5px;font-weight:800;color:var(--navy);">${esc(lines[0] || '')}</div>
+                ${lines.length > 1 ? `<div style="font-size:12.8px;color:var(--text-2);margin-top:4px;line-height:1.5;">${esc(lines.slice(1).join(' '))}</div>` : ''}
               </div>`;
           }).join('')
-        : `<p style="text-align:center;color:var(--muted);font-size:13px;padding:18px 0;">No announcements right now.</p>`;
+        : `<div class="panel-card" style="text-align:center;color:var(--muted);font-size:13px;padding:28px 16px;">No notifications yet.</div>`;
+
+      // Trigger one-time fly-into-bell animation on app open if notifications exist
+      if (visible.length && !app.notifAnimated) {
+        app.notifAnimated = true;
+        const raw0 = String(visible[0].message_text || '').replace(/^\[(BANNER|NOTICE)\]\[[^\]]+\]\s*/, '');
+        const headline = raw0.replace(/\[IMG:[^\]]+\]/g, '').replace(/\[LINK:[^\]]+\]/g, '').trim().split('\n')[0] || 'New announcement available';
+        triggerNotifFlyAnimation(headline);
+      }
     }
 
+    function triggerNotifFlyAnimation(headline) {
+      const fly = document.getElementById('notifFlyToast');
+      const bell = document.getElementById('notifBellBtn');
+      document.getElementById('notifFlyTitle').textContent = headline;
+
+      fly.classList.remove('flying', 'show');
+      fly.style.transform = '';
+      fly.style.display = 'flex';
+      requestAnimationFrame(() => fly.classList.add('show'));
+
+      setTimeout(() => {
+        if (!fly.classList.contains('show')) return;
+        const fr = fly.getBoundingClientRect();
+        const br = bell.getBoundingClientRect();
+        const dx = (br.left + br.width / 2) - (fr.left + fr.width / 2);
+        const dy = (br.top + br.height / 2) - (fr.top + fr.height / 2);
+
+        fly.classList.add('flying');
+        fly.style.transform = `translate(calc(-50% + ${dx}px), ${dy}px) scale(0.14)`;
+
+        setTimeout(() => {
+          fly.style.display = 'none';
+          fly.classList.remove('show', 'flying');
+          fly.style.transform = '';
+          bell.classList.remove('bell-ring');
+          void bell.offsetWidth;
+          bell.classList.add('bell-ring');
+        }, 560);
+      }, 1350);
+    }
+
+    function openNotificationsOverlay() {
+      document.getElementById('notifFlyToast').style.display = 'none';
+      document.getElementById('notifDot').style.display = 'none';
+      document.getElementById('noticesOverlay').classList.add('open');
+    }
+    function closeNotificationsOverlay() {
+      document.getElementById('noticesOverlay').classList.remove('open');
+    }
+
+    /* ============================================================
+       BATCH PICKER WITH EXPLICIT OK / CONFIRM BUTTON
+       ============================================================ */
+    function openBatchPicker() {
+      const enrolled = app.allBatches.filter(b => isEnrolled(b.batch_id));
+      app.pendingBatchId = app.currentBatchId || (enrolled[0] ? enrolled[0].batch_id : '');
+      renderBatchPickerRows(enrolled);
+      document.getElementById('confirmBatchBtn').disabled = !enrolled.length;
+      openSheet('batchPickerSheet');
+    }
+
+    function renderBatchPickerRows(enrolled) {
+      const box = document.getElementById('batchPickerList');
+      if (!enrolled.length) {
+        box.innerHTML = `<p style="text-align:center;font-size:12.5px;color:var(--muted);padding:16px 6px;">No batch enrolled yet. Tap "All Batches" to enroll in a Free (₹0) or Paid batch.</p>`;
+        return;
+      }
+      box.innerHTML = enrolled.map(b => {
+        const sel = b.batch_id === app.pendingBatchId;
+        return `
+          <div class="pick-row ${sel ? 'selected' : ''}" onclick="highlightBatchOption('${escAttr(b.batch_id)}')">
+            <div style="min-width:0;">
+              <div class="fh" style="font-size:14px;font-weight:800;color:var(--navy);">${esc(b.batch_name)}</div>
+              <div style="font-size:11px;color:var(--muted);">${isBatchFree(b) ? 'Free Batch (₹0)' : 'Paid Batch'} • Enrolled</div>
+            </div>
+            <div class="radio-ring"></div>
+          </div>`;
+      }).join('');
+    }
+
+    function highlightBatchOption(batchId) {
+      app.pendingBatchId = batchId;
+      const enrolled = app.allBatches.filter(b => isEnrolled(b.batch_id));
+      renderBatchPickerRows(enrolled);
+    }
+
+    function confirmBatchSelection() {
+      if (!app.pendingBatchId) return;
+      app.currentBatchId = app.pendingBatchId;
+      lsSet('pe_active_batch', app.currentBatchId);
+      closeSheet('batchPickerSheet');
+      renderAllHome();
+      showToast('Batch selected!');
+      if (document.getElementById('viewSubjects').style.display === 'block') {
+        openActiveBatchSubjects();
+      }
+    }
+
+    /* ============================================================
+       TODAY'S UPLOADS — 2-BOX HORIZONTAL COMPACT GRID
+       ============================================================ */
     function renderTodayUploads() {
-      const box = document.getElementById('todayList');
+      const grid = document.getElementById('todayGrid');
       const items = (app.latestFeed || []).filter(i => !i.batch_id || isEnrolled(i.batch_id));
       const tCount = items.filter(i => i.is_uploaded_today).length;
       document.getElementById('todayHeading').textContent = tCount > 0
         ? `Today's Uploads (${tCount})`
-        : `Recent Uploads (${items.length})`;
+        : `Latest Uploads (${items.length})`;
 
       if (!items.length) {
-        box.innerHTML = `
-          <div class="today-card" onclick="openAllBatches()">
-            <div class="t-badge tb-html">NEW</div>
-            <div class="t-body">
-              <div class="t-meta">Parinaam Classroom</div>
-              <div class="t-title">Enroll in a Free (₹0) or Paid Batch to start studying</div>
-            </div>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+        grid.innerHTML = `
+          <div class="today-box" style="grid-column:1/-1;" onclick="openAllBatches()">
+            <div class="today-box-top"><span class="t-chip tc-html">GET STARTED</span></div>
+            <div class="today-box-title" style="min-height:auto;">Enroll in a Free (₹0) or Paid Batch to see daily uploads</div>
+            <div class="today-box-meta">Tap to explore all batches &rsaquo;</div>
           </div>`;
         return;
       }
 
-      const shown = items.slice(0, 3);
+      const shown = items.slice(0, 4);
       window._todayItems = shown;
-      box.innerHTML = shown.map((item, idx) => {
+      grid.innerHTML = shown.map((item, idx) => {
         const ct = String(item.content_type || 'note').toLowerCase();
-        const cls = ct === 'pdf' ? 'tb-pdf' : (ct === 'video' ? 'tb-video' : (ct === 'quiz' ? 'tb-quiz' : 'tb-html'));
+        const cls = ct === 'pdf' ? 'tc-pdf' : (ct === 'video' ? 'tc-video' : (ct === 'quiz' ? 'tc-quiz' : 'tc-html'));
         return `
-          <div class="today-card" onclick="openTodayItem(${idx})">
-            <div class="t-badge ${cls}">${esc(ct.toUpperCase())}</div>
-            <div class="t-body">
-              <div class="t-meta">
-                ${item.is_uploaded_today ? `<span class="new-dot">TODAY</span>` : ''}
-                <span>${esc(item.subject_name || 'Study Material')}</span>
-                ${item.published_at ? `<span>• ${ago(item.published_at)}</span>` : ''}
-              </div>
-              <div class="t-title">${esc(item.title)}</div>
+          <div class="today-box" onclick="openTodayItem(${idx})">
+            <div class="today-box-top">
+              <span class="t-chip ${cls}">${esc(ct)}</span>
+              ${item.is_uploaded_today ? `<span class="new-dot">TODAY</span>` : `<span style="font-size:10px;color:var(--muted);">${ago(item.published_at)}</span>`}
             </div>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+            <div class="today-box-title">${esc(item.title)}</div>
+            <div class="today-box-meta">${esc(item.subject_name || 'Study Material')}</div>
           </div>`;
       }).join('');
     }
@@ -1837,15 +2165,15 @@
         const res = await apiCall('resolveShareLink', { share: item.id });
         if (res.access && res.launch) { app.prevView = 'viewHome'; openViewer(res.launch); }
         else if (item.batch_id) openBatchDetail(item.batch_id);
-        else showToast('Enroll in the batch to access this material.');
+        else showToast('Enroll in the batch to access this item.');
       } catch (e) { showToast(e.message); }
       finally { setLockLoader(false); }
     }
 
     /* ============================================================
-       BATCH CARDS, ALL BATCHES & DETAIL VIEW
+       TRENDING, ALL BATCHES + LIVE SEARCH + DETAIL VIEW
        ============================================================ */
-    function batchCardHtml(b) {
+    function batchCardHtml(b, idx = 0) {
       const crs = app.allCourses.find(c => c.course_id === b.course_id) || {};
       const free = isBatchFree(b);
       const enrolled = isEnrolled(b.batch_id);
@@ -1877,7 +2205,7 @@
       else btnHtml = `<button class="btn btn-dark btn-sm" onclick="openBatchDetail('${escAttr(b.batch_id)}')">Buy Now</button>`;
 
       return `
-        <div class="b-card">
+        <div class="b-card" style="animation-delay:${idx * 60}ms;">
           <div class="b-cover" onclick="openBatchDetail('${escAttr(b.batch_id)}')">
             ${pill}${cover}
           </div>
@@ -1902,30 +2230,54 @@
     function renderTrendingBatches() {
       const grid = document.getElementById('trendingGrid');
       grid.innerHTML = app.allBatches.length
-        ? app.allBatches.slice(0, 2).map(batchCardHtml).join('')
+        ? app.allBatches.slice(0, 2).map((b, i) => batchCardHtml(b, i)).join('')
         : `<div class="row-card" style="grid-column:1/-1;justify-content:center;color:var(--muted);">No batches published yet.</div>`;
     }
 
-    function openAllBatches() {
+    function openAllBatches(focusSearch = false) {
+      app.batchFilter = 'all';
       document.querySelectorAll('#batchFilterPills .pill').forEach((p, i) => p.classList.toggle('active', i === 0));
       renderAllBatches('all');
       switchView('viewAllBatches');
+      if (focusSearch) {
+        setTimeout(() => document.getElementById('batchSearchInput')?.focus(), 120);
+      }
+    }
+
+    function onBatchSearchInput() {
+      const val = document.getElementById('batchSearchInput').value;
+      document.getElementById('batchSearchClear').style.display = val ? 'flex' : 'none';
+      renderAllBatches(app.batchFilter);
+    }
+
+    function clearBatchSearch() {
+      document.getElementById('batchSearchInput').value = '';
+      document.getElementById('batchSearchClear').style.display = 'none';
+      renderAllBatches(app.batchFilter);
     }
 
     function renderAllBatches(filter, btn) {
+      app.batchFilter = filter || 'all';
       if (btn) {
         document.querySelectorAll('#batchFilterPills .pill').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
       }
+      const q = (document.getElementById('batchSearchInput').value || '').trim().toLowerCase();
       const list = app.allBatches.filter(b => {
-        if (filter === 'enrolled') return isEnrolled(b.batch_id);
-        if (filter === 'free') return isBatchFree(b);
-        if (filter === 'paid') return !isBatchFree(b);
+        if (app.batchFilter === 'enrolled' && !isEnrolled(b.batch_id)) return false;
+        if (app.batchFilter === 'free' && !isBatchFree(b)) return false;
+        if (app.batchFilter === 'paid' && isBatchFree(b)) return false;
+        if (q) {
+          const crs = app.allCourses.find(c => c.course_id === b.course_id) || {};
+          const hay = `${b.batch_name} ${b.delivery_mode || ''} ${crs.course_title || ''} ${crs.description || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         return true;
       });
+      document.getElementById('batchCountLabel').textContent = `${list.length} found`;
       document.getElementById('allBatchesGrid').innerHTML = list.length
-        ? list.map(batchCardHtml).join('')
-        : `<div class="row-card" style="grid-column:1/-1;justify-content:center;color:var(--muted);">No batches found in this category.</div>`;
+        ? list.map((b, i) => batchCardHtml(b, i)).join('')
+        : `<div class="row-card" style="grid-column:1/-1;justify-content:center;color:var(--muted);">No matching batches found.</div>`;
     }
 
     function openBatchDetail(batchId) {
@@ -1941,6 +2293,7 @@
       const listPrice = Number(crs.list_price || 0);
       const sellPrice = Number(b.price || 0);
 
+      document.getElementById('detailBarTitle').textContent = b.batch_name;
       document.getElementById('detailShareBtn').onclick = () => copyShareLink(b.batch_id);
       document.getElementById('batchDetailHero').innerHTML = `
         <div class="panel-card" style="margin-bottom:0;">
@@ -1970,7 +2323,7 @@
         pNow.textContent = '₹0';
         pNow.style.color = 'var(--navy)';
         pMrp.textContent = '';
-        pNote.textContent = 'Enroll Free of Cost Now';
+        pNote.textContent = 'Enroll at Free of Cost Now';
         ctaBtn.textContent = 'ENROLL FREE (₹0)';
         ctaBtn.onclick = () => enrollFreeBatch(b);
       } else {
@@ -1978,7 +2331,7 @@
         pNow.style.color = 'var(--navy)';
         pMrp.textContent = listPrice > sellPrice ? ('₹' + listPrice) : '';
         pNote.textContent = listPrice > sellPrice
-          ? Math.round(((listPrice - sellPrice) / listPrice) * 100) + '% OFF • Apply Coupon Inside'
+          ? Math.round(((listPrice - sellPrice) / listPrice) * 100) + '% OFF • Coupon Available'
           : 'Complete Notes, Lectures & Tests';
         ctaBtn.textContent = 'BUY NOW';
         ctaBtn.onclick = () => openOrderSheet(b);
@@ -2029,7 +2382,7 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 2-2 2 2 0 0 1-2 2zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2z"/></svg>
                 </div>
                 <div class="fh" style="font-size:14.5px;font-weight:800;color:var(--navy);margin-bottom:4px;">Enroll to Unlock All Subjects</div>
-                <p style="font-size:12.5px;color:var(--muted);">Use the button below to buy or enroll in this batch to view all subjects, chapters and notes.</p>
+                <p style="font-size:12.5px;color:var(--muted);">Use the button below to buy or enroll in this batch and access all subjects, chapters and notes.</p>
               </div>`;
             return;
           } finally { setLockLoader(false); }
@@ -2064,9 +2417,7 @@
                 <div class="fh" style="font-size:14px;font-weight:800;color:var(--navy);">Batch Test Series</div>
                 <div style="font-size:11.8px;color:var(--muted);">Attempt tests &amp; view solutions</div>
               </div>
-              ${app.detailUnlocked
-                ? `<a href="./tests.html" class="btn btn-primary btn-sm">Open Tests</a>`
-                : `<span class="lock-badge">Locked</span>`}
+              ${app.detailUnlocked ? `<a href="./tests.html" class="btn btn-primary btn-sm">Open Tests</a>` : `<span class="lock-badge">Locked</span>`}
             </div>
             <hr style="border:none;border-top:1px solid var(--border);margin:11px 0;" />
             <div class="fh" style="font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:7px;">Syllabus (${syl.length})</div>
@@ -2077,24 +2428,35 @@
       }
     }
 
+    /* Cross-Device Free Enrollment (Saves to Google Sheets Enrollments tab!) */
     async function enrollFreeBatch(b) {
       if (app.guestMode) { window.location.href = `./login.html?share=${encodeURIComponent(b.batch_id)}`; return; }
       setLockLoader(true, 'Enrolling in Free Batch (₹0)...');
+      let syncedServer = false;
       try {
-        try { await apiCall('selfEnrollFreeBatch', { batch_id: b.batch_id }); } catch (e) {}
-        app.enrolledIds.push(b.batch_id);
+        try {
+          await apiCall('selfEnrollFreeBatch', { batch_id: b.batch_id });
+          syncedServer = true;
+        } catch (err) {
+          // If backend doesn't have selfEnrollFreeBatch deployed yet, fall back locally
+          console.warn('Server free enroll unavailable yet:', err.message);
+        }
+
+        if (!app.enrolledIds.includes(b.batch_id)) app.enrolledIds.push(b.batch_id);
         saveLocalEnrolled(app.enrolledIds);
         app.currentBatchId = b.batch_id;
         lsSet('pe_active_batch', b.batch_id);
         saveSnap();
         renderAllHome();
         openBatchDetail(b.batch_id);
-        showToast('Enrolled at ₹0 in ' + b.batch_name + '!');
-      } finally { setLockLoader(false); }
+        showToast(syncedServer ? `Enrolled & synced across all devices!` : `Enrolled in ${b.batch_name}!`);
+      } finally {
+        setLockLoader(false);
+      }
     }
 
     /* ============================================================
-       ORDER SUMMARY & COUPON ENGINE (PW Style)
+       ORDER SUMMARY & COUPON ENGINE
        ============================================================ */
     function openOrderSheet(b) {
       if (app.guestMode) { window.location.href = `./login.html?share=${encodeURIComponent(b.batch_id)}`; return; }
@@ -2435,6 +2797,7 @@
        ============================================================ */
     function openViewer(item) {
       app.currentContent = item;
+      document.getElementById('viewerBarTitle').textContent = String(item.content_type || 'Note').toUpperCase() + ' Viewer';
       document.getElementById('viewerTitle').textContent = item.title || 'Study Material';
       document.getElementById('viewerMeta').textContent = 'Parinaam Education • ' + String(item.content_type || 'Note').toUpperCase();
       document.getElementById('viewerShareBtn').onclick = () => copyShareLink(item.content_id);
@@ -2594,34 +2957,91 @@
       finally { setLockLoader(false); }
     }
 
-    function openProfileSheet() {
+    /* ============================================================
+       FULL-SCREEN PROFILE OVERLAY (Read-Only Default + Photo Upload)
+       ============================================================ */
+    function openProfileOverlay() {
       if (app.guestMode) { window.location.href = './login.html'; return; }
       const p = app.profile || {}, u = app.user || {}, ac = app.academic || {};
-      document.getElementById('profileMeta').innerHTML = `
-        <div><strong>Student ID:</strong> ${esc(p.student_id || '')}</div>
-        <div><strong>Mobile:</strong> ${esc(u.mobile_number || '')} • <strong>Email:</strong> ${esc(u.email || 'Not set')}</div>`;
+      const name = p.full_name || 'Student';
+      const photoId = p.profile_image_drive_file_id || '';
+
+      renderAvatarContent(document.getElementById('profPhotoRing'), name, photoId);
+      document.getElementById('profDisplayName').textContent = name;
+      document.getElementById('profDisplayId').textContent = `Student ID: ${p.student_id || '—'}`;
+
+      document.getElementById('roName').textContent = name;
+      document.getElementById('roMobile').textContent = u.mobile_number || '—';
+      document.getElementById('roEmail').textContent = u.email || 'Not added';
+      document.getElementById('roSchool').textContent = ac.profile_label || ac.institution_id || 'Not added';
+      document.getElementById('roDistrict').textContent = p.district || 'Not added';
+      document.getElementById('roState').textContent = p.state || 'Not added';
+      document.getElementById('roBatchCount').textContent = `${app.allBatches.filter(b => isEnrolled(b.batch_id)).length} Active`;
+
       document.getElementById('profName').value = p.full_name || '';
       document.getElementById('profSchool').value = ac.profile_label || ac.institution_id || '';
       document.getElementById('profDistrict').value = p.district || '';
       document.getElementById('profState').value = p.state || '';
-      openSheet('profileSheet');
+      document.getElementById('profPhotoFile').value = '';
+
+      setProfileEditMode(false);
+      document.getElementById('profileOverlay').classList.add('open');
+    }
+
+    function closeProfileOverlay() {
+      document.getElementById('profileOverlay').classList.remove('open');
+    }
+
+    function setProfileEditMode(editing) {
+      document.getElementById('profileReadCard').style.display = editing ? 'none' : 'block';
+      document.getElementById('profileEditCard').style.display = editing ? 'block' : 'none';
+      document.getElementById('toggleEditProfBtn').style.display = editing ? 'none' : 'inline-flex';
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result).split(',')[1]);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
     }
 
     async function saveProfile(e) {
       e.preventDefault();
-      setLockLoader(true, 'Saving profile...');
+      setLockLoader(true, 'Updating profile...');
       try {
-        await apiCall('updateStudentProfile', {
+        const payload = {
           full_name: document.getElementById('profName').value.trim(),
           school_name: document.getElementById('profSchool').value.trim(),
           district: document.getElementById('profDistrict').value.trim(),
           state: document.getElementById('profState').value.trim()
-        });
-        closeSheet('profileSheet');
-        showToast('Profile saved!');
+        };
+
+        const photoInput = document.getElementById('profPhotoFile');
+        if (photoInput.files && photoInput.files[0]) {
+          const file = photoInput.files[0];
+          if (file.size > 4 * 1024 * 1024) throw new Error('Profile photo must be under 4 MB.');
+          setLockLoader(true, 'Uploading profile photo...');
+          const b64 = await fileToBase64(file);
+          const up = await apiCall('uploadFileToDrive', {
+            fileName: 'profile_' + ((app.profile && app.profile.student_id) || 'student') + '_' + file.name,
+            mimeType: file.type || 'image/jpeg',
+            base64Data: b64,
+            folderCategory: 'banner'
+          });
+          payload.profile_image_drive_file_id = up.drive_file_id;
+        }
+
+        await apiCall('updateStudentProfile', payload);
         await syncFresh(false);
-      } catch (err) { showToast(err.message); }
-      finally { setLockLoader(false); }
+        openProfileOverlay();
+        showToast('Profile updated!');
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        setLockLoader(false);
+      }
     }
 
     function copyShareLink(code) {
@@ -2639,7 +3059,7 @@
     }
 
     /* ============================================================
-       DEEP SHARE ROUTING & ULTRA-FAST INITIALIZATION
+       DEEP SHARE ROUTING & ULTRA-FAST BOOTSTRAP
        ============================================================ */
     async function handleDeepShare(code) {
       if (!code) return;
@@ -2689,8 +3109,20 @@
         app.syllabus = pub.syllabus || [];
         app.banners = (dash.banners || []).concat(pub.banners || []);
 
+        // Server Enrollments (synced across PC & Mobile) + any pending local free enrollments
         const serverEnr = (dash.batches || []).filter(b => b.is_enrolled).map(b => b.batch_id);
-        app.enrolledIds = Array.from(new Set(serverEnr.concat(getLocalEnrolled())));
+        const localEnr = getLocalEnrolled();
+        app.enrolledIds = Array.from(new Set(serverEnr.concat(localEnr)));
+
+        // Auto-sync any local-only free enrollment up to Google Sheets in background
+        localEnr.forEach(bid => {
+          if (!serverEnr.includes(bid)) {
+            const bObj = app.allBatches.find(x => x.batch_id === bid);
+            if (isBatchFree(bObj)) {
+              apiCall('selfEnrollFreeBatch', { batch_id: bid }).catch(() => {});
+            }
+          }
+        });
 
         saveSnap();
         renderAllHome();
