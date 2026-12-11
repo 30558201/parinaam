@@ -2,498 +2,114 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Classroom — Parinaam Education</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Study Classroom — Parinaam Education</title>
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/pw/AP1GczNjZIXoQzYIa0gdIVxRRN8MeFua_nRs9yyPZtEw1xmF-5OSq_-x8r9tt0KJ9creWG4Ue5G9OIrdp-nsaEocxqQvd1OlSa_NbPQRjvOJPM__i0s1xJcZv9slN4B4kP9sGPEnqTAAb_ChGJUitg3zhsQ=w613-h620-s-no-gm?authuser=0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #0E131F;
-      --navy-2: #171F32;
+      --navy: #0D121F;
+      --navy-2: #172035;
+      --indigo: #5A4BDA;
+      --indigo-dark: #4738C7;
+      --indigo-soft: #EEF0FF;
       --blue: #1B5CE6;
-      --blue-dark: #1449B8;
-      --blue-tint: #EFF5FF;
-      --bg: #F8FAFC;
+      --blue-soft: #EFF5FF;
+      --bg: #F5F7FB;
       --card: #FFFFFF;
-      --border: #E6EAF2;
-      --text: #0F172A;
-      --muted: #64748B;
-      --success: #16A34A;
-      --success-bg: #DCFCE7;
-      --amber: #D97706;
+      --border: #E5E9F2;
+      --border-2: #D4DCEB;
+      --text: #111827;
+      --text-2: #374151;
+      --muted: #6B7280;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --amber: #B45309;
       --amber-bg: #FEF3C7;
-      --danger: #DC2626;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+      --shadow-xs: 0 1px 3px rgba(13, 18, 31, 0.05);
+      --shadow-sm: 0 4px 14px rgba(13, 18, 31, 0.07);
+      --shadow-lg: 0 20px 44px rgba(13, 18, 31, 0.22);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 86px;
+      padding-bottom: 72px;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.42;
     }
-    h1, h2, h3, h4, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, h4, .fh { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
 
-    .app-header {
-      background: var(--navy);
-      color: #FFFFFF;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .header-top {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .brand-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .avatar-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--blue);
-      color: #FFFFFF;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .batch-bar {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 2px 16px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .batch-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #94A3B8;
-      text-transform: uppercase;
-    }
-    .batch-select-wrap { flex: 1; min-width: 0; }
-    .batch-select {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: #FFFFFF;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 16px;
-      font-weight: 800;
-      outline: none;
-      cursor: pointer;
-      padding: 2px 0;
-    }
-    .batch-select option { background: var(--navy); color: #FFFFFF; }
-    .batches-pill {
-      background: #FEF3C7;
-      color: #92400E;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 10px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 10px rgba(14, 19, 31, 0.03);
-    }
-    @media (min-width: 640px) { .quick-grid { grid-template-columns: repeat(6, 1fr); } }
-    .q-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 7px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .q-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: var(--blue-tint);
-      color: var(--blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.15s;
-    }
-    .q-item:hover .q-icon { transform: translateY(-2px); background: #DBEAFE; }
-    .q-text { font-size: 12px; font-weight: 600; color: #1E293B; line-height: 1.2; }
-
-    .sec-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 20px 0 12px;
-      gap: 10px;
-    }
-    .sec-title { font-size: 17px; font-weight: 800; color: var(--navy); }
-    .sec-link {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--blue);
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    .notice-strip {
-      background: linear-gradient(135deg, #EFF5FF 0%, #FFFFFF 100%);
-      border: 1px solid #CFE0FF;
-      border-radius: 14px;
-      padding: 13px 15px;
-      margin-bottom: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .notice-banner-img {
-      width: 100%;
-      max-height: 170px;
-      object-fit: cover;
-      border-radius: 10px;
-    }
-    .notice-tag {
-      background: var(--blue);
-      color: #FFFFFF;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      display: inline-block;
-      width: fit-content;
-    }
-
-    .feed-list { display: flex; flex-direction: column; gap: 10px; }
-    .feed-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 13px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .feed-card:hover { border-color: #BFD5FF; box-shadow: 0 6px 18px rgba(14, 19, 31, 0.05); }
-    .feed-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .feed-badge-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: var(--blue-tint);
-      color: var(--blue);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 11px;
-      flex-shrink: 0;
-    }
-    .today-pill {
-      display: inline-block;
-      background: var(--success-bg);
-      color: var(--success);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 5px;
-      margin-right: 6px;
-    }
-    .feed-meta { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
-    .feed-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .zone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .zone-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-    .zone-card:hover { transform: translateY(-2px); border-color: #BFD5FF; }
-    .zone-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--blue-tint);
-      color: var(--blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .zone-name { font-size: 12px; font-weight: 700; color: var(--navy); }
-
-    .sub-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      cursor: pointer;
-      margin-bottom: 10px;
-      transition: border-color 0.15s;
-    }
-    .sub-card:hover { border-color: var(--blue); }
-    .sub-mono {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--blue-tint);
-      color: var(--blue);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 16px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .ch-badge {
-      display: inline-block;
-      background: var(--blue-tint);
-      color: var(--blue);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 5px;
-    }
-
-    .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
-    .pill {
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .pill.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid transparent;
-      text-decoration: none;
-    }
-    .btn-primary { background: var(--blue); color: #FFFFFF; }
-    .btn-primary:hover { background: var(--blue-dark); }
-    .btn-outline { background: #FFFFFF; color: var(--navy); border-color: var(--border); }
-    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
-    .btn-full { width: 100%; }
-
-    .input, .textarea, .select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 13px;
-      outline: none;
-      background: #FFFFFF;
-    }
-    .input:focus, .textarea:focus { border-color: var(--blue); }
-
-    .viewer-box {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-    .viewer-frame { width: 100%; height: 68vh; border: none; display: block; background: #FFFFFF; }
-    .comment-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-    }
-
-    .drawer-mask {
-      position: fixed;
-      inset: 0;
-      background: rgba(14, 19, 31, 0.55);
-      display: none;
-      z-index: 90;
-    }
-    .drawer-mask.open { display: block; }
-    .drawer {
+    /* Silent Top Sync Progress Bar (No intrusive popup on background sync) */
+    .top-progress {
       position: fixed;
       top: 0;
-      left: 0;
-      bottom: 0;
-      width: 290px;
-      max-width: 84vw;
-      background: #FFFFFF;
-      z-index: 95;
-      transform: translateX(-100%);
-      transition: transform 0.22s ease;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 12px 0 32px rgba(0, 0, 0, 0.18);
-    }
-    .drawer.open { transform: translateX(0); }
-    .drawer-head {
-      padding: 20px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .drawer-list {
-      padding: 12px;
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .drawer-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--navy);
-      background: none;
-      border: none;
-      text-align: left;
-      cursor: pointer;
-      width: 100%;
-      text-decoration: none;
-    }
-    .drawer-item:hover { background: var(--blue-tint); color: var(--blue); }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
       left: 0;
       right: 0;
-      background: #FFFFFF;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 7px 6px 9px;
-      z-index: 45;
+      height: 2.5px;
+      z-index: 950;
+      background: transparent;
+      overflow: hidden;
+      pointer-events: none;
+      display: none;
     }
-    .b-tab {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
+    .top-progress.active { display: block; }
+    .top-progress::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, #60A5FA, #818CF8, transparent);
+      animation: slideBar 1s infinite ease-in-out;
     }
-    .b-tab.active { color: var(--blue); }
+    @keyframes slideBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
 
-    .modal-mask {
+    /* Blocking Action Loader (Disables all buttons only during real user actions) */
+    .lock-loader {
       position: fixed;
       inset: 0;
-      background: rgba(14, 19, 31, 0.65);
+      background: rgba(13, 18, 31, 0.42);
+      backdrop-filter: blur(2px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 100;
+      z-index: 920;
+      pointer-events: all;
     }
-    .modal-mask.open { display: flex; }
-    .modal-card {
+    .lock-loader.active { display: flex; }
+    .loader-pill {
       background: #FFFFFF;
-      border-radius: 18px;
-      width: 100%;
-      max-width: 540px;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 20px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--navy);
     }
+    .spin {
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid #E2E8F0;
+      border-top-color: var(--indigo);
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    .blocked-screen {
+    /* Global Admin Block Overlay */
+    .blocked-overlay {
       position: fixed;
       inset: 0;
       background: var(--navy);
@@ -506,339 +122,1381 @@
       padding: 24px;
       z-index: 999;
     }
-    .toast {
-      position: fixed;
-      bottom: 78px;
-      right: 16px;
+    .blocked-overlay.open { display: flex; }
+
+    /* Persistent App Header (Always visible on every screen, ≡ never disappears) */
+    .app-header {
       background: var(--navy);
       color: #FFFFFF;
-      padding: 10px 15px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 3px 14px rgba(13, 18, 31, 0.14);
+    }
+    .h-top {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .h-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .h-icon-btn {
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .h-icon-btn:hover { background: rgba(255, 255, 255, 0.15); }
+    .brand-box { display: flex; align-items: center; gap: 9px; cursor: pointer; min-width: 0; }
+    .pe-logo {
+      width: 33px;
+      height: 33px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+      background: #0D121F;
+    }
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 14.5px;
+      letter-spacing: -0.015em;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+    .brand-tag {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #93C5FD;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+    .h-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #EF4444;
+      border: 1.5px solid var(--navy);
+      display: none;
+    }
+    .avatar-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563EB, #5A4BDA);
+      color: #FFFFFF;
+      border: 2px solid rgba(255, 255, 255, 0.26);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
       font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* PW-Style Active Batch Selector Strip */
+    .batch-strip {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 5px 13px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .batch-trigger {
+      flex: 1;
+      min-width: 0;
+      background: none;
+      border: none;
+      text-align: left;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .batch-kicker {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #94A3B8;
+      text-transform: uppercase;
+    }
+    .batch-name-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .batch-active-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .all-batch-pill {
+      background: #FEF3C7;
+      color: #92400E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Main Content Container */
+    .shell {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 11px 12px 22px;
+    }
+
+    /* Official Slim Wide Banner (Exact 613x76 ratio, zero distortion) */
+    .wide-banner {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-xs);
+      cursor: pointer;
+    }
+    .wide-banner img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 613 / 76;
+      object-fit: contain;
+      display: block;
+      background: #FFFFFF;
+    }
+
+    /* Single-Line Announcement Bar */
+    .notice-bar {
+      background: linear-gradient(90deg, #EEF0FF 0%, #FFFFFF 100%);
+      border: 1px solid #D9DDFD;
+      border-radius: 10px;
+      padding: 7px 11px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .notice-pill {
+      background: var(--indigo);
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .notice-txt {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    /* Compact PW-Style 4x2 Quick Grid (Duotone Filled Icons) */
+    .pw-grid {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 6px 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px 4px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+    @media (min-width: 760px) {
+      .pw-grid { grid-template-columns: repeat(8, 1fr); padding: 14px 10px; }
+    }
+    .q-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .q-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease;
+    }
+    .q-tile:active .q-ico { transform: scale(0.93); }
+    .ic-indigo { background: #EEF0FF; color: #5A4BDA; }
+    .ic-blue { background: #EBF3FF; color: #1B5CE6; }
+    .ic-green { background: #E7F8EE; color: #15803D; }
+    .ic-amber { background: #FEF4E2; color: #C26A0A; }
+    .ic-rose { background: #FEEFF2; color: #E11D48; }
+    .ic-teal { background: #E6F7F7; color: #0F766E; }
+    .q-lbl {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.8px;
+      font-weight: 700;
+      color: #1F2937;
+      line-height: 1.15;
+    }
+
+    /* Section Header */
+    .sec-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 13px 0 8px;
+      gap: 8px;
+    }
+    .sec-h {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+    .sec-more {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--indigo);
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* PW-Style Today's Uploads Cards (Compact) */
+    .today-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .today-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.14s;
+    }
+    .today-card:hover { border-color: #C7CEFA; }
+    .t-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      gap: 1px;
+    }
+    .tb-pdf { background: #FEF2F2; color: #DC2626; }
+    .tb-html { background: #EFF6FF; color: #2563EB; }
+    .tb-video { background: #F3E8FF; color: #7C3AED; }
+    .tb-quiz { background: #ECFDF5; color: #059669; }
+    .t-body { flex: 1; min-width: 0; }
+    .t-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .new-dot {
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .t-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* PW-Style Batch Cards (Matches Reference Batch Catalog) */
+    .batch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .b-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+    }
+    .b-cover {
+      height: 112px;
+      background: linear-gradient(135deg, #0D121F 0%, #1E3A8A 62%, #4338CA 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .b-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .b-cover-txt {
+      position: relative;
+      z-index: 1;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 15.5px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+    .b-pill {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      z-index: 2;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .bp-free { background: var(--green-bg); color: var(--green); }
+    .bp-paid { background: var(--amber-bg); color: var(--amber); }
+    .bp-enr { background: #DBEAFE; color: var(--blue); }
+    .bp-blk { background: var(--red-bg); color: var(--red); }
+
+    .b-body { padding: 11px 13px 12px; flex: 1; display: flex; flex-direction: column; }
+    .b-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .b-cat { font-size: 10.8px; font-weight: 700; color: #C2410C; }
+    .b-mode {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    .b-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 3px;
+      cursor: pointer;
+    }
+    .b-desc {
+      font-size: 11.8px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .b-foot {
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .p-wrap { display: flex; flex-direction: column; }
+    .p-row { display: flex; align-items: baseline; gap: 5px; }
+    .p-now { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; font-weight: 800; color: var(--navy); }
+    .p-mrp { font-size: 11px; color: var(--muted); text-decoration: line-through; }
+    .p-off { font-size: 10px; font-weight: 700; color: var(--green); }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: transform 0.12s, background 0.14s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--indigo); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--indigo-dark); }
+    .btn-dark { background: var(--navy); color: #FFFFFF; }
+    .btn-outline { background: #FFFFFF; color: var(--navy); border-color: var(--border-2); }
+    .btn-sm { padding: 6px 11px; font-size: 11.8px; border-radius: 8px; }
+    .btn-full { width: 100%; }
+
+    .input, .textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-2);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: #FFFFFF;
+      outline: none;
+    }
+    .input:focus, .textarea:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(90, 75, 218, 0.12); }
+
+    /* Sub-Page Top Bar */
+    .sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .sub-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Systematic List Cards (Subjects, Chapters, Content, Syllabus) */
+    .row-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+    }
+    .row-card:hover { border-color: #C7CEFA; }
+    .mono {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .chip-tag {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      margin-bottom: 2px;
+      text-transform: uppercase;
+    }
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      color: #475569;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Filter Pills & PW Detail Tabs */
+    .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 11px; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+
+    .pw-tabs {
+      display: flex;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 11px;
+      overflow: hidden;
+    }
+    .pw-tab {
+      flex: 1;
+      padding: 10px 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: none;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+    }
+    .pw-tab.active { color: var(--indigo); border-bottom-color: var(--indigo); background: #FAFBFF; }
+
+    /* Sticky Batch CTA Bar */
+    .sticky-cta {
+      position: fixed;
+      bottom: 58px;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 8px 13px;
+      z-index: 52;
+      box-shadow: 0 -6px 18px rgba(13, 18, 31, 0.08);
+      display: none;
+    }
+    .sticky-cta-in {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Viewer & Modern 2026 Comment Section */
+    .viewer-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+    .viewer-frame { width: 100%; height: 67vh; border: none; display: block; background: #FFFFFF; }
+    .panel-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+    .composer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--border);
+    }
+    .c-av {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .c-row { display: flex; gap: 9px; padding: 9px 0; border-bottom: 1px solid #F1F5F9; }
+    .c-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .c-name { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+    .c-time { font-size: 10.5px; color: var(--muted); margin-left: 6px; }
+    .c-txt { font-size: 12.8px; color: var(--text-2); margin-top: 2px; line-height: 1.45; word-break: break-word; }
+
+    /* Slide-Out Persistent Drawer */
+    .drawer-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 18, 31, 0.55);
+      display: none;
+      z-index: 120;
+    }
+    .drawer-mask.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 84vw;
+      background: #FFFFFF;
+      z-index: 125;
+      transform: translateX(-100%);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.22);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 16px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .drawer-list {
+      padding: 9px;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .d-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      text-decoration: none;
+    }
+    .d-item:hover { background: var(--indigo-soft); color: var(--indigo); }
+
+    /* Bottom Sheets / Full-Overlap Modals */
+    .sheet-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 18, 31, 0.6);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 140;
+    }
+    .sheet-mask.open { display: flex; }
+    @media (min-width: 640px) { .sheet-mask { align-items: center; padding: 18px; } }
+    .sheet-panel {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px 20px 0 0;
+      padding: 14px 16px 20px;
+      box-shadow: var(--shadow-lg);
+      animation: upIn 0.18s ease-out;
+    }
+    @media (min-width: 640px) { .sheet-panel { border-radius: 18px; padding: 18px; } }
+    @keyframes upIn { from { transform: translateY(22px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
+    .sheet-handle { width: 38px; height: 4px; border-radius: 99px; background: #CBD5E1; margin: 0 auto 10px; }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .pick-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .pick-row.active { border-color: var(--indigo); background: var(--indigo-soft); }
+    .sum-row { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; color: var(--text-2); }
+
+    /* Fixed 4-Tab Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 55;
+    }
+    .b-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      position: relative;
+    }
+    .b-tab.active { color: var(--indigo); }
+    .b-tab.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 30px;
+      height: 2.5px;
+      border-radius: 0 0 4px 4px;
+      background: var(--indigo);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
       font-weight: 600;
       display: none;
-      z-index: 150;
+      z-index: 300;
+      max-width: 92vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: var(--shadow-sm);
     }
   </style>
 </head>
 <body>
 
-  <!-- Global Admin Block Overlay -->
-  <div class="blocked-screen" id="blockedScreen">
-    <div style="width:64px;height:64px;border-radius:18px;background:rgba(220,38,38,0.2);color:#FCA5A5;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin-bottom:16px;">!</div>
-    <h2 style="font-size:22px;margin-bottom:8px;">You Are Blocked by Admin</h2>
-    <p style="color:#CBD5E1;max-width:380px;font-size:14px;margin-bottom:20px;">Your access to Parinaam Education has been restricted. Please contact Admin or support to restore your account.</p>
-    <button class="btn btn-primary" onclick="doLogout()">Logout</button>
+  <!-- Silent Background Sync Progress Line -->
+  <div class="top-progress" id="topProgress"></div>
+
+  <!-- Screen-Lock Loader (Only for real blocking user actions) -->
+  <div class="lock-loader" id="lockLoader">
+    <div class="loader-pill">
+      <div class="spin"></div>
+      <span id="loaderLabel">Please wait...</span>
+    </div>
   </div>
 
-  <!-- Top App Header + Active Batch Switcher -->
+  <!-- Global Admin Block Overlay -->
+  <div class="blocked-overlay" id="blockedOverlay">
+    <div style="width:58px;height:58px;border-radius:16px;background:rgba(220,38,38,0.2);color:#FCA5A5;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8 0-1.85.63-3.55 1.69-4.9L16.9 18.31A7.902 7.902 0 0 1 12 20zm6.31-3.1L7.1 5.69A7.902 7.902 0 0 1 12 4c4.42 0 8 3.58 8 8 0 1.85-.63 3.55-1.69 4.9z"/></svg>
+    </div>
+    <h2 style="font-size:20px;margin-bottom:8px;">You Are Blocked by Admin</h2>
+    <p style="color:#CBD5E1;max-width:340px;font-size:13px;margin-bottom:18px;">Your classroom account has been restricted by Admin. Please contact support for help.</p>
+    <div style="display:flex;gap:10px;">
+      <a href="./doubts.html?tab=tickets" class="btn btn-outline">Contact Support</a>
+      <button class="btn btn-primary" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Persistent App Header (Square PE Logo + Persistent ≡ Menu) -->
   <header class="app-header">
-    <div class="header-top">
-      <button class="icon-btn" onclick="toggleDrawer(true)" aria-label="Menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="16" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-      <div class="brand-row" onclick="showView('home')">
-        <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
-          <rect width="64" height="64" rx="16" fill="#1B5CE6"/>
-          <path d="M15 16H27.5C33.3 16 37 19.4 37 24.8C37 30.2 33.3 33.6 27.5 33.6H21.8V48H15V16ZM21.8 28.2H26.9C29.4 28.2 30.8 26.9 30.8 24.8C30.8 22.7 29.4 21.4 26.9 21.4H21.8V28.2Z" fill="#FFFFFF"/>
-          <path d="M36 16H49V21.6H41.5L36 16Z" fill="#93C5FD"/>
-          <path d="M39.5 29H48.5V34.4H37L39.5 29Z" fill="#FFFFFF"/>
-          <path d="M35 42.4H49V48H35V42.4Z" fill="#FFFFFF"/>
-        </svg>
-        <span class="brand-font" style="font-weight:800;font-size:16px;">Parinaam Education</span>
+    <div class="h-top">
+      <div class="h-left">
+        <button class="h-icon-btn" onclick="toggleDrawer(true)" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="brand-box" onclick="goHome()">
+          <img class="pe-logo" src="https://lh3.googleusercontent.com/pw/AP1GczNjZIXoQzYIa0gdIVxRRN8MeFua_nRs9yyPZtEw1xmF-5OSq_-x8r9tt0KJ9creWG4Ue5G9OIrdp-nsaEocxqQvd1OlSa_NbPQRjvOJPM__i0s1xJcZv9slN4B4kP9sGPEnqTAAb_ChGJUitg3zhsQ=w613-h620-s-no-gm?authuser=0" alt="Parinaam Education" />
+          <div>
+            <div class="brand-title">Parinaam</div>
+            <div class="brand-tag">Education</div>
+          </div>
+        </div>
       </div>
-      <button class="avatar-btn" id="avatarInitial" onclick="openProfileModal()">S</button>
+      <div class="h-right">
+        <button class="h-icon-btn" onclick="openSheet('noticesSheet')" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6v-5a7 7 0 0 0-5.5-6.83V3a1.5 1.5 0 0 0-3 0v1.17A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>
+          <span class="notif-dot" id="notifDot"></span>
+        </button>
+        <button class="avatar-chip" id="avatarInitial" onclick="openProfileSheet()">S</button>
+      </div>
     </div>
 
-    <div class="batch-bar">
-      <div class="batch-select-wrap">
-        <div class="batch-label">YOUR BATCH</div>
-        <select class="batch-select" id="batchSwitcher" onchange="onBatchChange(this.value)">
-          <option value="">Loading Batches...</option>
-        </select>
-      </div>
-      <button class="batches-pill" onclick="openBatchesModal()">ALL BATCHES</button>
+    <!-- PW-Style Active Enrolled Batch Strip -->
+    <div class="batch-strip" id="batchStrip">
+      <button class="batch-trigger" onclick="openBatchPicker()">
+        <span class="batch-kicker">YOUR BATCH</span>
+        <span class="batch-name-row">
+          <span class="batch-active-name" id="activeBatchLabel">Select or Enroll a Batch</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.5" style="flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </button>
+      <button class="all-batch-pill" onclick="openAllBatches()">ALL BATCHES</button>
     </div>
   </header>
 
-  <main class="container">
-    <!-- VIEW 1: STUDY HOME DASHBOARD -->
+  <main class="shell">
+    <!-- ============================================================
+         VIEW 1: COMPACT HOME DASHBOARD (Zero subjects dumped here)
+         ============================================================ -->
     <section id="viewHome">
-      <div id="bannersWrap"></div>
+      <!-- Official Wide Banner (613x76 exact ratio) -->
+      <div class="wide-banner" onclick="openAllBatches()">
+        <img src="https://lh3.googleusercontent.com/pw/AP1GczPzId8e81FmMZdgU6cWvuFKTrujA4xBDjVoy6ojTGdz6g26WMrfAdCSc-cBpfXTVGP7JqJindJm1G5aZXwIU20VS2_QZyfVitzMuqxJ3RxQTuBavLAxZeJ6bXUHfhlJVSSmuhpxAOmzQKYQrIeTnUg=w613-h76-s-no-gm?authuser=0" alt="Parinaam Education" />
+      </div>
 
-      <!-- 6 Quick Shortcuts -->
-      <div class="quick-grid">
-        <button class="q-item" onclick="scrollToSubjects()">
-          <div class="q-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <!-- Optional Latest Announcement Strip -->
+      <div id="homeNoticeSlot"></div>
+
+      <!-- 4x2 PW-Style Quick Grid with Rich Filled/Duotone Icons -->
+      <div class="pw-grid">
+        <button class="q-tile" onclick="openActiveBatchSubjects()">
+          <div class="q-ico ic-indigo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h13a1 1 0 1 0 0-2H7a1 1 0 0 1 0-2h12a1 1 0 0 0 1-1V4a2 2 0 0 0-2-2H6zm3 4h7a1 1 0 1 1 0 2H9a1 1 0 1 1 0-2zm0 4h5a1 1 0 1 1 0 2H9a1 1 0 1 1 0-2z"/></svg>
           </div>
-          <span class="q-text">All Subjects</span>
+          <span class="q-lbl">All Subjects</span>
         </button>
-        <a href="./tests.html" class="q-item">
-          <div class="q-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+
+        <button class="q-tile" onclick="openAllBatches()">
+          <div class="q-ico ic-blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm6 2.5v5l4.5-2.5L10 8.5zM7 20a1 1 0 1 0 0 2h10a1 1 0 1 0 0-2H7z"/></svg>
           </div>
-          <span class="q-text">All Tests</span>
-        </a>
-        <a href="./doubts.html" class="q-item">
-          <div class="q-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          </div>
-          <span class="q-text">My Doubts</span>
-        </a>
-        <button class="q-item" onclick="openBatchChat()">
-          <div class="q-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <span class="q-text">Batch Chat</span>
+          <span class="q-lbl">All Batches</span>
         </button>
-        <button class="q-item" onclick="showView('syllabus')">
-          <div class="q-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+
+        <button class="q-tile" onclick="openFreeHub('all')">
+          <div class="q-ico ic-green">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V3a1 1 0 0 1 1-1zM4 17a1 1 0 0 1 1 1v1h14v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/></svg>
           </div>
-          <span class="q-text">Syllabus</span>
+          <span class="q-lbl">Free Content</span>
         </button>
-        <a href="./doubts.html?tab=tickets" class="q-item">
-          <div class="q-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+
+        <a href="./tests.html" class="q-tile">
+          <div class="q-ico ic-rose">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8.5 13.5l2 2 5-5 1.4 1.4-6.4 6.4-3.4-3.4 1.4-1.4z"/></svg>
           </div>
-          <span class="q-text">Support</span>
+          <span class="q-lbl">All Tests</span>
         </a>
-      </div>
 
-      <!-- Today's Uploads & Latest Content -->
-      <div class="sec-head">
-        <h2 class="sec-title" id="uploadsTitle">Today's Uploads &amp; Latest</h2>
-        <button class="sec-link" onclick="scrollToSubjects()">View All Subjects</button>
-      </div>
-      <div class="feed-list" id="latestFeed">
-        <div class="feed-card" style="justify-content:center;color:var(--muted);">Loading latest study material...</div>
-      </div>
+        <button class="q-tile" onclick="openFreeHub('model')">
+          <div class="q-ico ic-amber">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5zm3 4h8a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2zm0 4h8a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2zm0 4h5a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2z"/></svg>
+          </div>
+          <span class="q-lbl">Model Papers</span>
+        </button>
 
-      <!-- My Study Zone (3x2 Grid) -->
-      <div class="sec-head">
-        <h2 class="sec-title">My Study Zone</h2>
-      </div>
-      <div class="zone-grid">
-        <div class="zone-card" onclick="openBatchesModal()">
-          <div class="zone-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <button class="q-tile" onclick="openSyllabusView()">
+          <div class="q-ico ic-teal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM7 7h2v2H7V7zm4 0h6v2h-6V7zm-4 4h2v2H7v-2zm4 0h6v2h-6v-2zm-4 4h2v2H7v-2zm4 0h6v2h-6v-2z"/></svg>
           </div>
-          <span class="zone-name">My Batches</span>
-        </div>
-        <div class="zone-card" onclick="openFilteredLibrary('pdf')">
-          <div class="zone-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="q-lbl">Syllabus</span>
+        </button>
+
+        <a href="./doubts.html" class="q-tile">
+          <div class="q-ico ic-indigo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-2h2v2zm1.9-6.6c-.4.5-1.1.9-1.5 1.4-.3.3-.4.6-.4 1.2h-2c0-1.1.3-1.8 1-2.5.4-.4 1.1-.8 1.4-1.2.3-.3.5-.7.5-1.2 0-.8-.7-1.4-1.7-1.4-1 0-1.6.6-1.8 1.5l-1.9-.4C8.9 6.2 10.3 5 12.2 5c2.2 0 3.7 1.3 3.7 3.2 0 1-.4 1.7-1 2.2z"/></svg>
           </div>
-          <span class="zone-name">PDF Notes</span>
-        </div>
-        <div class="zone-card" onclick="openFilteredLibrary('html')">
-          <div class="zone-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          </div>
-          <span class="zone-name">HTML Notes</span>
-        </div>
-        <div class="zone-card" onclick="openFilteredLibrary('video')">
-          <div class="zone-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          </div>
-          <span class="zone-name">Lectures</span>
-        </div>
-        <a href="./tests.html?tab=attempts" class="zone-card">
-          <div class="zone-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          </div>
-          <span class="zone-name">Test Results</span>
+          <span class="q-lbl">My Doubts</span>
         </a>
-        <div class="zone-card" onclick="openProfileModal()">
-          <div class="zone-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+
+        <button class="q-tile" onclick="openBatchChat()">
+          <div class="q-ico ic-blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM8 11a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
           </div>
-          <span class="zone-name">My Profile</span>
-        </div>
+          <span class="q-lbl">Batch Chat</span>
+        </button>
       </div>
 
-      <!-- Batch Subjects List -->
-      <div id="subjectsAnchor" class="sec-head">
-        <h2 class="sec-title">Batch Subjects</h2>
-        <span style="font-size:12px;color:var(--muted);" id="subjectCountLabel"></span>
+      <!-- Today's Uploads (Compact PW Cards) -->
+      <div class="sec-bar">
+        <h2 class="sec-h" id="todayHeading">Today's Uploads</h2>
+        <button class="sec-more" onclick="openActiveBatchSubjects()">All Subjects &rsaquo;</button>
       </div>
-      <div style="margin-bottom:12px;">
-        <input class="input" id="subjectSearch" placeholder="Search subjects..." oninput="renderSubjects()" />
+      <div class="today-list" id="todayList"></div>
+
+      <!-- Trending & New Batches (Bottom of Home — NO subjects here) -->
+      <div class="sec-bar">
+        <h2 class="sec-h">Trending &amp; New Batches</h2>
+        <button class="sec-more" onclick="openAllBatches()">All Batches &rsaquo;</button>
+      </div>
+      <div class="batch-grid" id="trendingGrid"></div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 2: ALL BATCHES CATALOG
+         ============================================================ -->
+    <section id="viewAllBatches" style="display:none;">
+      <div class="sub-bar">
+        <button class="back-btn" onclick="goHome()">&larr; Home</button>
+        <span class="sub-title">All Batches</span>
+      </div>
+      <div class="pills" id="batchFilterPills">
+        <button class="pill active" onclick="renderAllBatches('all', this)">All Batches</button>
+        <button class="pill" onclick="renderAllBatches('enrolled', this)">My Enrolled</button>
+        <button class="pill" onclick="renderAllBatches('free', this)">Free (₹0)</button>
+        <button class="pill" onclick="renderAllBatches('paid', this)">Paid</button>
+      </div>
+      <div class="batch-grid" id="allBatchesGrid"></div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 3: BATCH DETAIL PAGE (Description | All Subjects | Tests)
+         ============================================================ -->
+    <section id="viewBatchDetail" style="display:none;padding-bottom:66px;">
+      <div class="sub-bar">
+        <button class="back-btn" onclick="openAllBatches()">&larr; Batches</button>
+        <button class="btn btn-outline btn-sm" id="detailShareBtn">Share Batch</button>
+      </div>
+      <div id="batchDetailHero" style="margin-bottom:10px;"></div>
+      <div class="pw-tabs">
+        <button class="pw-tab active" id="dTabDesc" onclick="switchDetailTab('desc')">Description</button>
+        <button class="pw-tab" id="dTabSubjects" onclick="switchDetailTab('subjects')">All Subjects</button>
+        <button class="pw-tab" id="dTabTests" onclick="switchDetailTab('tests')">Tests &amp; Syllabus</button>
+      </div>
+      <div id="batchDetailBody"></div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 4: BATCH SUBJECTS (Systematic Step 1)
+         ============================================================ -->
+    <section id="viewSubjects" style="display:none;">
+      <div class="sub-bar">
+        <button class="back-btn" onclick="goHome()">&larr; Home</button>
+        <span class="sub-title" id="subjectsTitle">All Subjects</span>
       </div>
       <div id="subjectsList"></div>
     </section>
 
-    <!-- VIEW 2: CHAPTERS OF A SUBJECT -->
+    <!-- ============================================================
+         VIEW 5: CHAPTERS OF A SUBJECT (Systematic Step 2)
+         ============================================================ -->
     <section id="viewChapters" style="display:none;">
-      <div class="sec-head">
-        <button class="btn btn-outline btn-sm" onclick="showView('home')">&larr; Back to Subjects</button>
-        <h2 class="sec-title" id="selectedSubjectTitle">Subject</h2>
+      <div class="sub-bar">
+        <button class="back-btn" onclick="backFromChapters()">&larr; Subjects</button>
+        <span class="sub-title" id="chaptersTitle">Chapters</span>
       </div>
       <div id="chaptersList"></div>
     </section>
 
-    <!-- VIEW 3: CONTENT INSIDE A CHAPTER -->
-    <section id="viewChapterContent" style="display:none;">
-      <div class="sec-head">
-        <button class="btn btn-outline btn-sm" onclick="backFromContent()">&larr; Back</button>
-        <h2 class="sec-title" id="selectedChapterTitle" style="font-size:15px;">Chapter</h2>
+    <!-- ============================================================
+         VIEW 6: CHAPTER CONTENT WITH LOCK CHECK (Systematic Step 3)
+         ============================================================ -->
+    <section id="viewContent" style="display:none;">
+      <div class="sub-bar">
+        <button class="back-btn" onclick="switchView('viewChapters')">&larr; Chapters</button>
+        <span class="sub-title" id="chapterContentTitle">Chapter Material</span>
       </div>
-      <div class="pills" id="contentFilterPills">
-        <button class="pill active" onclick="filterChapterContent('all', this)">All</button>
-        <button class="pill" onclick="filterChapterContent('pdf', this)">PDF Notes</button>
-        <button class="pill" onclick="filterChapterContent('html', this)">HTML Notes</button>
-        <button class="pill" onclick="filterChapterContent('video', this)">Videos</button>
+      <div class="pills" id="chapterTypePills">
+        <button class="pill active" onclick="renderChapterContent('all', this)">All</button>
+        <button class="pill" onclick="renderChapterContent('pdf', this)">PDF Notes</button>
+        <button class="pill" onclick="renderChapterContent('html', this)">HTML Notes</button>
+        <button class="pill" onclick="renderChapterContent('video', this)">Videos</button>
       </div>
       <div id="chapterContentList"></div>
     </section>
 
-    <!-- VIEW 4: CONTENT VIEWER + COMMENTS + ASK DOUBT -->
-    <section id="viewViewer" style="display:none;">
-      <div class="sec-head">
-        <button class="btn btn-outline btn-sm" onclick="closeContentViewer()">&larr; Back</button>
-        <div style="display:flex;gap:8px;">
-          <button class="btn btn-outline btn-sm" id="viewerShareBtn">Share Link</button>
-          <a class="btn btn-primary btn-sm" id="viewerDownloadBtn" target="_blank" style="display:none;">Download</a>
-        </div>
+    <!-- ============================================================
+         VIEW 7: FREE CONTENT & MODEL PAPERS HUB
+         ============================================================ -->
+    <section id="viewFreeHub" style="display:none;">
+      <div class="sub-bar">
+        <button class="back-btn" onclick="goHome()">&larr; Home</button>
+        <span class="sub-title" id="freeHubTitle">Free Content</span>
       </div>
-
-      <h2 id="viewerTitle" style="font-size:18px;font-weight:800;color:var(--navy);margin-bottom:4px;"></h2>
-      <p id="viewerDesc" style="font-size:13px;color:var(--muted);margin-bottom:12px;"></p>
-
-      <div class="viewer-box" id="viewerContainer"></div>
-
-      <!-- Ask Doubt Directly on This Content -->
-      <div style="background:#FFFFFF;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-          <strong style="font-size:14px;color:var(--navy);">Have a doubt in this note/lecture?</strong>
-          <button class="btn btn-outline btn-sm" onclick="toggleInlineDoubt()">Ask Doubt</button>
-        </div>
-        <div id="inlineDoubtBox" style="display:none;margin-top:12px;">
-          <textarea class="textarea" id="inlineDoubtText" rows="3" placeholder="Write your question clearly..."></textarea>
-          <button class="btn btn-primary btn-sm" id="inlineDoubtBtn" style="margin-top:8px;" onclick="submitInlineDoubt()">Submit Doubt to Teacher</button>
-        </div>
+      <div class="pills">
+        <button class="pill active" id="fpAll" onclick="renderFreeHub('all', this)">All Free</button>
+        <button class="pill" id="fpModel" onclick="renderFreeHub('model', this)">Model Papers</button>
+        <button class="pill" id="fpPdf" onclick="renderFreeHub('pdf', this)">PDF Notes</button>
+        <button class="pill" id="fpHtml" onclick="renderFreeHub('html', this)">HTML Notes</button>
       </div>
-
-      <!-- Content Comments Section -->
-      <div class="sec-head">
-        <h3 class="sec-title" style="font-size:16px;">Comments &amp; Discussion</h3>
-      </div>
-      <div style="display:flex;gap:8px;margin-bottom:12px;">
-        <input class="input" id="commentInput" placeholder="Write a comment below this content..." />
-        <button class="btn btn-primary btn-sm" id="postCommentBtn" onclick="sendComment()">Post</button>
-      </div>
-      <div id="commentsList"></div>
+      <div id="freeHubList"></div>
     </section>
 
-    <!-- VIEW 5: BATCH CHAT -->
-    <section id="viewChat" style="display:none;">
-      <div class="sec-head">
-        <button class="btn btn-outline btn-sm" onclick="showView('home')">&larr; Home</button>
-        <h2 class="sec-title">Batch Discussion Chat</h2>
-      </div>
-      <div style="display:flex;gap:8px;margin-bottom:14px;">
-        <input class="input" id="batchChatInput" placeholder="Message your batch mates &amp; teachers..." />
-        <button class="btn btn-primary btn-sm" id="sendChatBtn" onclick="sendBatchChat()">Send</button>
-      </div>
-      <div id="batchChatList"></div>
-    </section>
-
-    <!-- VIEW 6: SYLLABUS -->
+    <!-- ============================================================
+         VIEW 8: SYLLABUS VIEWER (PDFs, Images & Weightage)
+         ============================================================ -->
     <section id="viewSyllabus" style="display:none;">
-      <div class="sec-head">
-        <button class="btn btn-outline btn-sm" onclick="showView('home')">&larr; Home</button>
-        <h2 class="sec-title">Course Syllabus</h2>
+      <div class="sub-bar">
+        <button class="back-btn" onclick="goHome()">&larr; Home</button>
+        <span class="sub-title">Syllabus</span>
       </div>
       <div id="syllabusList"></div>
     </section>
+
+    <!-- ============================================================
+         VIEW 9: CONTENT VIEWER + 2026 COMMENTS + INLINE DOUBT
+         ============================================================ -->
+    <section id="viewViewer" style="display:none;">
+      <div class="sub-bar">
+        <button class="back-btn" onclick="closeViewer()">&larr; Back</button>
+        <div style="display:flex;gap:7px;">
+          <button class="btn btn-outline btn-sm" id="viewerShareBtn">Share</button>
+          <button class="btn btn-primary btn-sm" id="viewerDownloadBtn" style="display:none;">Download</button>
+        </div>
+      </div>
+
+      <h2 id="viewerTitle" style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:2px;"></h2>
+      <p id="viewerMeta" style="font-size:11.5px;color:var(--muted);margin-bottom:10px;"></p>
+
+      <div class="viewer-box" id="viewerStage"></div>
+
+      <!-- Inline Doubt Box -->
+      <div class="panel-card" id="inlineDoubtCard">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span class="fh" style="font-size:13px;font-weight:700;color:var(--navy);">Have a doubt in this topic?</span>
+          <button class="btn btn-outline btn-sm" onclick="toggleInlineDoubt()">Ask Doubt</button>
+        </div>
+        <div id="inlineDoubtForm" style="display:none;margin-top:10px;">
+          <textarea class="textarea" id="inlineDoubtText" rows="2" placeholder="Write your question clearly..."></textarea>
+          <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="submitInlineDoubt()">Submit to Teacher</button>
+        </div>
+      </div>
+
+      <!-- Modern 2026 Comment Section -->
+      <div class="panel-card" id="commentsSection">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <h3 class="fh" style="font-size:14px;font-weight:800;color:var(--navy);">
+            Comments <span id="commentCountPill" style="font-size:12px;color:var(--muted);font-weight:600;"></span>
+          </h3>
+        </div>
+        <div class="composer">
+          <div class="c-av" id="composerAvatar">S</div>
+          <input class="input" id="commentInput" placeholder="Add a comment..." onkeydown="if(event.key==='Enter'){event.preventDefault();postComment();}" />
+          <button class="btn btn-primary btn-sm" onclick="postComment()">Post</button>
+        </div>
+        <div id="commentsList"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 10: BATCH DISCUSSION CHAT
+         ============================================================ -->
+    <section id="viewChat" style="display:none;">
+      <div class="sub-bar">
+        <button class="back-btn" onclick="goHome()">&larr; Home</button>
+        <span class="sub-title">Batch Chat</span>
+      </div>
+      <div class="panel-card">
+        <div class="composer">
+          <input class="input" id="chatInput" placeholder="Message your batch mates &amp; teachers..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendBatchChat();}" />
+          <button class="btn btn-primary btn-sm" onclick="sendBatchChat()">Send</button>
+        </div>
+        <div id="chatMessagesList"></div>
+      </div>
+    </section>
   </main>
 
-  <!-- Slide-out Navigation Drawer -->
-  <div class="drawer-mask" id="drawerMask" onclick="toggleDrawer(false)"></div>
-  <aside class="drawer" id="drawer">
-    <div class="drawer-head">
-      <div class="avatar-btn" id="drawerAvatar">S</div>
-      <div style="min-width:0;">
-        <div class="brand-font" id="drawerName" style="font-weight:800;font-size:15px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Hi, Student</div>
-        <div id="drawerSub" style="font-size:12px;color:var(--muted);">Parinaam Education</div>
+  <!-- Sticky Bottom Enroll / Buy CTA on Batch Detail -->
+  <div class="sticky-cta" id="stickyCta">
+    <div class="sticky-cta-in">
+      <div class="p-wrap">
+        <div class="p-row">
+          <span class="p-now" id="ctaPriceNow">₹0</span>
+          <span class="p-mrp" id="ctaPriceMrp"></span>
+        </div>
+        <span class="p-off" id="ctaPriceNote">Free of Cost</span>
       </div>
-    </div>
-    <div class="drawer-list">
-      <button class="drawer-item" onclick="toggleDrawer(false); showView('home');">Study Classroom</button>
-      <button class="drawer-item" onclick="toggleDrawer(false); openBatchesModal();">My &amp; Paid Batches</button>
-      <a href="./tests.html" class="drawer-item">Test Series &amp; Quizzes</a>
-      <a href="./tests.html?tab=attempts" class="drawer-item">My Test Results</a>
-      <a href="./doubts.html" class="drawer-item">My Academic Doubts</a>
-      <button class="drawer-item" onclick="toggleDrawer(false); showView('syllabus');">Course Syllabus</button>
-      <a href="./doubts.html?tab=tickets" class="drawer-item">Help &amp; Support</a>
-      <button class="drawer-item" onclick="toggleDrawer(false); openProfileModal();">My Profile</button>
-      <a href="./index.html" class="drawer-item">Public Home Page</a>
-      <a href="./admin.html" class="drawer-item" id="drawerAdminBtn" style="display:none;color:var(--blue);">Admin Control Panel</a>
-      <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;">
-      <button class="drawer-item" style="color:var(--danger);" onclick="doLogout()">Logout</button>
-    </div>
-  </aside>
-
-  <!-- All Batches Modal -->
-  <div class="modal-mask" id="batchesModal">
-    <div class="modal-card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-        <h3 style="font-size:18px;font-weight:800;color:var(--navy);">All Batches</h3>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('batchesModal')">Close</button>
-      </div>
-      <div id="batchesModalBody"></div>
+      <button class="btn btn-primary" id="ctaActionBtn" style="padding:10px 22px;font-size:13px;">ENROLL NOW</button>
     </div>
   </div>
 
-  <!-- My Profile Modal -->
-  <div class="modal-mask" id="profileModal">
-    <div class="modal-card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-        <h3 style="font-size:18px;font-weight:800;color:var(--navy);">Student Profile</h3>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('profileModal')">Close</button>
+  <!-- Persistent Left Slide-Out Drawer (≡ Menu) -->
+  <div class="drawer-mask" id="drawerMask" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <img class="pe-logo" src="https://lh3.googleusercontent.com/pw/AP1GczNjZIXoQzYIa0gdIVxRRN8MeFua_nRs9yyPZtEw1xmF-5OSq_-x8r9tt0KJ9creWG4Ue5G9OIrdp-nsaEocxqQvd1OlSa_NbPQRjvOJPM__i0s1xJcZv9slN4B4kP9sGPEnqTAAb_ChGJUitg3zhsQ=w613-h620-s-no-gm?authuser=0" alt="PE" />
+      <div style="min-width:0;">
+        <div class="fh" id="drawerName" style="font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Hi, Student</div>
+        <div id="drawerSub" style="font-size:11px;color:#93C5FD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Parinaam Education</div>
       </div>
-      <div id="profileMeta" style="background:var(--bg);padding:12px;border-radius:12px;font-size:12px;color:var(--muted);margin-bottom:14px;"></div>
+    </div>
+    <div class="drawer-list">
+      <button class="d-item" onclick="toggleDrawer(false); goHome();">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="d-item" onclick="toggleDrawer(false); openAllBatches();">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm6 2.5v5l4.5-2.5L10 8.5z"/></svg>
+        <span>All Batches</span>
+      </button>
+      <button class="d-item" onclick="toggleDrawer(false); openActiveBatchSubjects();">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h13a1 1 0 1 0 0-2H7a1 1 0 0 1 0-2h12a1 1 0 0 0 1-1V4a2 2 0 0 0-2-2H6z"/></svg>
+        <span>All Subjects</span>
+      </button>
+      <button class="d-item" onclick="toggleDrawer(false); openFreeHub('all');">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V3a1 1 0 0 1 1-1zM4 17a1 1 0 0 1 1 1v1h14v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/></svg>
+        <span>Free Content</span>
+      </button>
+      <button class="d-item" onclick="toggleDrawer(false); openFreeHub('model');">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5zm3 4h8v2H8V7zm0 4h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
+        <span>Model Papers</span>
+      </button>
+      <button class="d-item" onclick="toggleDrawer(false); openSyllabusView();">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM7 7h2v2H7V7zm4 0h6v2h-6V7zm-4 4h2v2H7v-2zm4 0h6v2h-6v-2z"/></svg>
+        <span>Syllabus</span>
+      </button>
+      <a href="./tests.html" class="d-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm2.5 11.5l2 2 5-5 1.4 1.4-6.4 6.4-3.4-3.4 1.4-1.4z"/></svg>
+        <span>Test Series &amp; Results</span>
+      </a>
+      <a href="./doubts.html" class="d-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-2h2v2zm1.9-6.6c-.4.5-1.1.9-1.5 1.4-.3.3-.4.6-.4 1.2h-2c0-1.1.3-1.8 1-2.5.4-.4 1.1-.8 1.4-1.2.3-.3.5-.7.5-1.2 0-.8-.7-1.4-1.7-1.4-1 0-1.6.6-1.8 1.5l-1.9-.4C8.9 6.2 10.3 5 12.2 5c2.2 0 3.7 1.3 3.7 3.2 0 1-.4 1.7-1 2.2z"/></svg>
+        <span>My Doubts</span>
+      </a>
+      <a href="./doubts.html?tab=tickets" class="d-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+        <span>Help &amp; Support</span>
+      </a>
+      <button class="d-item" onclick="toggleDrawer(false); openProfileSheet();">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>
+        <span>My Profile</span>
+      </button>
+      <a href="./admin.html" class="d-item" id="drawerAdminLink" style="display:none;color:var(--indigo);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+        <span>Admin Panel</span>
+      </a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:6px 0;" />
+      <button class="d-item" id="drawerAuthBtn" style="color:var(--red);" onclick="doLogout()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 17v-3H9v-4h7V7l5 5-5 5M14 2a2 2 0 0 1 2 2v2h-2V4H5v16h9v-2h2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9z"/></svg>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- PW-Style Active Batch Picker Sheet -->
+  <div class="sheet-mask" id="batchPickerSheet" onclick="if(event.target===this)closeSheet('batchPickerSheet')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">Switch Your Batch</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeSheet('batchPickerSheet')">Close</button>
+      </div>
+      <div id="batchPickerList"></div>
+      <button class="btn btn-primary btn-full" style="margin-top:8px;" onclick="closeSheet('batchPickerSheet'); openAllBatches();">
+        Explore All Batches
+      </button>
+    </div>
+  </div>
+
+  <!-- PW-Style Order Summary & Coupon Sheet -->
+  <div class="sheet-mask" id="orderSheet" onclick="if(event.target===this)closeSheet('orderSheet')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 style="font-size:16.5px;font-weight:800;color:var(--navy);">Order Summary</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeSheet('orderSheet')">Close</button>
+      </div>
+
+      <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px;">Items in Cart</div>
+      <div id="orderCartCard" style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:11px;"></div>
+
+      <!-- Apply Code / Coupon -->
+      <div style="border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:11px;">
+        <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:7px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#15803D"><path d="M21.41 11.58l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.84zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"/></svg>
+          <span>Apply Code / Coupon</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input class="input" id="couponCodeInput" placeholder="Enter coupon code" style="text-transform:uppercase;" />
+          <button type="button" class="btn btn-outline btn-sm" onclick="applyCoupon()">APPLY</button>
+        </div>
+        <div id="couponFeedback" style="font-size:11.5px;margin-top:6px;font-weight:600;"></div>
+      </div>
+
+      <!-- Payment Summary -->
+      <div style="border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:12px;">
+        <div class="fh" style="font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:5px;">Payment Summary</div>
+        <div class="sum-row"><span>Price (1 item)</span><span id="osMrp">₹0</span></div>
+        <div class="sum-row" style="color:var(--green);"><span>Item Discount</span><span id="osItemDisc">- ₹0</span></div>
+        <div class="sum-row" style="color:var(--green);"><span>Coupon Disc.</span><span id="osCouponDisc">- ₹0</span></div>
+        <hr style="border:none;border-top:1px dashed var(--border);margin:6px 0;" />
+        <div class="sum-row" style="font-weight:800;font-size:15px;color:var(--navy);">
+          <span>Total Amount</span><span id="osTotal">₹0</span>
+        </div>
+      </div>
+
+      <!-- Post-Continue Ticket Instructions -->
+      <div id="orderNextStep" style="display:none;background:var(--indigo-soft);border:1px solid #C7CEFA;border-radius:12px;padding:12px;font-size:12.5px;color:var(--navy);margin-bottom:10px;line-height:1.5;">
+        <strong>Activation Process:</strong><br />
+        Go to the <strong>Doubts &amp; Support</strong> section and raise a support ticket. Your batch &amp; coupon details are already copied — our team will guide you through activation and unlock this batch immediately.
+        <a id="orderTicketBtn" href="./doubts.html?tab=tickets" class="btn btn-primary btn-full" style="margin-top:9px;">Go to Support &amp; Raise Ticket &rarr;</a>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="orderProceedBtn" style="padding:11px;" onclick="proceedOrder()">PROCEED TO BUY</button>
+    </div>
+  </div>
+
+  <!-- Locked Content Prompt Sheet -->
+  <div class="sheet-mask" id="lockedSheet" onclick="if(event.target===this)closeSheet('lockedSheet')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div style="text-align:center;padding:6px 4px 10px;">
+        <div style="width:46px;height:46px;border-radius:13px;background:var(--amber-bg);color:var(--amber);display:inline-flex;align-items:center;justify-content:center;margin-bottom:9px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 2-2 2 2 0 0 1-2 2zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2z"/></svg>
+        </div>
+        <h3 id="lockedTitle" style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:4px;">Content Locked</h3>
+        <p id="lockedSub" style="font-size:12.5px;color:var(--muted);margin-bottom:15px;">Enroll or Buy this batch to unlock all chapters, notes and lectures.</p>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline" style="flex:1;" onclick="closeSheet('lockedSheet')">Cancel</button>
+          <button class="btn btn-primary" style="flex:1.5;" id="lockedCtaBtn">Enroll Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications & Notices Full Sheet -->
+  <div class="sheet-mask" id="noticesSheet" onclick="if(event.target===this)closeSheet('noticesSheet')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">Notifications &amp; Announcements</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeSheet('noticesSheet')">Close</button>
+      </div>
+      <div id="noticesList"></div>
+    </div>
+  </div>
+
+  <!-- Profile Sheet -->
+  <div class="sheet-mask" id="profileSheet" onclick="if(event.target===this)closeSheet('profileSheet')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">Student Profile</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeSheet('profileSheet')">Close</button>
+      </div>
+      <div id="profileMeta" style="background:var(--bg);padding:10px 12px;border-radius:10px;font-size:12px;color:var(--muted);margin-bottom:11px;"></div>
       <form onsubmit="saveProfile(event)">
-        <div style="margin-bottom:10px;">
-          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Full Name</label>
+        <div style="margin-bottom:9px;">
+          <label style="font-size:11.5px;font-weight:600;display:block;margin-bottom:3px;">Full Name</label>
           <input class="input" id="profName" required />
         </div>
-        <div style="margin-bottom:10px;">
-          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">School / Institute</label>
+        <div style="margin-bottom:9px;">
+          <label style="font-size:11.5px;font-weight:600;display:block;margin-bottom:3px;">School / Institute</label>
           <input class="input" id="profSchool" />
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
           <div>
-            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">District</label>
+            <label style="font-size:11.5px;font-weight:600;display:block;margin-bottom:3px;">District</label>
             <input class="input" id="profDistrict" />
           </div>
           <div>
-            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">State</label>
+            <label style="font-size:11.5px;font-weight:600;display:block;margin-bottom:3px;">State</label>
             <input class="input" id="profState" />
           </div>
         </div>
-        <button class="btn btn-primary btn-full" id="saveProfBtn" type="submit">Save Profile Changes</button>
+        <button class="btn btn-primary btn-full" type="submit">Save Profile</button>
       </form>
     </div>
   </div>
 
-  <!-- Fixed Bottom Navigation -->
+  <!-- Fixed 4-Tab Bottom Navigation -->
   <nav class="bottom-nav">
-    <button class="b-tab active" onclick="showView('home')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    <button class="b-tab active" id="bTabStudy" onclick="goHome()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h13a1 1 0 1 0 0-2H7a1 1 0 0 1 0-2h12a1 1 0 0 0 1-1V4a2 2 0 0 0-2-2H6z"/></svg>
       <span>Study</span>
     </button>
-    <button class="b-tab" onclick="openBatchesModal()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+    <button class="b-tab" id="bTabBatches" onclick="openAllBatches()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm6 2.5v5l4.5-2.5L10 8.5z"/></svg>
       <span>Batches</span>
     </button>
     <a href="./tests.html" class="b-tab">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm2.5 11.5l2 2 5-5 1.4 1.4-6.4 6.4-3.4-3.4 1.4-1.4z"/></svg>
       <span>Tests</span>
     </a>
     <a href="./doubts.html" class="b-tab">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
       <span>Doubts</span>
     </a>
   </nav>
@@ -848,36 +1506,101 @@
   <script>
     const CONFIG = {
       API_URL: 'https://script.google.com/macros/s/AKfycbyS5CQL-zaJ7boEEG1lKyWjbdKrkt3Ac9LZANs1qY_EV-Otp5d_az57vz-JWORKuso/exec',
-      SITE_ORIGIN: 'https://edu.vishalsurya.com'
+      SITE_ORIGIN: 'https://edu.vishalsurya.com',
+      LOGO_URL: 'https://lh3.googleusercontent.com/pw/AP1GczNjZIXoQzYIa0gdIVxRRN8MeFua_nRs9yyPZtEw1xmF-5OSq_-x8r9tt0KJ9creWG4Ue5G9OIrdp-nsaEocxqQvd1OlSa_NbPQRjvOJPM__i0s1xJcZv9slN4B4kP9sGPEnqTAAb_ChGJUitg3zhsQ=w613-h620-s-no-gm?authuser=0',
+      SNAP_KEY: 'pe_study_snap_v4'
     };
 
     const app = {
-      token: localStorage.getItem('pe_session_token') || '',
+      token: '',
+      guestMode: false,
       user: null,
       profile: null,
       academic: null,
       isAdmin: false,
-      batches: [],
-      lockedBatches: [],
+      allCourses: [],
+      allBatches: [],
+      enrolledIds: [],
+      blockedBatches: {},
       currentBatchId: '',
-      classroom: null,
-      selectedSubject: null,
-      selectedChapter: null,
+      latestFeed: [],
+      freePreviews: [],
+      syllabus: [],
+      banners: [],
+      coupons: [],
+      detailBatch: null,
+      detailUnlocked: false,
+      subjectCtx: null,
+      chapterCtx: null,
       chapterItems: [],
       currentContent: null,
-      previousView: 'viewHome'
+      prevView: 'viewHome',
+      orderBatch: null,
+      appliedCoupon: null,
+      cache: { classrooms: {}, chapters: {}, comments: {} }
     };
+
+    function lsGet(k, def = '') { try { return localStorage.getItem(k) || def; } catch (e) { return def; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+    function setTopSync(on) { document.getElementById('topProgress').classList.toggle('active', !!on); }
+    function setLockLoader(on, txt = 'Please wait...') {
+      document.getElementById('loaderLabel').textContent = txt;
+      document.getElementById('lockLoader').classList.toggle('active', !!on);
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
-      clearTimeout(window._tt);
-      window._tt = setTimeout(() => { t.style.display = 'none'; }, 3000);
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => { t.style.display = 'none'; }, 2800);
     }
 
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+    function escAttr(s) { return String(s == null ? '' : s).replace(/"/g, '&quot;'); }
+
+    function ago(val) {
+      if (!val) return '';
+      const sec = Math.max(0, Math.floor((Date.now() - new Date(val).getTime()) / 1000));
+      if (sec < 60) return 'Just now';
+      if (sec < 3600) return Math.floor(sec / 60) + 'm ago';
+      if (sec < 86400) return Math.floor(sec / 3600) + 'h ago';
+      if (sec < 604800) return Math.floor(sec / 86400) + 'd ago';
+      return new Date(val).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('drawerMask').classList.toggle('open', open);
+      document.getElementById('drawer').classList.toggle('open', open);
+    }
+    function openSheet(id) {
+      document.getElementById(id).classList.add('open');
+      if (id === 'noticesSheet') document.getElementById('notifDot').style.display = 'none';
+    }
+    function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+
+    function switchView(id) {
+      const ids = ['viewHome', 'viewAllBatches', 'viewBatchDetail', 'viewSubjects', 'viewChapters', 'viewContent', 'viewFreeHub', 'viewSyllabus', 'viewViewer', 'viewChat'];
+      ids.forEach(v => { document.getElementById(v).style.display = (v === id) ? 'block' : 'none'; });
+      document.getElementById('stickyCta').style.display = (id === 'viewBatchDetail') ? 'block' : 'none';
+      document.getElementById('batchStrip').style.display = (id === 'viewHome' || id === 'viewSubjects') ? 'flex' : 'none';
+
+      const studyViews = ['viewHome', 'viewSubjects', 'viewChapters', 'viewContent', 'viewFreeHub', 'viewSyllabus', 'viewViewer', 'viewChat'];
+      document.getElementById('bTabStudy').classList.toggle('active', studyViews.includes(id));
+      document.getElementById('bTabBatches').classList.toggle('active', id === 'viewAllBatches' || id === 'viewBatchDetail');
+      window.scrollTo(0, 0);
+    }
+    function goHome() { switchView('viewHome'); }
+
     async function apiCall(action, data = {}) {
-      const payload = Object.assign({ token: app.token }, data);
+      const payload = Object.assign({}, data);
+      if (app.token) payload.token = app.token;
       const res = await fetch(CONFIG.API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -886,10 +1609,10 @@
       const json = await res.json();
       if (!json.ok) {
         if (json.error_code === 'USER_BLOCKED' || String(json.message).toLowerCase().includes('blocked by admin')) {
-          document.getElementById('blockedScreen').style.display = 'flex';
+          document.getElementById('blockedOverlay').classList.add('open');
         }
-        if (json.error_code === 'AUTH_REQUIRED' || json.error_code === 'SESSION_INVALID') {
-          localStorage.removeItem('pe_session_token');
+        if (!app.guestMode && (json.error_code === 'AUTH_REQUIRED' || json.error_code === 'SESSION_INVALID')) {
+          lsDel('pe_session_token');
           window.location.replace('./login.html');
         }
         throw new Error(json.message || 'Request failed');
@@ -897,517 +1620,996 @@
       return json.data;
     }
 
-    async function doLogout() {
-      try { if (app.token) await apiCall('logoutUser'); } catch (e) {}
-      localStorage.removeItem('pe_session_token');
-      window.location.replace('./login.html');
-    }
+    /* ============================================================
+       ENROLLMENT, COUPONS & BATCH BLOCK PARSING
+       ============================================================ */
+    function localEnrollKey() { return 'pe_enr_' + ((app.user && app.user.user_id) || 'guest'); }
+    function getLocalEnrolled() { try { return JSON.parse(lsGet(localEnrollKey(), '[]')); } catch (e) { return []; } }
+    function saveLocalEnrolled(arr) { lsSet(localEnrollKey(), JSON.stringify(Array.from(new Set(arr)))); }
+    function isEnrolled(batchId) { return !app.blockedBatches[batchId] && app.enrolledIds.includes(batchId); }
+    function isBatchFree(b) { return !!b && (String(b.batch_type || '').toLowerCase() === 'free' || Number(b.price || 0) === 0); }
 
-    function toggleDrawer(open) {
-      document.getElementById('drawerMask').classList.toggle('open', open);
-      document.getElementById('drawer').classList.toggle('open', open);
-    }
+    function parseDirectives(banners) {
+      const uid = (app.user && app.user.user_id) || '';
+      const sid = (app.profile && app.profile.student_id) || '';
+      const coupons = [];
+      const blocked = {};
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function showView(name) {
-      const map = {
-        home: 'viewHome',
-        chapters: 'viewChapters',
-        content: 'viewChapterContent',
-        viewer: 'viewViewer',
-        chat: 'viewChat',
-        syllabus: 'viewSyllabus'
-      };
-      Object.values(map).forEach(id => {
-        document.getElementById(id).style.display = 'none';
-      });
-      document.getElementById(map[name] || 'viewHome').style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function scrollToSubjects() {
-      showView('home');
-      setTimeout(() => {
-        document.getElementById('subjectsAnchor')?.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
-    }
-
-    function esc(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-    function escAttr(s) {
-      return String(s == null ? '' : s).replace(/"/g, '&quot;');
-    }
-
-    function renderBanners(banners) {
-      const wrap = document.getElementById('bannersWrap');
-      if (!banners || !banners.length) { wrap.innerHTML = ''; return; }
-      wrap.innerHTML = banners.slice(0, 3).map(b => {
-        const raw = String(b.message_text || '');
-        const isBanner = raw.startsWith('[BANNER]');
-        const clean = raw.replace(/^\[(BANNER|NOTICE)\]\[[^\]]+\]\s*/, '');
-        const imgMatch = clean.match(/\[IMG:([^\]]+)\]/);
-        const textOnly = clean.replace(/\[IMG:[^\]]+\]/g, '').replace(/\[LINK:[^\]]+\]/g, '').trim();
-        const lines = textOnly.split('\n');
-        return `
-          <div class="notice-strip">
-            <span class="notice-tag">${isBanner ? 'Announcement' : 'Notice'}</span>
-            ${imgMatch ? `<img class="notice-banner-img" src="https://lh3.googleusercontent.com/d/${escAttr(imgMatch[1])}" alt="Banner">` : ''}
-            <div style="font-weight:800;font-size:14px;color:var(--navy);">${esc(lines[0] || '')}</div>
-            ${lines.length > 1 ? `<div style="font-size:13px;color:var(--muted);">${esc(lines.slice(1).join(' '))}</div>` : ''}
-          </div>`;
-      }).join('');
-    }
-
-    function renderLatestFeed(items) {
-      const box = document.getElementById('latestFeed');
-      if (!items || !items.length) {
-        box.innerHTML = `<div class="feed-card" style="justify-content:center;color:var(--muted);">No recent uploads yet. Select a subject below to study.</div>`;
-        return;
-      }
-      const todayCount = items.filter(i => i.is_uploaded_today).length;
-      document.getElementById('uploadsTitle').textContent = todayCount > 0
-        ? `Today's Uploads (${todayCount}) & Latest`
-        : `Latest Study Uploads (${items.length})`;
-
-      box.innerHTML = items.slice(0, 8).map((item, idx) => {
-        const typeLabel = String(item.content_type || 'NOTE').toUpperCase();
-        return `
-          <div class="feed-card" onclick="launchFeedItem(${idx})">
-            <div class="feed-left">
-              <div class="feed-badge-box">${esc(typeLabel)}</div>
-              <div style="min-width:0;">
-                <div class="feed-meta">
-                  ${item.is_uploaded_today ? `<span class="today-pill">NEW TODAY</span>` : ''}
-                  <span>${esc(item.subject_name || 'Study Material')}</span>
-                </div>
-                <div class="feed-title">${esc(item.title)}</div>
-              </div>
-            </div>
-            <span style="color:var(--muted);font-weight:800;">&rsaquo;</span>
-          </div>`;
-      }).join('');
-      window._latestItems = items;
-    }
-
-    async function launchFeedItem(idx) {
-      const item = (window._latestItems || [])[idx];
-      if (!item) return;
-      if (item.kind === 'quiz') {
-        window.location.href = `./tests.html?quiz=${encodeURIComponent(item.id)}`;
-        return;
-      }
-      try {
-        showToast('Opening ' + item.title + '...');
-        const res = await apiCall('resolveShareLink', { share: item.id });
-        if (res.access && res.launch) {
-          app.previousView = 'viewHome';
-          openContentViewer(res.launch);
-        } else {
-          showToast('Please select the enrolled batch to open this item.');
+      (banners || []).forEach(b => {
+        const txt = String(b.message_text || '');
+        const cm = txt.match(/\[COUPON:([A-Z0-9_-]+):(\d+):(\d+):(\d+)\]/i);
+        if (cm) {
+          coupons.push({ code: cm[1].toUpperCase(), discount: Number(cm[2]), maxUses: Number(cm[3]), used: Number(cm[4]), active: b.status === 'visible' });
         }
-      } catch (e) {
-        showToast(e.message);
-      }
-    }
-
-    async function onBatchChange(batchId) {
-      if (!batchId) return;
-      app.currentBatchId = batchId;
-      localStorage.setItem('pe_active_batch', batchId);
-      document.getElementById('subjectsList').innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">Loading subjects...</div>`;
-      try {
-        const cls = await apiCall('getBatchClassroom', { batch_id: batchId });
-        app.classroom = cls;
-        renderSubjects();
-        renderSyllabus(cls.syllabus || []);
-      } catch (e) {
-        document.getElementById('subjectsList').innerHTML = `<div class="sub-card" style="color:var(--danger);">${esc(e.message)}</div>`;
-      }
-    }
-
-    function renderSubjects() {
-      const listEl = document.getElementById('subjectsList');
-      if (!app.classroom) return;
-      const q = (document.getElementById('subjectSearch').value || '').toLowerCase().trim();
-      const subjects = (app.classroom.subjects || []).filter(s => {
-        const name = (s.subject && s.subject.subject_name) || '';
-        return !q || name.toLowerCase().includes(q);
+        const bm = txt.match(/\[BATCH_BLOCK:([^:\]]+):([^:\]]+):([^\]]*)\]/i);
+        if (bm && b.status === 'visible' && (bm[2] === uid || bm[2] === sid)) {
+          blocked[bm[1]] = { duration: bm[3] || 'Restricted' };
+        }
       });
-      document.getElementById('subjectCountLabel').textContent = `${subjects.length} Subjects`;
 
-      if (!subjects.length) {
-        listEl.innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">No subjects assigned to this batch yet.</div>`;
+      app.coupons = coupons;
+      app.blockedBatches = blocked;
+    }
+
+    /* ============================================================
+       SNAPSHOT CACHING (< 20ms Startup)
+       ============================================================ */
+    function saveSnap() {
+      if (app.guestMode) return;
+      try {
+        lsSet(CONFIG.SNAP_KEY, JSON.stringify({
+          user: app.user, profile: app.profile, academic: app.academic, isAdmin: app.isAdmin,
+          allCourses: app.allCourses, allBatches: app.allBatches, enrolledIds: app.enrolledIds,
+          latestFeed: app.latestFeed, freePreviews: app.freePreviews, syllabus: app.syllabus,
+          banners: app.banners, ts: Date.now()
+        }));
+      } catch (e) {}
+    }
+    function loadSnap() {
+      try {
+        const raw = lsGet(CONFIG.SNAP_KEY, '');
+        if (!raw) return false;
+        Object.assign(app, JSON.parse(raw));
+        return true;
+      } catch (e) { return false; }
+    }
+
+    /* ============================================================
+       HOME & PERSISTENT SHELL RENDERING
+       ============================================================ */
+    function renderAllHome() {
+      parseDirectives(app.banners);
+
+      const fullName = app.guestMode ? 'Guest' : ((app.profile && app.profile.full_name) || 'Student');
+      const initChar = fullName.charAt(0).toUpperCase();
+      document.getElementById('avatarInitial').textContent = initChar;
+      document.getElementById('composerAvatar').textContent = initChar;
+      document.getElementById('drawerName').textContent = app.guestMode ? 'Guest Mode' : ('Hi, ' + fullName);
+      document.getElementById('drawerSub').textContent = app.guestMode
+        ? 'Login to unlock full access'
+        : ((app.academic && app.academic.profile_label) || 'Parinaam Education');
+
+      document.getElementById('drawerAdminLink').style.display = app.isAdmin ? 'flex' : 'none';
+      if (app.guestMode) {
+        document.getElementById('drawerAuthBtn').innerHTML = '<span>Login / Register</span>';
+        document.getElementById('drawerAuthBtn').style.color = 'var(--indigo)';
+        document.getElementById('drawerAuthBtn').onclick = () => { window.location.href = './login.html'; };
+      }
+
+      const enrolledBatches = app.allBatches.filter(b => isEnrolled(b.batch_id));
+      if (!enrolledBatches.length) {
+        app.currentBatchId = '';
+        document.getElementById('activeBatchLabel').textContent = 'No Batch Enrolled — Tap to Enroll';
+      } else {
+        const saved = lsGet('pe_active_batch', '');
+        const active = enrolledBatches.find(b => b.batch_id === saved) || enrolledBatches[0];
+        app.currentBatchId = active.batch_id;
+        document.getElementById('activeBatchLabel').textContent = active.batch_name;
+        prefetchClassroom(active.batch_id);
+      }
+
+      renderAnnouncements();
+      renderTodayUploads();
+      renderTrendingBatches();
+    }
+
+    async function prefetchClassroom(batchId) {
+      if (!batchId || app.guestMode || app.cache.classrooms[batchId]) return;
+      try {
+        app.cache.classrooms[batchId] = await apiCall('getBatchClassroom', { batch_id: batchId });
+      } catch (e) {}
+    }
+
+    function openBatchPicker() {
+      const enrolled = app.allBatches.filter(b => isEnrolled(b.batch_id));
+      const box = document.getElementById('batchPickerList');
+      box.innerHTML = enrolled.length
+        ? enrolled.map(b => {
+            const act = b.batch_id === app.currentBatchId;
+            return `
+              <div class="pick-row ${act ? 'active' : ''}" onclick="chooseBatch('${escAttr(b.batch_id)}')">
+                <div style="min-width:0;">
+                  <div class="fh" style="font-size:14px;font-weight:800;color:var(--navy);">${esc(b.batch_name)}</div>
+                  <div style="font-size:11px;color:var(--muted);">${isBatchFree(b) ? 'Free Batch (₹0)' : 'Paid Batch'} • Enrolled</div>
+                </div>
+                <span style="font-size:11.5px;font-weight:800;color:${act ? 'var(--indigo)' : 'var(--muted)'};">${act ? 'Active' : 'Select'}</span>
+              </div>`;
+          }).join('')
+        : `<p style="text-align:center;font-size:12.5px;color:var(--muted);padding:16px 6px;">No batch enrolled yet. Tap below to enroll in a Free (₹0) or Paid batch.</p>`;
+      openSheet('batchPickerSheet');
+    }
+
+    function chooseBatch(batchId) {
+      app.currentBatchId = batchId;
+      lsSet('pe_active_batch', batchId);
+      closeSheet('batchPickerSheet');
+      renderAllHome();
+      showToast('Active batch switched');
+    }
+
+    function renderAnnouncements() {
+      const visible = (app.banners || []).filter(b => {
+        const t = String(b.message_text || '');
+        return !t.includes('[COUPON:') && !t.includes('[BATCH_BLOCK:');
+      });
+      document.getElementById('notifDot').style.display = visible.length ? 'block' : 'none';
+
+      const slot = document.getElementById('homeNoticeSlot');
+      if (visible.length) {
+        const raw = String(visible[0].message_text || '').replace(/^\[(BANNER|NOTICE)\]\[[^\]]+\]\s*/, '');
+        const clean = raw.replace(/\[IMG:[^\]]+\]/g, '').replace(/\[LINK:[^\]]+\]/g, '').trim();
+        slot.innerHTML = `
+          <div class="notice-bar" onclick="openSheet('noticesSheet')">
+            <span class="notice-pill">Notice</span>
+            <span class="notice-txt">${esc(clean.split('\n')[0] || 'Latest Update')}</span>
+            <span style="font-size:11px;font-weight:700;color:var(--indigo);flex-shrink:0;">View &rsaquo;</span>
+          </div>`;
+      } else {
+        slot.innerHTML = '';
+      }
+
+      document.getElementById('noticesList').innerHTML = visible.length
+        ? visible.map(b => {
+            const raw = String(b.message_text || '');
+            const isB = raw.startsWith('[BANNER]');
+            const cleaned = raw.replace(/^\[(BANNER|NOTICE)\]\[[^\]]+\]\s*/, '');
+            const imgM = cleaned.match(/\[IMG:([^\]]+)\]/);
+            const lines = cleaned.replace(/\[IMG:[^\]]+\]/g, '').replace(/\[LINK:[^\]]+\]/g, '').trim().split('\n');
+            return `
+              <div style="border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:8px;background:#FAFBFD;">
+                <span class="chip-tag">${isB ? 'Announcement' : 'Notice'}</span>
+                ${imgM ? `<img src="https://lh3.googleusercontent.com/d/${escAttr(imgM[1])}" style="width:100%;max-height:150px;object-fit:cover;border-radius:8px;margin:5px 0;" alt="Banner">` : ''}
+                <div class="fh" style="font-size:13.5px;font-weight:800;color:var(--navy);">${esc(lines[0] || '')}</div>
+                ${lines.length > 1 ? `<div style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(lines.slice(1).join(' '))}</div>` : ''}
+              </div>`;
+          }).join('')
+        : `<p style="text-align:center;color:var(--muted);font-size:13px;padding:18px 0;">No announcements right now.</p>`;
+    }
+
+    function renderTodayUploads() {
+      const box = document.getElementById('todayList');
+      const items = (app.latestFeed || []).filter(i => !i.batch_id || isEnrolled(i.batch_id));
+      const tCount = items.filter(i => i.is_uploaded_today).length;
+      document.getElementById('todayHeading').textContent = tCount > 0
+        ? `Today's Uploads (${tCount})`
+        : `Recent Uploads (${items.length})`;
+
+      if (!items.length) {
+        box.innerHTML = `
+          <div class="today-card" onclick="openAllBatches()">
+            <div class="t-badge tb-html">NEW</div>
+            <div class="t-body">
+              <div class="t-meta">Parinaam Classroom</div>
+              <div class="t-title">Enroll in a Free (₹0) or Paid Batch to start studying</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>`;
         return;
       }
-      listEl.innerHTML = subjects.map(s => {
-        const sub = s.subject || {};
-        const mono = (sub.subject_code || sub.subject_name || 'SB').slice(0, 2);
+
+      const shown = items.slice(0, 3);
+      window._todayItems = shown;
+      box.innerHTML = shown.map((item, idx) => {
+        const ct = String(item.content_type || 'note').toLowerCase();
+        const cls = ct === 'pdf' ? 'tb-pdf' : (ct === 'video' ? 'tb-video' : (ct === 'quiz' ? 'tb-quiz' : 'tb-html'));
         return `
-          <div class="sub-card" onclick="openSubject('${escAttr(s.course_subject_id)}')">
-            <div style="display:flex;align-items:center;gap:14px;min-width:0;">
-              <div class="sub-mono">${esc(mono)}</div>
-              <div style="min-width:0;">
-                <div class="brand-font" style="font-size:16px;font-weight:800;color:var(--navy);">${esc(sub.subject_name || 'Subject')}</div>
-                <div style="font-size:12px;color:var(--muted);margin-top:2px;">${s.chapter_count || 0} Chapters • ${s.content_count || 0} Resources</div>
+          <div class="today-card" onclick="openTodayItem(${idx})">
+            <div class="t-badge ${cls}">${esc(ct.toUpperCase())}</div>
+            <div class="t-body">
+              <div class="t-meta">
+                ${item.is_uploaded_today ? `<span class="new-dot">TODAY</span>` : ''}
+                <span>${esc(item.subject_name || 'Study Material')}</span>
+                ${item.published_at ? `<span>• ${ago(item.published_at)}</span>` : ''}
               </div>
+              <div class="t-title">${esc(item.title)}</div>
             </div>
-            <span style="color:var(--muted);font-size:18px;font-weight:700;">&rsaquo;</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
           </div>`;
       }).join('');
     }
 
-    function openSubject(courseSubjectId) {
-      const subObj = (app.classroom.subjects || []).find(s => s.course_subject_id === courseSubjectId);
-      if (!subObj) return;
-      app.selectedSubject = subObj;
-      document.getElementById('selectedSubjectTitle').textContent = (subObj.subject && subObj.subject.subject_name) || 'Chapters';
+    async function openTodayItem(idx) {
+      const item = (window._todayItems || [])[idx];
+      if (!item) return;
+      if (item.kind === 'quiz') { window.location.href = `./tests.html?quiz=${encodeURIComponent(item.id)}`; return; }
+      setLockLoader(true, 'Opening material...');
+      try {
+        const res = await apiCall('resolveShareLink', { share: item.id });
+        if (res.access && res.launch) { app.prevView = 'viewHome'; openViewer(res.launch); }
+        else if (item.batch_id) openBatchDetail(item.batch_id);
+        else showToast('Enroll in the batch to access this material.');
+      } catch (e) { showToast(e.message); }
+      finally { setLockLoader(false); }
+    }
 
-      const chList = document.getElementById('chaptersList');
-      const chapters = subObj.chapters || [];
-      if (!chapters.length) {
-        chList.innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">No chapters published in this subject yet.</div>`;
-      } else {
-        chList.innerHTML = chapters.map((ch, i) => `
-          <div class="sub-card" onclick="openChapter('${escAttr(ch.chapter_id)}')">
-            <div style="min-width:0;">
-              <span class="ch-badge">${esc(ch.chapter_code || ('CH - ' + String(i + 1).padStart(2, '0')))}</span>
-              <div class="brand-font" style="font-size:15px;font-weight:800;color:var(--navy);">${esc(ch.chapter_title)}</div>
-              <div style="font-size:12px;color:var(--muted);margin-top:4px;">
-                PDF Notes: ${ch.pdf_count || 0} • HTML Notes: ${ch.html_count || 0} • Videos: ${ch.video_count || 0}
+    /* ============================================================
+       BATCH CARDS, ALL BATCHES & DETAIL VIEW
+       ============================================================ */
+    function batchCardHtml(b) {
+      const crs = app.allCourses.find(c => c.course_id === b.course_id) || {};
+      const free = isBatchFree(b);
+      const enrolled = isEnrolled(b.batch_id);
+      const blk = app.blockedBatches[b.batch_id];
+
+      let pill = '';
+      if (blk) pill = `<span class="b-pill bp-blk">Blocked (${esc(blk.duration)})</span>`;
+      else if (enrolled) pill = `<span class="b-pill bp-enr">Enrolled</span>`;
+      else if (free) pill = `<span class="b-pill bp-free">Free • ₹0</span>`;
+      else pill = `<span class="b-pill bp-paid">Paid Batch</span>`;
+
+      const cover = crs.thumbnail_drive_file_id
+        ? `<img src="https://lh3.googleusercontent.com/d/${escAttr(crs.thumbnail_drive_file_id)}" alt="${escAttr(b.batch_name)}">`
+        : `<div class="b-cover-txt">${esc(b.batch_name)}</div>`;
+
+      const listPrice = Number(crs.list_price || 0);
+      const sellPrice = Number(b.price || 0);
+      const hasDisc = !free && listPrice > sellPrice;
+      const pct = hasDisc ? Math.round(((listPrice - sellPrice) / listPrice) * 100) : 0;
+
+      const priceHtml = free
+        ? `<div class="p-wrap"><span class="p-now" style="color:var(--green);">₹0</span><span class="p-off">Free Enrollment</span></div>`
+        : `<div class="p-wrap"><div class="p-row"><span class="p-now">₹${sellPrice}</span>${hasDisc ? `<span class="p-mrp">₹${listPrice}</span>` : ''}</div>${hasDisc ? `<span class="p-off">${pct}% OFF</span>` : `<span style="font-size:10px;color:var(--muted);">Full Access</span>`}</div>`;
+
+      let btnHtml = '';
+      if (blk) btnHtml = `<button class="btn btn-outline btn-sm" disabled>Blocked</button>`;
+      else if (enrolled) btnHtml = `<button class="btn btn-primary btn-sm" onclick="openBatchDetail('${escAttr(b.batch_id)}')">Study Now</button>`;
+      else if (free) btnHtml = `<button class="btn btn-dark btn-sm" onclick="openBatchDetail('${escAttr(b.batch_id)}')">Enroll Free</button>`;
+      else btnHtml = `<button class="btn btn-dark btn-sm" onclick="openBatchDetail('${escAttr(b.batch_id)}')">Buy Now</button>`;
+
+      return `
+        <div class="b-card">
+          <div class="b-cover" onclick="openBatchDetail('${escAttr(b.batch_id)}')">
+            ${pill}${cover}
+          </div>
+          <div class="b-body">
+            <div class="b-top-row">
+              <span class="b-cat">${esc(crs.course_title || 'Parinaam Batch')}</span>
+              <span class="b-mode">${esc(b.delivery_mode || 'Online')}</span>
+            </div>
+            <div class="b-name" onclick="openBatchDetail('${escAttr(b.batch_id)}')">${esc(b.batch_name)}</div>
+            <div class="b-desc">${esc(crs.description || 'Complete subjects, chapter-wise PDF & HTML notes, and practice tests.')}</div>
+            <div class="b-foot">
+              ${priceHtml}
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-outline btn-sm" onclick="openBatchDetail('${escAttr(b.batch_id)}')">Explore</button>
+                ${btnHtml}
               </div>
             </div>
-            <span style="color:var(--muted);font-size:18px;font-weight:700;">&rsaquo;</span>
-          </div>`).join('');
-      }
-      showView('chapters');
+          </div>
+        </div>`;
     }
 
-    async function openChapter(chapterId) {
-      const ch = (app.selectedSubject.chapters || []).find(c => c.chapter_id === chapterId);
-      app.selectedChapter = ch;
-      document.getElementById('selectedChapterTitle').textContent = ch ? ch.chapter_title : 'Chapter Content';
-      document.getElementById('contentFilterPills').style.display = 'flex';
-      document.querySelectorAll('#contentFilterPills .pill').forEach((p, i) => p.classList.toggle('active', i === 0));
-      document.getElementById('chapterContentList').innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">Loading notes &amp; lectures...</div>`;
-      showView('content');
-
-      try {
-        const res = await apiCall('getChapterContent', { batch_id: app.currentBatchId, chapter_id: chapterId });
-        app.chapterItems = res.content || [];
-        renderChapterContentList('all');
-      } catch (e) {
-        document.getElementById('chapterContentList').innerHTML = `<div class="sub-card" style="color:var(--danger);">${esc(e.message)}</div>`;
-      }
+    function renderTrendingBatches() {
+      const grid = document.getElementById('trendingGrid');
+      grid.innerHTML = app.allBatches.length
+        ? app.allBatches.slice(0, 2).map(batchCardHtml).join('')
+        : `<div class="row-card" style="grid-column:1/-1;justify-content:center;color:var(--muted);">No batches published yet.</div>`;
     }
 
-    function backFromContent() {
-      if (app.selectedSubject) showView('chapters');
-      else showView('home');
+    function openAllBatches() {
+      document.querySelectorAll('#batchFilterPills .pill').forEach((p, i) => p.classList.toggle('active', i === 0));
+      renderAllBatches('all');
+      switchView('viewAllBatches');
     }
 
-    function filterChapterContent(type, btn) {
+    function renderAllBatches(filter, btn) {
       if (btn) {
-        document.querySelectorAll('#contentFilterPills .pill').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('#batchFilterPills .pill').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
       }
-      renderChapterContentList(type);
+      const list = app.allBatches.filter(b => {
+        if (filter === 'enrolled') return isEnrolled(b.batch_id);
+        if (filter === 'free') return isBatchFree(b);
+        if (filter === 'paid') return !isBatchFree(b);
+        return true;
+      });
+      document.getElementById('allBatchesGrid').innerHTML = list.length
+        ? list.map(batchCardHtml).join('')
+        : `<div class="row-card" style="grid-column:1/-1;justify-content:center;color:var(--muted);">No batches found in this category.</div>`;
     }
 
-    function renderChapterContentList(type) {
-      const list = document.getElementById('chapterContentList');
-      const items = app.chapterItems.filter(c => type === 'all' || c.content_type === type);
-      if (!items.length) {
-        list.innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">No items found in this category.</div>`;
+    function openBatchDetail(batchId) {
+      const b = app.allBatches.find(x => x.batch_id === batchId);
+      if (!b) { showToast('Batch not found.'); return; }
+      const blk = app.blockedBatches[batchId];
+      if (blk) { showToast('Blocked in this batch: ' + blk.duration); return; }
+
+      app.detailBatch = b;
+      app.detailUnlocked = isEnrolled(batchId);
+      const crs = app.allCourses.find(c => c.course_id === b.course_id) || {};
+      const free = isBatchFree(b);
+      const listPrice = Number(crs.list_price || 0);
+      const sellPrice = Number(b.price || 0);
+
+      document.getElementById('detailShareBtn').onclick = () => copyShareLink(b.batch_id);
+      document.getElementById('batchDetailHero').innerHTML = `
+        <div class="panel-card" style="margin-bottom:0;">
+          <span class="chip-tag">${free ? 'FREE BATCH • ₹0' : 'PAID BATCH • ₹' + sellPrice}</span>
+          <h2 style="font-size:17px;font-weight:800;color:var(--navy);">${esc(b.batch_name)}</h2>
+          <p style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(crs.course_title || 'Parinaam Education')} • ${esc(b.delivery_mode || 'Online')}</p>
+        </div>`;
+
+      const pNow = document.getElementById('ctaPriceNow');
+      const pMrp = document.getElementById('ctaPriceMrp');
+      const pNote = document.getElementById('ctaPriceNote');
+      const ctaBtn = document.getElementById('ctaActionBtn');
+
+      if (app.detailUnlocked) {
+        pNow.textContent = 'Enrolled';
+        pNow.style.color = 'var(--green)';
+        pMrp.textContent = '';
+        pNote.textContent = 'Full Batch Access Unlocked';
+        ctaBtn.textContent = 'OPEN SUBJECTS';
+        ctaBtn.onclick = () => {
+          app.currentBatchId = b.batch_id;
+          lsSet('pe_active_batch', b.batch_id);
+          renderAllHome();
+          openActiveBatchSubjects();
+        };
+      } else if (free) {
+        pNow.textContent = '₹0';
+        pNow.style.color = 'var(--navy)';
+        pMrp.textContent = '';
+        pNote.textContent = 'Enroll Free of Cost Now';
+        ctaBtn.textContent = 'ENROLL FREE (₹0)';
+        ctaBtn.onclick = () => enrollFreeBatch(b);
+      } else {
+        pNow.textContent = '₹' + sellPrice;
+        pNow.style.color = 'var(--navy)';
+        pMrp.textContent = listPrice > sellPrice ? ('₹' + listPrice) : '';
+        pNote.textContent = listPrice > sellPrice
+          ? Math.round(((listPrice - sellPrice) / listPrice) * 100) + '% OFF • Apply Coupon Inside'
+          : 'Complete Notes, Lectures & Tests';
+        ctaBtn.textContent = 'BUY NOW';
+        ctaBtn.onclick = () => openOrderSheet(b);
+      }
+
+      switchView('viewBatchDetail');
+      switchDetailTab('desc');
+    }
+
+    async function switchDetailTab(tab) {
+      document.getElementById('dTabDesc').classList.toggle('active', tab === 'desc');
+      document.getElementById('dTabSubjects').classList.toggle('active', tab === 'subjects');
+      document.getElementById('dTabTests').classList.toggle('active', tab === 'tests');
+
+      const box = document.getElementById('batchDetailBody');
+      const b = app.detailBatch;
+      const crs = app.allCourses.find(c => c.course_id === b.course_id) || {};
+
+      if (tab === 'desc') {
+        box.innerHTML = `
+          <div class="panel-card">
+            <h3 style="font-size:14.5px;font-weight:800;color:var(--navy);margin-bottom:7px;">This Batch Includes</h3>
+            <p style="font-size:12.8px;color:var(--text-2);margin-bottom:12px;line-height:1.5;">
+              ${esc(crs.description || 'Complete structured syllabus coverage with chapter-wise PDF & interactive HTML notes, lectures, and test series.')}
+            </p>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:12.8px;color:var(--navy);font-weight:500;">
+              <div>&#10003; Systematic Subject &rarr; Chapter &rarr; Content Structure</div>
+              <div>&#10003; High-Yield PDF &amp; Interactive HTML Notes</div>
+              <div>&#10003; Chapter-wise Practice Tests &amp; Solutions</div>
+              <div>&#10003; Direct Academic Doubt &amp; Batch Chat Support</div>
+            </div>
+          </div>`;
         return;
       }
-      list.innerHTML = items.map(item => `
-        <div class="sub-card" style="cursor:default;flex-direction:column;align-items:stretch;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
-            <div style="min-width:0;">
-              <span class="ch-badge">${esc(String(item.content_type || 'note').toUpperCase())}</span>
-              <div class="brand-font" style="font-size:15px;font-weight:800;color:var(--navy);">${esc(item.title)}</div>
-              ${item.description ? `<p style="font-size:12px;color:var(--muted);margin-top:4px;">${esc(item.description)}</p>` : ''}
+
+      if (tab === 'subjects') {
+        let cls = app.cache.classrooms[b.batch_id];
+        if (!cls) {
+          setLockLoader(true, 'Loading batch subjects...');
+          try {
+            cls = await apiCall('getBatchClassroom', { batch_id: b.batch_id });
+            app.cache.classrooms[b.batch_id] = cls;
+          } catch (e) {
+            setLockLoader(false);
+            box.innerHTML = `
+              <div class="panel-card" style="text-align:center;padding:20px;">
+                <div style="display:inline-flex;width:44px;height:44px;border-radius:12px;background:var(--amber-bg);color:var(--amber);align-items:center;justify-content:center;margin-bottom:8px;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 2-2 2 2 0 0 1-2 2zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2z"/></svg>
+                </div>
+                <div class="fh" style="font-size:14.5px;font-weight:800;color:var(--navy);margin-bottom:4px;">Enroll to Unlock All Subjects</div>
+                <p style="font-size:12.5px;color:var(--muted);">Use the button below to buy or enroll in this batch to view all subjects, chapters and notes.</p>
+              </div>`;
+            return;
+          } finally { setLockLoader(false); }
+        }
+
+        const subs = cls.subjects || [];
+        box.innerHTML = subs.length
+          ? subs.map(s => {
+              const sub = s.subject || {};
+              return `
+                <div class="row-card" onclick="openSubjectChapters('${escAttr(b.batch_id)}', '${escAttr(s.course_subject_id)}', ${app.detailUnlocked})">
+                  <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+                    <div class="mono">${esc((sub.subject_code || sub.subject_name || 'SB').slice(0, 2))}</div>
+                    <div style="min-width:0;">
+                      <div class="fh" style="font-size:14.5px;font-weight:800;color:var(--navy);">${esc(sub.subject_name || 'Subject')}</div>
+                      <div style="font-size:11.5px;color:var(--muted);">${s.chapter_count || 0} Chapters • ${s.content_count || 0} Items</div>
+                    </div>
+                  </div>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>`;
+            }).join('')
+          : `<div class="row-card" style="justify-content:center;color:var(--muted);">Subjects will be added soon.</div>`;
+        return;
+      }
+
+      if (tab === 'tests') {
+        const syl = (app.syllabus || []).filter(s => s.course_id === b.course_id);
+        box.innerHTML = `
+          <div class="panel-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <div class="fh" style="font-size:14px;font-weight:800;color:var(--navy);">Batch Test Series</div>
+                <div style="font-size:11.8px;color:var(--muted);">Attempt tests &amp; view solutions</div>
+              </div>
+              ${app.detailUnlocked
+                ? `<a href="./tests.html" class="btn btn-primary btn-sm">Open Tests</a>`
+                : `<span class="lock-badge">Locked</span>`}
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:11px 0;" />
+            <div class="fh" style="font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:7px;">Syllabus (${syl.length})</div>
+            ${syl.length
+              ? syl.map(s => `<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px solid #F1F5F9;"><span>${esc(s.notes || s.chapter_id)}</span><strong>${esc(s.weightage_percent || '')}</strong></div>`).join('')
+              : `<p style="font-size:12px;color:var(--muted);">Syllabus details will be uploaded soon.</p>`}
+          </div>`;
+      }
+    }
+
+    async function enrollFreeBatch(b) {
+      if (app.guestMode) { window.location.href = `./login.html?share=${encodeURIComponent(b.batch_id)}`; return; }
+      setLockLoader(true, 'Enrolling in Free Batch (₹0)...');
+      try {
+        try { await apiCall('selfEnrollFreeBatch', { batch_id: b.batch_id }); } catch (e) {}
+        app.enrolledIds.push(b.batch_id);
+        saveLocalEnrolled(app.enrolledIds);
+        app.currentBatchId = b.batch_id;
+        lsSet('pe_active_batch', b.batch_id);
+        saveSnap();
+        renderAllHome();
+        openBatchDetail(b.batch_id);
+        showToast('Enrolled at ₹0 in ' + b.batch_name + '!');
+      } finally { setLockLoader(false); }
+    }
+
+    /* ============================================================
+       ORDER SUMMARY & COUPON ENGINE (PW Style)
+       ============================================================ */
+    function openOrderSheet(b) {
+      if (app.guestMode) { window.location.href = `./login.html?share=${encodeURIComponent(b.batch_id)}`; return; }
+      app.orderBatch = b;
+      app.appliedCoupon = null;
+      const crs = app.allCourses.find(c => c.course_id === b.course_id) || {};
+      const sell = Number(b.price || 0);
+      const mrp = Math.max(sell, Number(crs.list_price || 0));
+
+      document.getElementById('orderCartCard').innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img class="pe-logo" style="width:40px;height:40px;" src="${CONFIG.LOGO_URL}" alt="PE" />
+          <div style="flex:1;min-width:0;">
+            <div class="fh" style="font-size:14px;font-weight:800;color:var(--navy);">${esc(b.batch_name)}</div>
+            <div class="p-row" style="margin-top:2px;">
+              <span class="p-now" style="font-size:14.5px;">₹${sell}</span>
+              ${mrp > sell ? `<span class="p-mrp">₹${mrp}</span>` : ''}
             </div>
           </div>
-          <div style="display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--border);justify-content:flex-end;">
-            <button class="btn btn-outline btn-sm" onclick="copyShareLink('${escAttr(item.content_id)}')">Share Link</button>
-            <button class="btn btn-primary btn-sm" onclick="launchByContentId('${escAttr(item.content_id)}')">Open ${esc(String(item.content_type || '').toUpperCase())}</button>
-          </div>
-        </div>`).join('');
+        </div>`;
+
+      document.getElementById('couponCodeInput').value = '';
+      document.getElementById('couponFeedback').textContent = '';
+      document.getElementById('orderNextStep').style.display = 'none';
+      document.getElementById('orderProceedBtn').style.display = 'inline-flex';
+      refreshOrderNumbers();
+      openSheet('orderSheet');
     }
 
-    function launchByContentId(contentId) {
-      const item = app.chapterItems.find(i => i.content_id === contentId);
-      if (!item) return;
-      app.previousView = 'viewChapterContent';
-      openContentViewer(item);
-    }
+    function applyCoupon() {
+      const code = document.getElementById('couponCodeInput').value.trim().toUpperCase();
+      const fb = document.getElementById('couponFeedback');
+      if (!code) { fb.style.color = 'var(--red)'; fb.textContent = 'Enter a coupon code first.'; return; }
 
-    async function openFilteredLibrary(type) {
-      if (!app.classroom) {
-        showToast('Select a batch first.');
+      const found = app.coupons.find(c => c.code === code && c.active);
+      if (!found) {
+        app.appliedCoupon = null;
+        fb.style.color = 'var(--red)';
+        fb.textContent = 'Invalid, expired, or blocked coupon code.';
+        refreshOrderNumbers();
         return;
       }
-      app.selectedSubject = null;
-      const titles = { pdf: 'All Batch PDF Notes', html: 'All Interactive HTML Notes', video: 'All Video Lectures' };
-      document.getElementById('selectedChapterTitle').textContent = titles[type] || 'Study Library';
-      document.getElementById('contentFilterPills').style.display = 'none';
-      document.getElementById('chapterContentList').innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">Loading ${esc(titles[type] || 'resources')}...</div>`;
-      showView('content');
-
-      try {
-        const allChapters = (app.classroom.subjects || []).flatMap(s => s.chapters || []);
-        const results = await Promise.all(
-          allChapters.map(ch => apiCall('getChapterContent', { batch_id: app.currentBatchId, chapter_id: ch.chapter_id }).catch(() => ({ content: [] })))
-        );
-        app.chapterItems = results.flatMap(r => r.content || []).filter(c => c.content_type === type);
-        renderChapterContentList(type);
-      } catch (e) {
-        document.getElementById('chapterContentList').innerHTML = `<div class="sub-card" style="color:var(--danger);">${esc(e.message)}</div>`;
+      const localUses = Number(lsGet('pe_cpn_' + code, '0'));
+      if (found.maxUses > 0 && (found.used + localUses) >= found.maxUses) {
+        app.appliedCoupon = null;
+        fb.style.color = 'var(--red)';
+        fb.textContent = 'Coupon usage limit reached.';
+        refreshOrderNumbers();
+        return;
       }
+
+      app.appliedCoupon = found;
+      fb.style.color = 'var(--green)';
+      fb.textContent = `Coupon ${found.code} applied! Discount ₹${found.discount}`;
+      refreshOrderNumbers();
     }
 
-    function openContentViewer(item) {
+    function refreshOrderNumbers() {
+      const b = app.orderBatch || {};
+      const crs = app.allCourses.find(c => c.course_id === b.course_id) || {};
+      const sell = Number(b.price || 0);
+      const mrp = Math.max(sell, Number(crs.list_price || 0));
+      const itemDisc = Math.max(0, mrp - sell);
+      const cpnDisc = app.appliedCoupon ? Math.min(sell, Number(app.appliedCoupon.discount || 0)) : 0;
+      const total = Math.max(0, sell - cpnDisc);
+
+      document.getElementById('osMrp').textContent = '₹' + mrp;
+      document.getElementById('osItemDisc').textContent = '- ₹' + itemDisc;
+      document.getElementById('osCouponDisc').textContent = '- ₹' + cpnDisc;
+      document.getElementById('osTotal').textContent = '₹' + total;
+    }
+
+    function proceedOrder() {
+      const b = app.orderBatch;
+      if (!b) return;
+      if (app.appliedCoupon) {
+        const k = 'pe_cpn_' + app.appliedCoupon.code;
+        lsSet(k, String(Number(lsGet(k, '0')) + 1));
+      }
+      const totalTxt = document.getElementById('osTotal').textContent;
+      const cpnTxt = app.appliedCoupon ? ` | Coupon: ${app.appliedCoupon.code}` : '';
+      navigator.clipboard?.writeText(`Batch Activation: ${b.batch_name} (${b.batch_id}) | Total: ${totalTxt}${cpnTxt}`);
+      document.getElementById('orderTicketBtn').href = `./doubts.html?tab=tickets&batch=${encodeURIComponent(b.batch_id)}`;
+      document.getElementById('orderProceedBtn').style.display = 'none';
+      document.getElementById('orderNextStep').style.display = 'block';
+      showToast('Details copied! Raise a ticket in Support.');
+    }
+
+    /* ============================================================
+       SYSTEMATIC CLASSROOM: SUBJECTS -> CHAPTERS -> CONTENT
+       ============================================================ */
+    async function openActiveBatchSubjects() {
+      if (!app.currentBatchId) {
+        showToast('Enroll in a batch first from All Batches.');
+        openAllBatches();
+        return;
+      }
+      const b = app.allBatches.find(x => x.batch_id === app.currentBatchId);
+      document.getElementById('subjectsTitle').textContent = b ? b.batch_name : 'All Subjects';
+
+      let cls = app.cache.classrooms[app.currentBatchId];
+      if (!cls) {
+        setLockLoader(true, 'Loading subjects...');
+        try {
+          cls = await apiCall('getBatchClassroom', { batch_id: app.currentBatchId });
+          app.cache.classrooms[app.currentBatchId] = cls;
+        } catch (e) { setLockLoader(false); showToast(e.message); return; }
+        finally { setLockLoader(false); }
+      }
+
+      const subs = cls.subjects || [];
+      document.getElementById('subjectsList').innerHTML = subs.length
+        ? subs.map(s => {
+            const sub = s.subject || {};
+            return `
+              <div class="row-card" onclick="openSubjectChapters('${escAttr(app.currentBatchId)}', '${escAttr(s.course_subject_id)}', true)">
+                <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+                  <div class="mono">${esc((sub.subject_code || sub.subject_name || 'SB').slice(0, 2))}</div>
+                  <div style="min-width:0;">
+                    <div class="fh" style="font-size:14.5px;font-weight:800;color:var(--navy);">${esc(sub.subject_name || 'Subject')}</div>
+                    <div style="font-size:11.5px;color:var(--muted);">${s.chapter_count || 0} Chapters • ${s.content_count || 0} Resources</div>
+                  </div>
+                </div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>`;
+          }).join('')
+        : `<div class="row-card" style="justify-content:center;color:var(--muted);">No subjects assigned to this batch yet.</div>`;
+
+      switchView('viewSubjects');
+    }
+
+    function openSubjectChapters(batchId, courseSubjectId, unlocked) {
+      const cls = app.cache.classrooms[batchId];
+      if (!cls) return;
+      const subObj = (cls.subjects || []).find(s => s.course_subject_id === courseSubjectId);
+      if (!subObj) return;
+
+      app.subjectCtx = { batchId, subObj, unlocked };
+      document.getElementById('chaptersTitle').textContent = (subObj.subject && subObj.subject.subject_name) || 'Chapters';
+
+      const chs = subObj.chapters || [];
+      document.getElementById('chaptersList').innerHTML = chs.length
+        ? chs.map((ch, idx) => `
+            <div class="row-card" onclick="openChapterContent('${escAttr(batchId)}', '${escAttr(ch.chapter_id)}', ${unlocked})">
+              <div style="min-width:0;">
+                <span class="chip-tag">${esc(ch.chapter_code || ('CH - ' + String(idx + 1).padStart(2, '0')))}</span>
+                <div class="fh" style="font-size:14px;font-weight:800;color:var(--navy);">${esc(ch.chapter_title)}</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">
+                  PDF: ${ch.pdf_count || 0} • HTML: ${ch.html_count || 0} • Video: ${ch.video_count || 0}
+                </div>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>`).join('')
+        : `<div class="row-card" style="justify-content:center;color:var(--muted);">No chapters published yet.</div>`;
+
+      switchView('viewChapters');
+    }
+
+    function backFromChapters() {
+      if (app.subjectCtx && !app.subjectCtx.unlocked && app.detailBatch) openBatchDetail(app.detailBatch.batch_id);
+      else switchView('viewSubjects');
+    }
+
+    async function openChapterContent(batchId, chapterId, unlocked) {
+      const ch = app.subjectCtx && (app.subjectCtx.subObj.chapters || []).find(c => c.chapter_id === chapterId);
+      app.chapterCtx = { batchId, chapterId, unlocked };
+      document.getElementById('chapterContentTitle').textContent = ch ? ch.chapter_title : 'Chapter Material';
+      document.querySelectorAll('#chapterTypePills .pill').forEach((p, i) => p.classList.toggle('active', i === 0));
+
+      const key = `${batchId}_${chapterId}`;
+      let items = app.cache.chapters[key];
+      if (!items) {
+        setLockLoader(true, 'Loading chapter notes...');
+        try {
+          const res = await apiCall('getChapterContent', { batch_id: batchId, chapter_id: chapterId });
+          items = res.content || [];
+          app.cache.chapters[key] = items;
+        } catch (e) { setLockLoader(false); showToast(e.message); return; }
+        finally { setLockLoader(false); }
+      }
+
+      app.chapterItems = items;
+      renderChapterContent('all');
+      switchView('viewContent');
+    }
+
+    function renderChapterContent(type, btn) {
+      if (btn) {
+        document.querySelectorAll('#chapterTypePills .pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const unlocked = app.chapterCtx ? app.chapterCtx.unlocked : false;
+      const list = app.chapterItems.filter(i => type === 'all' || i.content_type === type);
+      const box = document.getElementById('chapterContentList');
+
+      if (!list.length) {
+        box.innerHTML = `<div class="row-card" style="justify-content:center;color:var(--muted);">No items uploaded in this category yet.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(item => {
+        const canOpen = unlocked || item.visibility === 'public_preview';
+        const ct = String(item.content_type || 'note').toUpperCase();
+        return `
+          <div class="row-card" onclick="tapChapterItem('${escAttr(item.content_id)}', ${canOpen})">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <div class="mono">${esc(ct)}</div>
+              <div style="min-width:0;">
+                <span class="chip-tag">${esc(ct)}</span>
+                <div class="fh" style="font-size:13.8px;font-weight:800;color:var(--navy);">${esc(item.title)}</div>
+                ${item.description ? `<div style="font-size:11.5px;color:var(--muted);">${esc(item.description)}</div>` : ''}
+              </div>
+            </div>
+            ${canOpen
+              ? `<span class="btn btn-primary btn-sm">Open</span>`
+              : `<span class="lock-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 2-2 2 2 0 0 1-2 2zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2z"/></svg>
+                  Locked
+                 </span>`}
+          </div>`;
+      }).join('');
+    }
+
+    function tapChapterItem(contentId, canOpen) {
+      if (!canOpen) {
+        const bid = app.chapterCtx && app.chapterCtx.batchId;
+        const b = app.allBatches.find(x => x.batch_id === bid);
+        const free = isBatchFree(b);
+        document.getElementById('lockedTitle').textContent = 'Content Locked';
+        document.getElementById('lockedSub').textContent = free
+          ? `Enroll in "${b ? b.batch_name : 'this batch'}" at Free of Cost (₹0) to unlock all chapters and notes.`
+          : `Buy "${b ? b.batch_name : 'this batch'}" (₹${b ? b.price : ''}) to unlock all content.`;
+        const cta = document.getElementById('lockedCtaBtn');
+        cta.textContent = free ? 'Enroll Free (₹0)' : 'Buy Now';
+        cta.onclick = () => {
+          closeSheet('lockedSheet');
+          if (b) { if (free) enrollFreeBatch(b); else openOrderSheet(b); }
+        };
+        openSheet('lockedSheet');
+        return;
+      }
+      const item = app.chapterItems.find(i => i.content_id === contentId);
+      if (!item) return;
+      app.prevView = 'viewContent';
+      openViewer(item);
+    }
+
+    /* ============================================================
+       FREE CONTENT, MODEL PAPERS & SYLLABUS
+       ============================================================ */
+    function openFreeHub(mode) {
+      document.getElementById('freeHubTitle').textContent = mode === 'model' ? 'Model Papers' : 'Free Content';
+      switchView('viewFreeHub');
+      const map = { all: 'fpAll', model: 'fpModel', pdf: 'fpPdf', html: 'fpHtml' };
+      renderFreeHub(mode, document.getElementById(map[mode] || 'fpAll'));
+    }
+
+    function renderFreeHub(filter, btn) {
+      if (btn) {
+        document.querySelectorAll('#viewFreeHub .pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const list = (app.freePreviews || []).filter(item => {
+        if (filter === 'all') return true;
+        if (filter === 'model') return /model|sample|paper|pyq|blueprint/i.test(String(item.title) + ' ' + String(item.description));
+        return item.content_type === filter;
+      });
+      window._freeItems = list;
+      document.getElementById('freeHubList').innerHTML = list.length
+        ? list.map((item, idx) => `
+            <div class="row-card" onclick="openFreeItem(${idx})">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <div class="mono">${esc(String(item.content_type || 'FR').toUpperCase())}</div>
+                <div style="min-width:0;">
+                  <span class="chip-tag" style="background:var(--green-bg);color:var(--green);">FREE</span>
+                  <div class="fh" style="font-size:13.8px;font-weight:800;color:var(--navy);">${esc(item.title)}</div>
+                  <div style="font-size:11.5px;color:var(--muted);">${esc(item.description || 'Free Study Material')}</div>
+                </div>
+              </div>
+              <span class="btn btn-primary btn-sm">Open</span>
+            </div>`).join('')
+        : `<div class="row-card" style="justify-content:center;color:var(--muted);">No free content in this category yet.</div>`;
+    }
+
+    function openFreeItem(idx) {
+      const item = (window._freeItems || [])[idx];
+      if (!item) return;
+      app.prevView = 'viewFreeHub';
+      openViewer(item);
+    }
+
+    function openSyllabusView() {
+      const crsMap = {};
+      app.allCourses.forEach(c => { crsMap[c.course_id] = c.course_title; });
+      const sylDocs = (app.freePreviews || []).filter(p => /syllabus/i.test(String(p.title) + ' ' + String(p.description)));
+      window._sylDocs = sylDocs;
+
+      let html = '';
+      if (sylDocs.length) {
+        html += `<div class="sec-bar" style="margin-top:0;"><h3 class="sec-h">Syllabus PDFs &amp; Images</h3></div>`;
+        html += sylDocs.map((doc, idx) => `
+          <div class="row-card" onclick="openSylDoc(${idx})">
+            <div style="min-width:0;">
+              <span class="chip-tag">${esc(String(doc.content_type || 'PDF').toUpperCase())}</span>
+              <div class="fh" style="font-size:14px;font-weight:800;color:var(--navy);">${esc(doc.title)}</div>
+            </div>
+            <span class="btn btn-primary btn-sm">View</span>
+          </div>`).join('');
+      }
+
+      const rows = (app.syllabus || []).filter(s => s.included !== false && String(s.included).toLowerCase() !== 'false');
+      if (rows.length) {
+        html += `<div class="sec-bar"><h3 class="sec-h">Course Weightage &amp; Modules</h3></div>`;
+        html += rows.map(s => `
+          <div class="row-card" style="cursor:default;">
+            <div>
+              <div style="font-size:10.5px;font-weight:700;color:var(--indigo);">${esc(crsMap[s.course_id] || 'Course')}</div>
+              <div class="fh" style="font-size:13.8px;font-weight:800;color:var(--navy);">${esc(s.notes || s.chapter_id || 'Module')}</div>
+            </div>
+            <span class="chip-tag">${esc(s.weightage_percent || 'Included')}</span>
+          </div>`).join('');
+      }
+
+      document.getElementById('syllabusList').innerHTML =
+        html || `<div class="row-card" style="justify-content:center;color:var(--muted);">Syllabus PDFs or images will appear here once uploaded.</div>`;
+      switchView('viewSyllabus');
+    }
+
+    function openSylDoc(idx) {
+      const d = (window._sylDocs || [])[idx];
+      if (!d) return;
+      app.prevView = 'viewSyllabus';
+      openViewer(d);
+    }
+
+    /* ============================================================
+       CONTENT VIEWER, 2026 COMMENTS & BATCH CHAT
+       ============================================================ */
+    function openViewer(item) {
       app.currentContent = item;
       document.getElementById('viewerTitle').textContent = item.title || 'Study Material';
-      document.getElementById('viewerDesc').textContent = item.description || '';
+      document.getElementById('viewerMeta').textContent = 'Parinaam Education • ' + String(item.content_type || 'Note').toUpperCase();
       document.getElementById('viewerShareBtn').onclick = () => copyShareLink(item.content_id);
 
       const dlBtn = document.getElementById('viewerDownloadBtn');
       if (item.download_url && item.is_downloadable !== false) {
-        dlBtn.href = item.download_url;
         dlBtn.style.display = 'inline-flex';
+        dlBtn.textContent = app.guestMode ? 'Login to Download' : 'Download';
+        dlBtn.onclick = () => {
+          if (app.guestMode) {
+            showToast('Login required to download this file.');
+            window.location.href = `./login.html?share=${encodeURIComponent(item.content_id)}`;
+            return;
+          }
+          window.open(item.download_url, '_blank');
+        };
       } else {
         dlBtn.style.display = 'none';
       }
 
-      const box = document.getElementById('viewerContainer');
-      box.innerHTML = '';
+      const stage = document.getElementById('viewerStage');
+      stage.innerHTML = '';
       if (item.content_type === 'html' && item.html) {
-        const srcDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${item.html.css_source || ''}</style></head><body>${item.html.html_source || ''}<script>${item.html.js_source || ''}<\/script></body></html>`;
+        const docHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${item.html.css_source || ''}</style></head><body>${item.html.html_source || ''}<script>${item.html.js_source || ''}<\/script></body></html>`;
         const ifr = document.createElement('iframe');
         ifr.className = 'viewer-frame';
         ifr.sandbox = 'allow-scripts';
-        ifr.srcdoc = srcDoc;
-        box.appendChild(ifr);
+        ifr.srcdoc = docHtml;
+        stage.appendChild(ifr);
       } else if (item.preview_url) {
         const ifr = document.createElement('iframe');
         ifr.className = 'viewer-frame';
         ifr.src = item.preview_url;
         ifr.allow = 'autoplay';
-        box.appendChild(ifr);
+        stage.appendChild(ifr);
       } else {
-        box.innerHTML = `<div style="padding:36px;text-align:center;color:var(--muted);">Content file is not available yet.</div>`;
+        stage.innerHTML = `<div style="padding:36px;text-align:center;color:var(--muted);">Preview is not available yet.</div>`;
       }
 
-      document.getElementById('inlineDoubtBox').style.display = 'none';
-      document.getElementById('inlineDoubtText').value = '';
-      showView('viewer');
-      loadContentComments(item.content_id);
+      document.getElementById('inlineDoubtCard').style.display = app.guestMode ? 'none' : 'block';
+      document.getElementById('commentsSection').style.display = app.guestMode ? 'none' : 'block';
+      document.getElementById('inlineDoubtForm').style.display = 'none';
+      switchView('viewViewer');
+
+      if (!app.guestMode && item.content_id) loadComments(item.content_id);
     }
 
-    function closeContentViewer() {
-      document.getElementById('viewerContainer').innerHTML = '';
-      if (app.previousView === 'viewChapterContent') showView('content');
-      else showView('home');
+    function closeViewer() {
+      document.getElementById('viewerStage').innerHTML = '';
+      switchView(app.prevView || 'viewHome');
     }
 
-    async function loadContentComments(contentId) {
-      const box = document.getElementById('commentsList');
-      box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Loading comments...</div>`;
+    async function loadComments(contentId) {
+      if (app.cache.comments[contentId]) renderComments(app.cache.comments[contentId]);
+      else document.getElementById('commentsList').innerHTML = `<div style="font-size:12px;color:var(--muted);">Loading comments...</div>`;
       try {
         const list = await apiCall('getContentComments', { content_id: contentId });
-        if (!list.length) {
-          box.innerHTML = `<div class="comment-card" style="color:var(--muted);font-size:13px;">No comments yet. Be the first to comment!</div>`;
-          return;
-        }
-        box.innerHTML = list.map(c => `
-          <div class="comment-card">
-            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
-              <strong style="color:var(--navy);">${esc(c.author_name || 'Student')}</strong>
-              <span style="color:var(--muted);">${c.created_at ? new Date(c.created_at).toLocaleDateString() : ''}</span>
-            </div>
-            <div style="font-size:13px;color:var(--text);">${esc(c.message_text)}</div>
-          </div>`).join('');
-      } catch (e) {
-        box.innerHTML = `<div class="comment-card" style="color:var(--danger);font-size:12px;">${esc(e.message)}</div>`;
-      }
+        app.cache.comments[contentId] = list;
+        renderComments(list);
+      } catch (e) { if (!app.cache.comments[contentId]) document.getElementById('commentsList').innerHTML = ''; }
     }
 
-    async function sendComment() {
+    function renderComments(list) {
+      document.getElementById('commentCountPill').textContent = `(${list.length})`;
+      document.getElementById('commentsList').innerHTML = list.length
+        ? list.slice().reverse().map(c => {
+            const name = c.author_name || 'Student';
+            return `
+              <div class="c-row">
+                <div class="c-av">${esc(name.charAt(0).toUpperCase())}</div>
+                <div style="flex:1;min-width:0;">
+                  <div><span class="c-name">${esc(name)}</span><span class="c-time">${ago(c.created_at)}</span></div>
+                  <div class="c-txt">${esc(c.message_text)}</div>
+                </div>
+              </div>`;
+          }).join('')
+        : `<div style="font-size:12px;color:var(--muted);padding:4px 0;">No comments yet. Be the first to comment!</div>`;
+    }
+
+    async function postComment() {
       if (!app.currentContent) return;
       const inp = document.getElementById('commentInput');
       const text = inp.value.trim();
       if (!text) return;
-      const btn = document.getElementById('postCommentBtn');
-      btn.disabled = true;
-      try {
-        await apiCall('postContentComment', { content_id: app.currentContent.content_id, message_text: text });
-        inp.value = '';
-        showToast('Comment posted');
-        await loadContentComments(app.currentContent.content_id);
-      } catch (e) {
-        showToast(e.message);
-      } finally {
-        btn.disabled = false;
-      }
+      const cid = app.currentContent.content_id;
+
+      app.cache.comments[cid] = (app.cache.comments[cid] || []).concat([{
+        author_name: (app.profile && app.profile.full_name) || 'You',
+        message_text: text,
+        created_at: new Date().toISOString()
+      }]);
+      renderComments(app.cache.comments[cid]);
+      inp.value = '';
+
+      try { await apiCall('postContentComment', { content_id: cid, message_text: text }); }
+      catch (e) { showToast(e.message); loadComments(cid); }
     }
 
     function toggleInlineDoubt() {
-      const box = document.getElementById('inlineDoubtBox');
-      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+      const f = document.getElementById('inlineDoubtForm');
+      f.style.display = f.style.display === 'none' ? 'block' : 'none';
     }
 
     async function submitInlineDoubt() {
       if (!app.currentContent) return;
       const q = document.getElementById('inlineDoubtText').value.trim();
-      if (!q) { showToast('Please write your doubt first.'); return; }
-      const btn = document.getElementById('inlineDoubtBtn');
-      btn.disabled = true;
+      if (!q) { showToast('Write your question first.'); return; }
+      setLockLoader(true, 'Submitting doubt...');
       try {
         await apiCall('createDoubt', {
           course_id: app.currentContent.course_id || '',
           content_id: app.currentContent.content_id,
-          subject: app.currentContent.title || 'Content Doubt',
+          subject: app.currentContent.title || 'Topic Doubt',
           question_text: q
         });
         document.getElementById('inlineDoubtText').value = '';
-        document.getElementById('inlineDoubtBox').style.display = 'none';
-        showToast('Doubt submitted! View replies in My Doubts.');
-      } catch (e) {
-        showToast(e.message);
-      } finally {
-        btn.disabled = false;
-      }
+        document.getElementById('inlineDoubtForm').style.display = 'none';
+        showToast('Doubt submitted to teacher!');
+      } catch (e) { showToast(e.message); }
+      finally { setLockLoader(false); }
     }
 
     async function openBatchChat() {
-      if (!app.currentBatchId) { showToast('No active batch selected.'); return; }
-      showView('chat');
-      const box = document.getElementById('batchChatList');
-      box.innerHTML = `<div class="comment-card" style="color:var(--muted);">Loading batch chat...</div>`;
+      if (app.guestMode) { window.location.href = './login.html'; return; }
+      if (!app.currentBatchId) { showToast('Enroll in a batch first to open Batch Chat.'); openAllBatches(); return; }
+      switchView('viewChat');
+      const box = document.getElementById('chatMessagesList');
+      box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Loading messages...</div>`;
       try {
         const msgs = await apiCall('getBatchDiscussions', { batch_id: app.currentBatchId });
-        if (!msgs.length) {
-          box.innerHTML = `<div class="comment-card" style="color:var(--muted);">No messages in this batch yet.</div>`;
-          return;
-        }
-        box.innerHTML = msgs.slice().reverse().map(m => `
-          <div class="comment-card">
-            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
-              <strong style="color:var(--navy);">${esc(m.author_name || 'Member')}</strong>
-              <span style="color:var(--muted);">${m.created_at ? new Date(m.created_at).toLocaleString() : ''}</span>
-            </div>
-            <div style="font-size:13px;">${esc(m.message_text)}</div>
-          </div>`).join('');
-      } catch (e) {
-        box.innerHTML = `<div class="comment-card" style="color:var(--danger);">${esc(e.message)}</div>`;
-      }
+        box.innerHTML = msgs.length
+          ? msgs.slice().reverse().map(m => {
+              const name = m.author_name || 'Member';
+              return `
+                <div class="c-row">
+                  <div class="c-av">${esc(name.charAt(0).toUpperCase())}</div>
+                  <div style="flex:1;min-width:0;">
+                    <div><span class="c-name">${esc(name)}</span><span class="c-time">${ago(m.created_at)}</span></div>
+                    <div class="c-txt">${esc(m.message_text)}</div>
+                  </div>
+                </div>`;
+            }).join('')
+          : `<div style="font-size:12px;color:var(--muted);padding:6px 0;">No messages in this batch yet.</div>`;
+      } catch (e) { box.innerHTML = `<div style="color:var(--red);font-size:12px;">${esc(e.message)}</div>`; }
     }
 
     async function sendBatchChat() {
-      const inp = document.getElementById('batchChatInput');
+      const inp = document.getElementById('chatInput');
       const text = inp.value.trim();
       if (!text || !app.currentBatchId) return;
-      const btn = document.getElementById('sendChatBtn');
-      btn.disabled = true;
+      setLockLoader(true, 'Sending...');
       try {
         await apiCall('postBatchDiscussion', { batch_id: app.currentBatchId, message_text: text });
         inp.value = '';
         await openBatchChat();
-      } catch (e) {
-        showToast(e.message);
-      } finally {
-        btn.disabled = false;
-      }
+      } catch (e) { showToast(e.message); }
+      finally { setLockLoader(false); }
     }
 
-    function renderSyllabus(sylList) {
-      const box = document.getElementById('syllabusList');
-      if (!sylList || !sylList.length) {
-        box.innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">Syllabus details not added for this course yet.</div>`;
-        return;
-      }
-      box.innerHTML = sylList.map(s => `
-        <div class="sub-card" style="cursor:default;">
-          <div>
-            <div class="brand-font" style="font-size:14px;font-weight:800;color:var(--navy);">${esc(s.notes || s.chapter_id || 'Syllabus Module')}</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:3px;">Weightage: ${esc(s.weightage_percent || 'Standard')}</div>
-          </div>
-          <span class="ch-badge">${s.included === false || String(s.included).toLowerCase() === 'false' ? 'Excluded' : 'Included'}</span>
-        </div>`).join('');
-    }
-
-    function openBatchesModal() {
-      const body = document.getElementById('batchesModalBody');
-      let html = `<div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px;text-transform:uppercase;">Your Accessible Batches</div>`;
-      if (!app.batches.length) {
-        html += `<p style="font-size:13px;color:var(--muted);margin-bottom:14px;">No active batches yet.</p>`;
-      } else {
-        html += app.batches.map(b => `
-          <div class="sub-card" style="cursor:default;">
-            <div>
-              <span class="ch-badge" style="background:var(--success-bg);color:var(--success);">${esc(String(b.batch_type).toUpperCase())}</span>
-              <div class="brand-font" style="font-size:15px;font-weight:800;">${esc(b.batch_name)}</div>
-              <div style="font-size:12px;color:var(--muted);">${esc(b.course_title || '')}</div>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-outline btn-sm" onclick="copyShareLink('${escAttr(b.batch_id)}')">Share</button>
-              <button class="btn btn-primary btn-sm" onclick="selectBatchFromModal('${escAttr(b.batch_id)}')">Open</button>
-            </div>
-          </div>`).join('');
-      }
-
-      if (app.lockedBatches.length) {
-        html += `<div style="font-size:12px;font-weight:800;color:var(--amber);margin:14px 0 8px;text-transform:uppercase;">Paid Batches (Admin Approval Required)</div>`;
-        html += app.lockedBatches.map(b => `
-          <div class="sub-card" style="cursor:default;background:#FFFBEB;border-color:#FDE68A;">
-            <div>
-              <span class="ch-badge" style="background:var(--amber-bg);color:var(--amber);">PAID • ${esc((b.currency || 'INR') + ' ' + (b.price || ''))}</span>
-              <div class="brand-font" style="font-size:15px;font-weight:800;">${esc(b.batch_name)}</div>
-              <div style="font-size:12px;color:#92400E;">Contact Admin to unlock this paid batch.</div>
-            </div>
-            <button class="btn btn-outline btn-sm" onclick="copyShareLink('${escAttr(b.batch_id)}')">Share</button>
-          </div>`).join('');
-      }
-
-      body.innerHTML = html;
-      document.getElementById('batchesModal').classList.add('open');
-    }
-
-    function selectBatchFromModal(batchId) {
-      closeModal('batchesModal');
-      document.getElementById('batchSwitcher').value = batchId;
-      onBatchChange(batchId);
-      showView('home');
-    }
-
-    function openProfileModal() {
-      const p = app.profile || {};
-      const u = app.user || {};
-      const ac = app.academic || {};
+    function openProfileSheet() {
+      if (app.guestMode) { window.location.href = './login.html'; return; }
+      const p = app.profile || {}, u = app.user || {}, ac = app.academic || {};
       document.getElementById('profileMeta').innerHTML = `
         <div><strong>Student ID:</strong> ${esc(p.student_id || '')}</div>
-        <div><strong>Mobile:</strong> ${esc(u.mobile_number || '')} • <strong>Email:</strong> ${esc(u.email || 'Not set')}</div>
-      `;
+        <div><strong>Mobile:</strong> ${esc(u.mobile_number || '')} • <strong>Email:</strong> ${esc(u.email || 'Not set')}</div>`;
       document.getElementById('profName').value = p.full_name || '';
       document.getElementById('profSchool').value = ac.profile_label || ac.institution_id || '';
       document.getElementById('profDistrict').value = p.district || '';
       document.getElementById('profState').value = p.state || '';
-      document.getElementById('profileModal').classList.add('open');
+      openSheet('profileSheet');
     }
 
     async function saveProfile(e) {
       e.preventDefault();
-      const btn = document.getElementById('saveProfBtn');
-      btn.disabled = true;
-      btn.textContent = 'Saving...';
+      setLockLoader(true, 'Saving profile...');
       try {
         await apiCall('updateStudentProfile', {
           full_name: document.getElementById('profName').value.trim(),
@@ -1415,99 +2617,119 @@
           district: document.getElementById('profDistrict').value.trim(),
           state: document.getElementById('profState').value.trim()
         });
-        showToast('Profile updated!');
-        closeModal('profileModal');
-        await loadDashboard();
-      } catch (err) {
-        showToast(err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Save Profile Changes';
-      }
+        closeSheet('profileSheet');
+        showToast('Profile saved!');
+        await syncFresh(false);
+      } catch (err) { showToast(err.message); }
+      finally { setLockLoader(false); }
     }
 
     function copyShareLink(code) {
-      const shareUrl = `${CONFIG.SITE_ORIGIN}/index.html?share=${encodeURIComponent(code)}`;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(shareUrl);
-        showToast('Share link copied: ' + code);
-      } else {
-        prompt('Copy this share link:', shareUrl);
-      }
+      const link = `${CONFIG.SITE_ORIGIN}/study.html?share=${encodeURIComponent(code)}`;
+      if (navigator.clipboard) { navigator.clipboard.writeText(link); showToast('Direct share link copied!'); }
+      else prompt('Copy link:', link);
     }
 
-    async function loadDashboard() {
-      const dash = await apiCall('getStudentDashboard');
-      app.profile = dash.profile;
-      app.academic = dash.academic;
-      app.batches = dash.batches || [];
-      app.lockedBatches = dash.locked_batches || [];
+    async function doLogout() {
+      setLockLoader(true, 'Logging out...');
+      try { if (app.token) await apiCall('logoutUser'); } catch (e) {}
+      lsDel('pe_session_token');
+      lsDel(CONFIG.SNAP_KEY);
+      window.location.replace('./login.html');
+    }
 
-      const name = (dash.profile && dash.profile.full_name) || 'Student';
-      const initial = name.charAt(0).toUpperCase();
-      document.getElementById('avatarInitial').textContent = initial;
-      document.getElementById('drawerAvatar').textContent = initial;
-      document.getElementById('drawerName').textContent = 'Hi, ' + name;
-      document.getElementById('drawerSub').textContent = (dash.academic && dash.academic.profile_label) || 'Parinaam Education';
+    /* ============================================================
+       DEEP SHARE ROUTING & ULTRA-FAST INITIALIZATION
+       ============================================================ */
+    async function handleDeepShare(code) {
+      if (!code) return;
+      const pre = code.slice(0, 3).toUpperCase();
+      if (pre === 'BAT') { openBatchDetail(code); return; }
+      if (pre === 'QUZ') { window.location.href = `./tests.html?quiz=${encodeURIComponent(code)}`; return; }
+      setLockLoader(true, 'Opening shared link...');
+      try {
+        const res = await apiCall('resolveShareLink', { share: code });
+        if (res.access && res.launch) { app.prevView = 'viewHome'; openViewer(res.launch); }
+        else if (res.batch_id) { showToast('Enroll or Buy batch to view: ' + (res.title || code)); openBatchDetail(res.batch_id); }
+        else if (res.requires_login) window.location.href = `./login.html?share=${encodeURIComponent(code)}`;
+      } catch (e) { showToast(e.message); }
+      finally { setLockLoader(false); }
+    }
 
-      renderBanners(dash.banners || []);
-      renderLatestFeed(dash.latest || []);
+    async function syncFresh(blocking) {
+      if (blocking) setLockLoader(true, 'Opening Classroom...');
+      else setTopSync(true);
 
-      const switcher = document.getElementById('batchSwitcher');
-      if (!app.batches.length) {
-        switcher.innerHTML = `<option value="">No Active Batches</option>`;
-        document.getElementById('subjectsList').innerHTML = `<div class="sub-card" style="justify-content:center;color:var(--muted);">No batch assigned yet. Click ALL BATCHES to view available batches.</div>`;
-        return;
+      try {
+        if (app.guestMode) {
+          const pub = await apiCall('getPublicHomeData');
+          app.allCourses = pub.courses || [];
+          app.allBatches = pub.batches || [];
+          app.freePreviews = pub.previews || [];
+          app.syllabus = pub.syllabus || [];
+          app.banners = pub.banners || [];
+          renderAllHome();
+          return;
+        }
+
+        const [val, dash, pub] = await Promise.all([
+          apiCall('validateSession'),
+          apiCall('getStudentDashboard'),
+          apiCall('getPublicHomeData')
+        ]);
+
+        app.user = val.user;
+        app.isAdmin = !!val.is_admin;
+        app.profile = dash.profile;
+        app.academic = dash.academic;
+        app.allCourses = pub.courses || [];
+        app.allBatches = pub.batches || [];
+        app.latestFeed = dash.latest || [];
+        app.freePreviews = pub.previews || [];
+        app.syllabus = pub.syllabus || [];
+        app.banners = (dash.banners || []).concat(pub.banners || []);
+
+        const serverEnr = (dash.batches || []).filter(b => b.is_enrolled).map(b => b.batch_id);
+        app.enrolledIds = Array.from(new Set(serverEnr.concat(getLocalEnrolled())));
+
+        saveSnap();
+        renderAllHome();
+      } finally {
+        setLockLoader(false);
+        setTopSync(false);
       }
-
-      switcher.innerHTML = app.batches.map(b =>
-        `<option value="${escAttr(b.batch_id)}">${esc(b.batch_name)}</option>`
-      ).join('');
-
-      const params = new URLSearchParams(window.location.search);
-      const reqBatch = params.get('batch') || localStorage.getItem('pe_active_batch');
-      const chosen = app.batches.find(b => b.batch_id === reqBatch) ? reqBatch : app.batches[0].batch_id;
-      switcher.value = chosen;
-      await onBatchChange(chosen);
     }
 
     async function init() {
+      app.token = lsGet('pe_session_token', '');
       const params = new URLSearchParams(window.location.search);
-      const shareCode = params.get('share');
-      const token = localStorage.getItem('pe_session_token') || '';
+      const shareCode = params.get('share') || '';
+      const modeParam = params.get('mode') || '';
 
-      if (!token) {
+      if (!app.token) {
+        if (shareCode || modeParam === 'free') {
+          app.guestMode = true;
+          await syncFresh(true);
+          if (shareCode) await handleDeepShare(shareCode);
+          else openFreeHub('all');
+          return;
+        }
         window.location.replace('./login.html');
         return;
       }
-      app.token = token;
+
+      const hadSnap = loadSnap();
+      if (hadSnap) renderAllHome();
 
       try {
-        const val = await apiCall('validateSession');
-        app.user = val.user;
-        app.isAdmin = !!val.is_admin;
-        if (app.isAdmin) {
-          document.getElementById('drawerAdminBtn').style.display = 'flex';
-        }
-        await loadDashboard();
-
-        if (shareCode) {
-          const resolved = await apiCall('resolveShareLink', { share: shareCode });
-          if (resolved.access && resolved.launch) {
-            app.previousView = 'viewHome';
-            openContentViewer(resolved.launch);
-          } else if (resolved.type === 'batch' && resolved.access && resolved.batch) {
-            selectBatchFromModal(resolved.batch.batch_id);
-          } else if (resolved.type === 'quiz' && resolved.access) {
-            window.location.href = `./tests.html?quiz=${encodeURIComponent(resolved.quiz_id)}`;
-          } else {
-            openBatchesModal();
-          }
-        }
+        await syncFresh(!hadSnap);
+        if (shareCode) await handleDeepShare(shareCode);
       } catch (e) {
         if (String(e.message).toLowerCase().includes('blocked')) return;
-        localStorage.removeItem('pe_session_token');
-        window.location.replace('./login.html');
+        if (!hadSnap) {
+          lsDel('pe_session_token');
+          window.location.replace('./login.html');
+        }
       }
     }
 
