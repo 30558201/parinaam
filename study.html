@@ -2486,32 +2486,42 @@
       openSheet('orderSheet');
     }
 
-    function applyCoupon() {
+   async function applyCoupon() {
       const code = document.getElementById('couponCodeInput').value.trim().toUpperCase();
       const fb = document.getElementById('couponFeedback');
-      if (!code) { fb.style.color = 'var(--red)'; fb.textContent = 'Enter a coupon code first.'; return; }
-
-      const found = app.coupons.find(c => c.code === code && c.active);
-      if (!found) {
-        app.appliedCoupon = null;
+      const b = app.orderBatch;
+      if (!code || !b) {
         fb.style.color = 'var(--red)';
-        fb.textContent = 'Invalid, expired, or blocked coupon code.';
-        refreshOrderNumbers();
-        return;
-      }
-      const localUses = Number(lsGet('pe_cpn_' + code, '0'));
-      if (found.maxUses > 0 && (found.used + localUses) >= found.maxUses) {
-        app.appliedCoupon = null;
-        fb.style.color = 'var(--red)';
-        fb.textContent = 'Coupon usage limit reached.';
-        refreshOrderNumbers();
+        fb.textContent = 'Enter a coupon code first.';
         return;
       }
 
-      app.appliedCoupon = found;
-      fb.style.color = 'var(--green)';
-      fb.textContent = `Coupon ${found.code} applied! Discount ₹${found.discount}`;
-      refreshOrderNumbers();
+      setLockLoader(true, 'Checking coupon...');
+      try {
+        const res = await apiCall('applyOrRedeemCoupon', {
+          code: code,
+          batch_id: b.batch_id,
+          mode: 'check'
+        });
+
+        app.appliedCoupon = res;
+        fb.style.color = 'var(--green)';
+        if (res.instant_free && res.unused_value > 0) {
+          fb.innerHTML = `Coupon <strong>${esc(res.code)}</strong> applied! Batch is now <strong>FREE (₹0)</strong>.<br><span style="color:var(--amber);font-size:11px;">Note: Unused ₹${res.unused_value} value is non-refundable and cannot be carried forward.</span>`;
+        } else if (res.instant_free) {
+          fb.innerHTML = `Coupon <strong>${esc(res.code)}</strong> applied! Total payable is <strong>₹0 — Instant Activation Ready</strong>.`;
+        } else {
+          fb.textContent = `Coupon ${res.code} applied! You saved ₹${res.effective_discount}.`;
+        }
+        refreshOrderNumbers();
+      } catch (err) {
+        app.appliedCoupon = null;
+        fb.style.color = 'var(--red)';
+        fb.textContent = err.message || 'Invalid or already used coupon code.';
+        refreshOrderNumbers();
+      } finally {
+        setLockLoader(false);
+      }
     }
 
     function refreshOrderNumbers() {
@@ -2520,25 +2530,58 @@
       const sell = Number(b.price || 0);
       const mrp = Math.max(sell, Number(crs.list_price || 0));
       const itemDisc = Math.max(0, mrp - sell);
-      const cpnDisc = app.appliedCoupon ? Math.min(sell, Number(app.appliedCoupon.discount || 0)) : 0;
+      const cpnDisc = app.appliedCoupon ? Math.min(sell, Number(app.appliedCoupon.effective_discount || 0)) : 0;
       const total = Math.max(0, sell - cpnDisc);
 
       document.getElementById('osMrp').textContent = '₹' + mrp;
       document.getElementById('osItemDisc').textContent = '- ₹' + itemDisc;
       document.getElementById('osCouponDisc').textContent = '- ₹' + cpnDisc;
       document.getElementById('osTotal').textContent = '₹' + total;
+
+      const btn = document.getElementById('orderProceedBtn');
+      if (total === 0 && app.appliedCoupon) {
+        btn.textContent = 'ACTIVATE BATCH FREE (₹0) →';
+        btn.style.background = '#16A34A';
+      } else {
+        btn.textContent = 'PROCEED TO BUY';
+        btn.style.background = '';
+      }
     }
 
-    function proceedOrder() {
+    async function proceedOrder() {
       const b = app.orderBatch;
       if (!b) return;
-      if (app.appliedCoupon) {
-        const k = 'pe_cpn_' + app.appliedCoupon.code;
-        lsSet(k, String(Number(lsGet(k, '0')) + 1));
+      const totalVal = Number(String(document.getElementById('osTotal').textContent).replace(/[^\d.]/g, '') || 0);
+
+      // Instant ₹0 Server-Side Activation (Coupon covers full batch price!)
+      if (totalVal === 0 && app.appliedCoupon) {
+        setLockLoader(true, 'Activating your batch...');
+        try {
+          await apiCall('applyOrRedeemCoupon', {
+            code: app.appliedCoupon.code,
+            batch_id: b.batch_id,
+            mode: 'activate'
+          });
+          if (!app.enrolledIds.includes(b.batch_id)) app.enrolledIds.push(b.batch_id);
+          saveLocalEnrolled(app.enrolledIds);
+          app.currentBatchId = b.batch_id;
+          lsSet('pe_active_batch', b.batch_id);
+          closeSheet('orderSheet');
+          showToast('Batch activated for FREE with coupon ' + app.appliedCoupon.code + '!');
+          await syncFresh(false);
+          openBatchDetail(b.batch_id);
+        } catch (err) {
+          showToast(err.message);
+        } finally {
+          setLockLoader(false);
+        }
+        return;
       }
+
+      // Partial / Full Paid Batch -> Support Ticket Process
       const totalTxt = document.getElementById('osTotal').textContent;
-      const cpnTxt = app.appliedCoupon ? ` | Coupon: ${app.appliedCoupon.code}` : '';
-      navigator.clipboard?.writeText(`Batch Activation: ${b.batch_name} (${b.batch_id}) | Total: ${totalTxt}${cpnTxt}`);
+      const cpnTxt = app.appliedCoupon ? ` | Coupon: ${app.appliedCoupon.code} (-₹${app.appliedCoupon.effective_discount})` : '';
+      navigator.clipboard?.writeText(`Batch Activation: ${b.batch_name} (${b.batch_id}) | Total Payable: ${totalTxt}${cpnTxt}`);
       document.getElementById('orderTicketBtn').href = `./doubts.html?tab=tickets&batch=${encodeURIComponent(b.batch_id)}`;
       document.getElementById('orderProceedBtn').style.display = 'none';
       document.getElementById('orderNextStep').style.display = 'block';
